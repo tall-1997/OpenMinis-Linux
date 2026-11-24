@@ -47,7 +47,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
@@ -64,7 +63,6 @@ import com.openminis.app.ui.components.MinisButton
 import com.openminis.app.ui.components.MinisOutlinedButton
 import com.openminis.app.ui.components.MinisTextButton
 import com.openminis.app.ui.components.safeLaunchPicker
-import com.openminis.app.agent.SoulBodyLimitCheck
 import com.openminis.app.agent.SoulIcon
 import com.openminis.app.agent.SoulIconCropIO
 import com.openminis.app.agent.SoulFile
@@ -82,8 +80,8 @@ import kotlinx.coroutines.withContext
 /**
  * [T-soul-md] Settings page for editing SOUL.md. Mirrors iOS
  * `SoulSettingsView` (commit 6370d5a):
- *   - Header preview card showing `✨ [name]` + `[style]` (emoji is
- *     locked to ✨; the editable emoji field was removed to keep
+ *   - Header preview card showing `鉁?[name]` + `[style]` (emoji is
+ *     locked to 鉁? the editable emoji field was removed to keep
  *     identity surface consistent across the app)
  *   - Identity fields: name, style, lang (Auto / Chinese / English)
  *   - Personality prompt (multiline) with soft-warning + hard-truncate
@@ -108,8 +106,8 @@ fun SoulSettingsScreen(onBack: () -> Unit) {
     var saveError by remember { mutableStateOf<String?>(null) }
     // Preserve the raw `emoji` field exactly as it appears in SOUL.md so
     // Save round-trips without clobbering a value the user may have set
-    // on another device (or an older build). Not surfaced in the UI —
-    // the identity emoji shown to the user is locked to ✨ everywhere
+    // on another device (or an older build). Not surfaced in the UI 鈥?
+    // the identity emoji shown to the user is locked to 鉁?everywhere
     // (see [SoulMetadata.displayEmoji]).
     var preservedEmoji by remember { mutableStateOf(SoulMetadata.DEFAULT.emoji) }
     // [T-android-soul-custom-icon] The user-settable identity icon: an emoji
@@ -139,7 +137,7 @@ fun SoulSettingsScreen(onBack: () -> Unit) {
     // A boolean set by every onValueChange would report dirty after a round
     // trip that lands back on the original text (type a character, delete it),
     // and would need a reset at each of the several places state is
-    // reassigned — the load, the restore-default, and the save itself. A
+    // reassigned 鈥?the load, the restore-default, and the save itself. A
     // snapshot compared by value cannot drift out of sync with the fields.
     var baseline by remember { mutableStateOf<SoulFile?>(null) }
 
@@ -301,7 +299,7 @@ fun SoulSettingsScreen(onBack: () -> Unit) {
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 // [T-android-soul-custom-icon] A bare glyph does not read as
-                // tappable — reported on iOS review — so the icon sits on a
+                // tappable 鈥?reported on iOS review 鈥?so the icon sits on a
                 // filled circle with a hairline border and a pencil badge.
                 // The circle doubles as the backdrop for transparent PNGs,
                 // which by definition have no background of their own.
@@ -385,8 +383,8 @@ fun SoulSettingsScreen(onBack: () -> Unit) {
                     modifier = Modifier.fillMaxWidth(),
                 )
                 Spacer(Modifier.height(8.dp))
-                // Emoji field intentionally removed — identity emoji is
-                // locked to ✨; only name / style / lang are editable.
+                // Emoji field intentionally removed 鈥?identity emoji is
+                // locked to 鉁? only name / style / lang are editable.
                 OutlinedTextField(
                     value = style,
                     onValueChange = { style = it },
@@ -477,7 +475,7 @@ fun SoulSettingsScreen(onBack: () -> Unit) {
 
         SettingsSection(
             header = stringResource(R.string.soul_section_personality),
-            footer = stringResource(R.string.soul_personality_footer, SoulStore.BODY_TOKEN_LIMIT),
+            footer = stringResource(R.string.soul_personality_footer),
         ) {
             Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
                 // [T-android-editor-keyboard-overlap] The page scrolls and
@@ -497,26 +495,14 @@ fun SoulSettingsScreen(onBack: () -> Unit) {
                     minHeight = 240.dp,
                 )
                 Spacer(Modifier.height(6.dp))
-                val isOverLimit = bodyLimitCheck.isOverLimit
-                val warnColor: Color =
-                    if (isOverLimit) Color(0xFFFF3B30)
-                    else MaterialTheme.colorScheme.onSurfaceVariant
-                val indicatorText: String = when (val c = bodyLimitCheck) {
-                    is SoulBodyLimitCheck.Ok -> {
-                        // Show the unit that matches whichever rule the
-                        // current body is being measured against — mirrors
-                        // iOS soulBodyCountText.
-                        soulBodyCountTextAndroid(body)
-                    }
-                    // [FEAT-261107-02] One token rule, like iOS: "N / 3000 tokens".
-                    is SoulBodyLimitCheck.OverLimit -> stringResource(
-                        R.string.soul_over_limit_tokens, c.count, c.cap,
-                    )
-                }
+                // [persona-unlimited] No length state to track 鈥?the editor
+                // shows a plain count; isOverLimit() is a pass-through Ok so
+                // the over-limit branches below are unreachable.
+                val indicatorText: String = soulBodyCountTextAndroid(body)
                 Text(
                     text = indicatorText,
                     fontSize = 12.sp,
-                    color = warnColor,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
         }
@@ -543,11 +529,11 @@ fun SoulSettingsScreen(onBack: () -> Unit) {
     //
     // Each button leads with the verdict and then names the consequence
     // ("OK, discard" / "Cancel, keep editing"), so the row scans correctly
-    // whether the user reads the leading word or the trailing one — a bare
+    // whether the user reads the leading word or the trailing one 鈥?a bare
     // "Discard"/"Keep editing" pair reads fine but gives no cue about which
     // side is the safe one.
     //
-    // Dismissing the dialog by tapping outside keeps the edits — the
+    // Dismissing the dialog by tapping outside keeps the edits 鈥?the
     // conservative reading of an ambiguous gesture.
     if (showDiscardDialog) {
         AlertDialog(
@@ -606,7 +592,7 @@ fun SoulSettingsScreen(onBack: () -> Unit) {
 
     // [T-android-soul-custom-icon] Image rejection is explained after the
     // fact here. There is no longer a transparency requirement to state up
-    // front — any image is accepted (see soul_icon_image_hint) — so the only
+    // front 鈥?any image is accepted (see soul_icon_image_hint) 鈥?so the only
     // remaining rejections are "couldn't be read" and "too large", neither of
     // which can be predicted before the user picks a file.
     iconError?.let { err ->
@@ -644,7 +630,7 @@ fun SoulSettingsScreen(onBack: () -> Unit) {
  * everywhere it appears: a decoded bitmap, an emoji, or the default sparkle.
  *
  * The bitmap decode is `remember`ed on the icon string. Without that, the
- * chat header would re-decode base64 on every recomposition — and headers
+ * chat header would re-decode base64 on every recomposition 鈥?and headers
  * recompose on every streaming tick.
  */
 @Composable
@@ -822,14 +808,14 @@ private fun SoulEmojiPickerSheet(
     }
 }
 
-/// Render the within-budget counter, "N / 3000 tokens" (iOS soulBodyCountText).
-/// Standalone helper so it stays out of the Composable hot-path's expression budget.
+/// Render the count display — the editor shows a plain token count, no cap.
 @Composable
 private fun soulBodyCountTextAndroid(body: String): String {
-    // [FEAT-261107-02] The same count the limit check uses (SoulStore.tokenCount).
+    // [FEAT-261107-02] Same count as SoulStore.tokenCount; [persona-unlimited]
+    // no longer compared against a cap.
     val count = SoulStore.tokenCount(body)
     if (count == 0) return stringResource(R.string.soul_count_zero)
-    return stringResource(R.string.soul_count_tokens, count, SoulStore.BODY_TOKEN_LIMIT)
+    return stringResource(R.string.soul_count_tokens_plain, count)
 }
 
 /** [T-soul-lang-button-wrap] Side padding of the language buttons. */
@@ -851,7 +837,7 @@ private fun LangPicker(lang: String, onLangChange: (String) -> Unit) {
     val current = options.firstOrNull { it.first == lang } ?: options.first()
     var expanded by remember { mutableStateOf(false) }
     // Render the picker as a simple labeled row of buttons. Three options
-    // (auto / Chinese / English) fit comfortably without a dropdown — avoids
+    // (auto / Chinese / English) fit comfortably without a dropdown 鈥?avoids
     // depending on material3 ExposedDropdownMenu, which has a fragile
     // alignment story across compose versions.
     Column(modifier = Modifier.fillMaxWidth()) {

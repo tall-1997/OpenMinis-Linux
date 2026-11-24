@@ -319,7 +319,7 @@
     <string name="soul_section_preview">预览</string>
     <string name="soul_section_identity">身份</string>
     <string name="soul_section_personality">人格提示词</string>
-    <string name="soul_personality_footer">编辑 SOUL.md 的 Markdown 正文。长度上限 %1$d token，按应用自己的规则计数：每个中日韩文字或全角标点算 1，其他文字每个词算 1。超长正文保存时会被拒绝，构建系统提示词时会被忽略。</string>
+    <string name="soul_personality_footer">编辑 SOUL.md 的 Markdown 正文。提示词没有字数上限，以模型上下文窗口为准。</string>
     <string name="soul_field_name">名称</string>
     <string name="soul_field_style">风格</string>
     <string name="soul_field_lang">语言</string>
@@ -330,6 +330,7 @@
     <string name="soul_length_indicator">%1$d 字符</string>
     <string name="soul_count_zero">0 token</string>
     <string name="soul_count_tokens">%1$d / %2$d token</string>
+    <string name="soul_count_tokens_plain">%1$d token</string>
     <string name="soul_over_limit_tokens">已超出上限：%1$d / %2$d token。</string>
     <string name="soul_save">保存</string>
     <string name="soul_cancel">取消</string>

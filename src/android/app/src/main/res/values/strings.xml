@@ -360,7 +360,7 @@
     <string name="soul_section_preview">Preview</string>
     <string name="soul_section_identity">Identity</string>
     <string name="soul_section_personality">Personality Prompt</string>
-    <string name="soul_personality_footer">Edited as the Markdown body of SOUL.md. Length cap: %1$d tokens by the app’s own count (each Chinese, Japanese or Korean character or full-width punctuation mark counts 1; each other word counts 1). Over-limit bodies are rejected on save and ignored at prompt-build time.</string>
+    <string name="soul_personality_footer">Edited as the Markdown body of SOUL.md. There is no length cap — the model\'s context window is the budget.</string>
     <string name="soul_field_name">Name</string>
     <string name="soul_field_style">Style</string>
     <string name="soul_field_lang">Language</string>
@@ -371,6 +371,7 @@
     <string name="soul_length_indicator">%1$d characters</string>
     <string name="soul_count_zero">0 tokens</string>
     <string name="soul_count_tokens">%1$d / %2$d tokens</string>
+    <string name="soul_count_tokens_plain">%1$d tokens</string>
     <string name="soul_over_limit_tokens">Over limit: %1$d / %2$d tokens.</string>
     <string name="soul_save">Save</string>
     <string name="soul_cancel">Cancel</string>

@@ -1534,11 +1534,10 @@ internal object ConfigBuiltins {
     }
 
     internal fun registerSoul(r: ConfigRegistry, context: Context) {
-        // Length cap is language-aware now (Chinese ≤ 800 chars OR
-        // English ≤ 500 words); see [com.openminis.app.agent.SoulStore.isOverLimit].
-        // No schema-level maxLength — a fixed char count would be wrong
-        // for either language. The writer below rejects over-limit with a
-        // precise [ConfigError.InvalidValue].
+        // [persona-unlimited] No length cap — personality is user-authored
+        // and the model's context window is the budget. isOverLimit() is a
+        // pass-through Ok; the writer's OverLimit branches are unreachable
+        // but kept for exhaustiveness.
 
         // Re-read SOUL.md every call so concurrent writes from Settings
         // UI don't race with minis-config writes. Parse falls back to
@@ -1859,11 +1858,9 @@ internal object ConfigBuiltins {
             ClosureField(
                 path = "soul.body",
                 displayName = "Soul personality prompt",
-                description = "Personality / voice instructions injected as a block in the system prompt. Length cap: ${com.openminis.app.agent.SoulStore.BODY_TOKEN_LIMIT} units by the app's own count (not the model's tokens; Settings labels them \"tokens\"). CJK glyphs and CJK punctuation count one each; non-CJK text counts whitespace-delimited words. Mixed-language bodies add both kinds together. The writer also rejects prompt-injection patterns (\"ignore previous instructions\" etc.) — keep this to genuine character / tone guidance.",
-                // No schema maxLength: a fixed character count would be wrong
-                // for non-ASCII text. Both checks (token length + injection)
-                // run in the writer below. [FEAT-261107-02] Same token rule
-                // and TEMPORARY cap as iOS / Windows.
+                description = "Personality / voice instructions injected as a block in the system prompt. No length cap — the model's context window is the budget. The writer still rejects prompt-injection patterns (\"ignore previous instructions\" etc.) — keep this to genuine character / tone guidance.",
+                // No schema maxLength — there is no length cap any more.
+                // Only the prompt-injection check runs in the writer below.
                 valueSchema = ConfigSchema.Str(),
                 risk = ConfigRisk.SENSITIVE,
                 revertable = true,
@@ -1881,6 +1878,8 @@ internal object ConfigBuiltins {
                             "Body contains a prompt-injection pattern (\"ignore/disregard/forget … previous/prior instructions\"). SOUL.md is for personality, not instructions to the model."
                         )
                     }
+                    // [persona-unlimited] isOverLimit() always returns Ok, so this
+                    // branch is unreachable; kept alongside the upstream validation.
                     val check = com.openminis.app.agent.SoulStore.isOverLimit(raw)
                     if (check is com.openminis.app.agent.SoulBodyLimitCheck.OverLimit) {
                         throw ConfigError.InvalidValue(

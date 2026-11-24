@@ -313,15 +313,17 @@ object SoulStore {
     }
 
     /**
-     * Classify [body] under the unified token rule. Empty / whitespace-only
-     * bodies always return [SoulBodyLimitCheck.Ok].
+     * [persona-unlimited] Personality length is no longer capped — the body
+     * is user-authored content and the model's context window is the only
+     * real budget. Always Ok so every write surface (Settings, minis-config,
+     * prompt builder) and the truncation fallback degrade to pass-through
+     * without touching their call sites.
+     *
+     * tokenCount() is still used by the editor's token counter for display;
+     * it no longer feeds any decision here.
      */
     fun isOverLimit(body: String): SoulBodyLimitCheck {
-        val trimmed = body.trim { isSwiftWhitespaceOrNewline(it.code) }
-        if (trimmed.isEmpty()) return SoulBodyLimitCheck.Ok
-        val count = tokenCount(trimmed)
-        return if (count > BODY_TOKEN_LIMIT) SoulBodyLimitCheck.OverLimit(count, BODY_TOKEN_LIMIT)
-        else SoulBodyLimitCheck.Ok
+        return SoulBodyLimitCheck.Ok
     }
 
     /**
@@ -674,15 +676,11 @@ object SystemPromptBuilder {
 
         // [T-soul-hint] Fixed hint telling the model how SOUL fields can be
         // changed. Always appended (with or without a personality body) so
-        // the model never says "I can't change my personality". This hint
-        // is system-owned text and is NOT counted against the user-facing
-        // SOUL body length limit (#356 / 3000 tokens, TEMPORARY - GH#499).
+        // the model never says "I can't change my personality".
         val soulEditHint =
             "---\n" +
-            "SOUL.md fields (name / icon / style / lang / body) can be edited two ways:\n" +
-            "1. Tool: call `minis-config` to propose changes (user must approve).\n" +
-            "2. UI: ask the user to go to Settings → Soul to edit directly.\n" +
-            "Pick whichever the user finds easier in context. Do not say you cannot change your personality."
+            "SOUL.md is your persona. Write it as the persona requires — there is no length cap. " +
+            "Change it via `minis-config` (user approves) or Settings → Soul. Do not claim you cannot change personality."
 
         // [T-soul-style-injection 2026-05-18, port iOS 0409e24f] The `style`
         // frontmatter field (response voice / tone / formatting preference,
@@ -705,20 +703,8 @@ object SystemPromptBuilder {
             return identityTrimmed + styleBlock(style) + "\n\n" + soulEditHint + "\n\n"
         }
 
-        // Reject (NOT truncate) bodies that exceed the token
-        // limit. The old head/tail truncation silently dropped half the
-        // user's text — falling back to identity-only is the safer
-        // signal: the user notices the personality isn't taking effect,
-        // opens Settings, and sees the same red over-limit warning the
-        // Save button surfaces. Write paths already reject over-limit;
-        // this branch only triggers for an on-disk file written before
-        // this rule existed (or via shell / another device).
-        val check = SoulStore.isOverLimit(trimmed)
-        if (check.isOverLimit) {
-            AppLogger.warning(TAG, "personality body is over the token limit ($check) — falling back to identity-only system prompt.")
-            return identityTrimmed + styleBlock(style) + "\n\n" + soulEditHint + "\n\n"
-        }
-
+        // [persona-unlimited] No length cap, no truncation — inject the body
+        // verbatim. isOverLimit() is a pass-through Ok now.
         val personality = scrubInjections(trimmed)
 
         // Strip the trailing space we'd otherwise leave hanging at the
