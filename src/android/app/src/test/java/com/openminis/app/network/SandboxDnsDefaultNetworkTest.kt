@@ -23,17 +23,19 @@ class SandboxDnsDefaultNetworkTest {
 
     @Test
     fun `the network's servers in order, with its search domains`() {
+        // [ultra] one public fallback is appended after the system servers
+        // (capped at MAX_NAMESERVERS) so a stale first server cannot stop DNS.
         assertEquals(
-            "search lan home.arpa\nnameserver 192.168.1.1\nnameserver fd00::1\n",
+            "search lan home.arpa\nnameserver 192.168.1.1\nnameserver fd00::1\nnameserver 223.5.5.5\n",
             RootfsManager.autoResolvConf("lan home.arpa", listOf("192.168.1.1", "fd00::1")),
         )
     }
 
     @Test
     fun `no servers - the public fallback, search domains kept`() {
-        assertEquals("nameserver 8.8.8.8\nnameserver 8.8.4.4\n", RootfsManager.autoResolvConf(null, emptyList()))
-        assertEquals("search lan\nnameserver 8.8.8.8\nnameserver 8.8.4.4\n", RootfsManager.autoResolvConf("lan", emptyList()))
-        assertEquals("nameserver 10.0.0.1\n", RootfsManager.autoResolvConf("  ", listOf("10.0.0.1")))
+        assertEquals("nameserver 223.5.5.5\nnameserver 8.8.8.8\n", RootfsManager.autoResolvConf(null, emptyList()))
+        assertEquals("search lan\nnameserver 223.5.5.5\nnameserver 8.8.8.8\n", RootfsManager.autoResolvConf("lan", emptyList()))
+        assertEquals("nameserver 10.0.0.1\nnameserver 223.5.5.5\nnameserver 8.8.8.8\n", RootfsManager.autoResolvConf("  ", listOf("10.0.0.1")))
     }
 
     // ── when it is written ─────────────────────────────────────────────────
