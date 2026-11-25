@@ -35,6 +35,12 @@ fun statsBuildValue(name: String): String =
     ((findProperty(name) as String?) ?: System.getenv(name) ?: "")
         .trim().replace("\\", "\\\\").replace("\"", "\\\"")
 
+// [ultra] Parsed by .github/workflows/android-apk.yml (Read app version step).
+// Version scheme: base follows the upstream tag (1.16), ultra iteration suffix
+// 001-999; versionCode = upstream versionCode * 1000 + suffix (48001).
+val minisBaseVersionName = "1.16.001"
+val ultraVersionCode = 48001
+
 android {
     namespace = "com.openminis.app"
     // [T-android-dynamic-island] Bumped 35→36 so the Android 16 (Baklava)
@@ -57,8 +63,7 @@ android {
         // ultra iteration suffix increments 001-999 between upstream bumps.
         // versionCode encodes both so it stays monotonic across upstream
         // rebases: 48*1000 + 1 = 48001.
-        versionCode = 48001
-        minisBaseVersionName = "1.16.001"
+        versionCode = ultraVersionCode
         versionName = minisBaseVersionName
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
