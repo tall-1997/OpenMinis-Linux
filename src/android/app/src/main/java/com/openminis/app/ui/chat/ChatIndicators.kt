@@ -215,7 +215,7 @@ internal fun TypingIndicator(
     // (MinisApp.onCreate via refreshCache); collectAsState makes Compose
     // recompose the indicator immediately when it changes.
     val soulMeta by com.openminis.app.agent.SoulStore.cachedMetadata.collectAsState()
-    val soulName = soulMeta.name.trim().ifEmpty { "Minis" }
+    val soulName = soulMeta.name.trim().ifEmpty { "Minis Ultra" }
 
     // [PAR-261102-01] As the list's last row this line stood further from the
     // bottom overlay than a tool capsule does. Below the row the capsule keeps

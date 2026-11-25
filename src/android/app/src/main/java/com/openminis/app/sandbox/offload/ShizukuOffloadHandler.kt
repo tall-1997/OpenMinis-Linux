@@ -83,7 +83,7 @@ class ShizukuOffloadHandler(private val context: Context) : NativeOffloadHandler
             ShizukuManager.State.NEED_PERMISSION ->
                 return errEnvelope(
                     "PERMISSION_DENIED",
-                    "Minis is not authorized for Shizuku. Grant permission in Settings → Permissions → Shizuku.",
+                    "Minis Ultra is not authorized for Shizuku. Grant permission in Settings → Permissions → Shizuku.",
                     args,
                     reason = REASON_SHIZUKU_NOT_AUTHORIZED,
                 )

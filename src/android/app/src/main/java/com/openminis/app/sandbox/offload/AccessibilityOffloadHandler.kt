@@ -109,7 +109,7 @@ Permission: PERMISSION_DENIED carries error.reason - level_not_allowed,
 denied_by_session_cache, dialog_denied, timeout or no_turn. Dismissing the
 permission prompt denies only that call; the next call asks again.
 
-First-run: enable "Minis" under Settings → Accessibility, then `service ping`.
+First-run: enable "Minis Ultra" under Settings → Accessibility, then `service ping`.
 """
         private const val SERVICE_HELP = "service status | ping\n"
         private const val UI_HELP = """ui dump | find | info | node | screenshot | displays
@@ -281,7 +281,7 @@ gesture drag <x1> <y1> <x2> <y2> [--hold-ms 1500] [--duration 600] [--end-hold-m
             }
         } catch (e: NotRunning) {
             err(args, "SERVICE_NOT_RUNNING",
-                e.message ?: "Accessibility service is not running. Enable Minis under Settings → Accessibility.",
+                e.message ?: "Accessibility service is not running. Enable Minis Ultra under Settings → Accessibility.",
                 exit = 77)
         } catch (e: Throwable) {
             AppLogger.warning(TAG, "uncaught: ${e.javaClass.simpleName} ${e.message}")
@@ -388,7 +388,7 @@ gesture drag <x1> <y1> <x2> <y2> [--hold-ms 1500] [--duration 600] [--end-hold-m
                             "on the app info page (it may be under the ⋮ menu).\n",
                     )
                 else
-                    NativeOffloadResult(77, "✗ Accessibility service is not running — go to Settings → Accessibility → Minis to enable\n")
+                    NativeOffloadResult(77, "✗ Accessibility service is not running — go to Settings → Accessibility → Minis Ultra to enable\n")
             }
             else -> NativeOffloadResult(2, "$TOOL service: unknown action\n$SERVICE_HELP")
         }
@@ -1347,7 +1347,7 @@ gesture drag <x1> <y1> <x2> <y2> [--hold-ms 1500] [--duration 600] [--end-hold-m
 
     private fun svcOrThrow(): MinisAccessibilityService =
         MinisAccessibilityService.getInstance()
-            ?: throw NotRunning("Accessibility service is not running. Enable Minis under Settings → Accessibility.")
+            ?: throw NotRunning("Accessibility service is not running. Enable Minis Ultra under Settings → Accessibility.")
 
     private fun ok(args: OffloadArgs, data: Any): NativeOffloadResult {
         val body = JSONObject().put("ok", true).put("data", data).toString()

@@ -46,11 +46,20 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.openminis.app"
+        // [ultra] Own applicationId: the Minis Ultra line installs as its own
+        // app (it is NOT an upgrade of com.openminis.app or com.openminis.linux
+        // — fresh install, own data directory, permissions re-granted).
+        applicationId = "com.openminis.ultra"
         minSdk = 26
         targetSdk = 35
-        versionCode = 48
-        versionName = "1.16-beta.10"
+        // [ultra] Version scheme: base follows the upstream tag the branch is
+        // built on (versionCode 48 / versionName 1.16 of OpenMinis 1.16), the
+        // ultra iteration suffix increments 001-999 between upstream bumps.
+        // versionCode encodes both so it stays monotonic across upstream
+        // rebases: 48*1000 + 1 = 48001.
+        versionCode = 48001
+        minisBaseVersionName = "1.16.001"
+        versionName = minisBaseVersionName
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -77,7 +86,7 @@ android {
         // prerelease flag and cut a tag at its first '-') see them as version
         // 0 and never offer them. UPDATE_CHANNEL is the channel a fresh
         // install starts on; the user can switch to beta in About.
-        buildConfigField("String", "RELEASE_REPO", "\"OpenMinis/OpenMinis\"")
+        buildConfigField("String", "RELEASE_REPO", "\"tall-1997/OpenMinis-Linux\"")
         buildConfigField("String", "UPDATE_CHANNEL", "\"stable\"")
 
         // [FEAT-261115-06] Usage statistics; empty unless the build injects them.
@@ -126,6 +135,48 @@ android {
     val minisKeystorePath = System.getenv("MINIS_KEYSTORE_PATH").orEmpty()
     val minisKeystorePassword = System.getenv("MINIS_KEYSTORE_PASSWORD").orEmpty()
     val minisSigning = minisKeystorePath.isNotEmpty() && minisKeystorePassword.isNotEmpty()
+
+    // -- [ultra] Upload-keystore chain (ported from the fork's signing setup) --
+    //
+    // Resolution order: MINIS_UPLOAD_* env vars (CI reads them from repository
+    // secrets), then src/android/signing.properties, then the tracked
+    // src/android/release.keystore. Debug keystore is last-resort only.
+    fun envOrBlank(key: String): String =
+        System.getenv(key)?.takeIf { it.isNotBlank() } ?: ""
+
+    val signingProps = Properties().apply {
+        val f = rootProject.file("signing.properties")
+        if (f.isFile) f.inputStream().use { load(it) }
+    }
+
+    fun resolveSigningStoreFile(): java.io.File? {
+        val fromEnv = envOrBlank("MINIS_UPLOAD_STORE_FILE")
+        if (fromEnv.isNotEmpty()) {
+            val f = file(fromEnv)
+            if (f.isFile) return f
+        }
+        val fromProps = signingProps.getProperty("signing.storeFile")?.trim().orEmpty()
+        if (fromProps.isNotEmpty()) {
+            listOf(rootProject.file(fromProps), file(fromProps))
+                .firstOrNull { it.isFile }
+                ?.let { return it }
+        }
+        return rootProject.file("release.keystore").takeIf { it.isFile }
+    }
+
+    val uploadStoreFile = resolveSigningStoreFile()
+    val hasUploadKeystore = uploadStoreFile != null
+    if (hasUploadKeystore &&
+        envOrBlank("MINIS_UPLOAD_STORE_PASSWORD").isEmpty() &&
+        signingProps.getProperty("signing.storePassword").isNullOrBlank()
+    ) {
+        logger.warn(
+            "Release signing: keystore ${uploadStoreFile?.name} found but no password. " +
+                "Set MINIS_UPLOAD_STORE_PASSWORD (and MINIS_UPLOAD_KEY_*), or copy " +
+                "signing.properties.example to signing.properties and fill it in. " +
+                "Without a password the signRelease task will fail.",
+        )
+    }
     signingConfigs {
         if (minisSigning) {
             create("minis") {
@@ -135,8 +186,27 @@ android {
                 keyPassword = minisKeystorePassword
             }
         }
+        if (hasUploadKeystore) {
+            create("releaseUpload") {
+                storeFile = uploadStoreFile!!
+                storePassword = envOrBlank("MINIS_UPLOAD_STORE_PASSWORD")
+                    .ifEmpty { signingProps.getProperty("signing.storePassword") ?: "" }
+                keyAlias = envOrBlank("MINIS_UPLOAD_KEY_ALIAS")
+                    .ifEmpty { signingProps.getProperty("signing.keyAlias") ?: "" }
+                keyPassword = envOrBlank("MINIS_UPLOAD_KEY_PASSWORD")
+                    .ifEmpty { signingProps.getProperty("signing.keyPassword") ?: "" }
+            }
+        }
     }
-    val releaseSigning = signingConfigs.getByName(if (minisSigning) "minis" else "debug")
+    // [ultra] The upload-keystore chain wins when present (the CI path);
+    // otherwise keep 1.16's MINIS_KEYSTORE_* config, then debug.
+    val releaseSigning = signingConfigs.getByName(
+        when {
+            hasUploadKeystore -> "releaseUpload"
+            minisSigning -> "minis"
+            else -> "debug"
+        }
+    )
     // `debug` signs with the same keystore when it is available, so a debug
     // build made on the maintainer's machine no longer depends on the
     // per-machine ~/.android/debug.keystore. Stricter than release on

@@ -29,7 +29,7 @@ class CrashFileSender : ReportSender {
         val out = File(dir, "crash-${CrashStamp.file(now)}.log")
 
         val body = buildString {
-            appendLine("=== Minis Java/Kotlin Crash ===")
+            appendLine("=== Minis Ultra Java/Kotlin Crash ===")
             appendLine("Time: ${CrashStamp.timeLine(now)}")
             appendLine("Version: ${errorContent.getString(ReportField.APP_VERSION_NAME)} " +
                 "(${errorContent.getString(ReportField.APP_VERSION_CODE)})")
