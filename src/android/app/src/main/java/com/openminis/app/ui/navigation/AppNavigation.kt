@@ -79,6 +79,7 @@ import com.openminis.app.ui.settings.MemoryFileEditScreen
 import com.openminis.app.ui.settings.MemoryManagementScreen
 import com.openminis.app.ui.settings.OffloadPermissionScreen
 import com.openminis.app.ui.settings.ShizukuPermissionScreen
+import com.openminis.app.ui.settings.SuPermissionScreen
 import com.openminis.app.sandbox.RootfsManager
 import com.openminis.app.sandbox.TerminalSession
 import com.openminis.app.ui.terminal.TerminalScreen
@@ -206,6 +207,8 @@ object Routes {
      * binder protocol + client SDK).
      */
     const val SHIZUKU = "shizuku"
+    /** [T-host-su-fallback] Host Magisk/KernelSU su permission detail. */
+    const val HOST_SU = "host_su"
     /**
      * T323: System Permissions. [FEAT-261104-07] Now an alias that opens
      * [PERMISSIONS] at its "Device control" group; kept for deep links.
@@ -1544,6 +1547,8 @@ fun AppNavigation(
                 // multi-backend abstraction was misleading).
                 onOpenPrivilegedBackend = { navController.safeNavigate(Routes.SHIZUKU) },
                 onOpenBackground = { navController.safeNavigate(Routes.BACKGROUND) },
+                // [T-host-su-fallback] Host su detail screen from the su_cli card.
+                onOpenHostSu = { navController.safeNavigate(Routes.HOST_SU) },
             )
         }
 
@@ -1552,6 +1557,14 @@ fun AppNavigation(
                 onBack = { navController.safePopBackStack() },
             )
         }
+
+        composable(Routes.HOST_SU) {
+            SuPermissionScreen(
+                onBack = { navController.safePopBackStack() },
+                onOpenShizuku = { navController.safeNavigate(Routes.SHIZUKU) },
+            )
+        }
+
 
         // [FEAT-261104-07] System permissions was merged into Permissions'
         // "Device control" group. The route stays as an alias, because
@@ -1563,6 +1576,7 @@ fun AppNavigation(
                 onBack = { navController.safePopBackStack() },
                 onOpenPrivilegedBackend = { navController.safeNavigate(Routes.SHIZUKU) },
                 onOpenBackground = { navController.safeNavigate(Routes.BACKGROUND) },
+                onOpenHostSu = { navController.safeNavigate(Routes.HOST_SU) },
                 focusDeviceControl = true,
             )
         }

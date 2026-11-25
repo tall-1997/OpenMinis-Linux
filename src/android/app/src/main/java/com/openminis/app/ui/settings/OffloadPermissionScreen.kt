@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.DeleteSweep
 import androidx.compose.material.icons.outlined.RecordVoiceOver
+import androidx.compose.material.icons.outlined.Security
 import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenuItem
@@ -32,6 +33,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.openminis.app.R
 import com.openminis.app.logging.AppLogger
+import com.openminis.app.offload.HostSuManager
 import com.openminis.app.offload.OffloadPermissionManager
 import com.openminis.app.offload.ShizukuManager
 import com.openminis.app.ui.components.MinisMenu
@@ -61,6 +63,9 @@ fun OffloadPermissionScreen(
     // [FEAT-261104-07] Set by the System permissions route, now an alias of
     // this page: bring "Device control" into view on open.
     focusDeviceControl: Boolean = false,
+    // [T-host-su-fallback] Navigate to the Host su detail screen from the
+    // su_cli integration row.
+    onOpenHostSu: () -> Unit = {},
 ) {
     val grouped = OffloadPermissionManager.toolRegistry
         .filter { it.showInSettings }
@@ -82,6 +87,11 @@ fun OffloadPermissionScreen(
     if (focusDeviceControl) {
         LaunchedEffect(Unit) { deviceControl.bringIntoView() }
     }
+    // [T-host-su-fallback] Host su binary probe for the su_cli card.
+    // refresh() is required — the snapshot starts at NOT_FOUND and the
+    // probe only runs when something calls it.
+    val hostSuSnap by HostSuManager.snapshot.collectAsState()
+    LaunchedEffect(Unit) { HostSuManager.refresh() }
 
     SettingsScaffold(
         title = stringResource(R.string.perm_title),
@@ -126,6 +136,28 @@ fun OffloadPermissionScreen(
                         // The status row itself opens the same page so users can revisit
                         // the setup walkthrough even after the manager is already ready.
                         onStatusRowClick = onOpenPrivilegedBackend,
+                    )
+
+                    // [T-host-su-fallback] Host Magisk/KernelSU `su` passthrough
+                    // card. systemReady = the su binary exists on the device
+                    // (presence, not elevation: Magisk grants at execution time).
+                    IntegrationSection(
+                        iconVector = Icons.Outlined.Security,
+                        iconTint = Color(0xFFFF9500),
+                        sectionHeaderRes = null,
+                        sectionFooterRes = R.string.perm_host_su_section_footer,
+                        toolName = "su_cli",
+                        descriptionRes = R.string.perm_host_su_cli_description,
+                        systemReady = hostSuSnap.state == HostSuManager.State.FOUND,
+                        systemStatusTitleRes =
+                            if (hostSuSnap.state == HostSuManager.State.FOUND) R.string.host_su_found
+                            else R.string.host_su_not_found,
+                        systemActionTitleRes = R.string.host_su_open_detail,
+                        onSystemAction = onOpenHostSu,
+                        // The status row itself opens the same page so users can
+                        // revisit the setup walkthrough even after the backend is
+                        // already found.
+                        onStatusRowClick = onOpenHostSu,
                     )
             }
             PermissionsPage.Section.PRIVACY_DATA -> {
@@ -478,6 +510,7 @@ private fun toolTitleRes(toolName: String): Int = when (toolName) {
     "photos" -> R.string.perm_tool_photos
     "a11y_cli" -> R.string.perm_tool_a11y_cli
     "shizuku_cli" -> R.string.perm_tool_shizuku_cli
+    "su_cli" -> R.string.perm_tool_su_cli
     else -> 0
 }
 
