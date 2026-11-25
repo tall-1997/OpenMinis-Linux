@@ -41,6 +41,35 @@ fun statsBuildValue(name: String): String =
 val minisBaseVersionName = "1.16.001"
 val ultraVersionCode = 48001
 
+// [ultra] Version scheme: base follows the upstream tag the branch is built on
+// (versionCode 48 / versionName 1.16 of upstream 1.16), ultra iteration suffix
+// auto-increments by COMMIT count since the baseline (001-999), so every build
+// has a unique version. versionCode = upstream versionCode * 1000 + suffix →
+// monotonic across upstream rebases (bump upstreamVersionCode/Name and reset
+// the baseline hash when rebasing onto a newer upstream tag).
+val upstreamVersionCode = 48
+val upstreamVersionName = "1.16"
+val ultraBaseline = "91901db" // upstream 1.16 tag commit, parent of ultra's first rebased commit
+
+fun ultraSuffix(): Int =
+    try {
+        val p = ProcessBuilder("git", "rev-list", "--count", "$ultraBaseline..HEAD")
+            .directory(rootProject.projectDir)
+            .redirectErrorStream(true)
+            .start()
+        if (p.waitFor() == 0) {
+            p.inputStream.bufferedReader().readText().trim().toIntOrNull() ?: 1
+        } else {
+            1
+        }
+    } catch (e: Exception) {
+        1
+    }
+
+val ultraSuffixNum = ultraSuffix()
+val minisBaseVersionName = upstreamVersionName + "." + ultraSuffixNum.toString().padStart(3, '0')
+val ultraVersionCode = upstreamVersionCode * 1000 + ultraSuffixNum
+
 android {
     namespace = "com.openminis.app"
     // [T-android-dynamic-island] Bumped 35→36 so the Android 16 (Baklava)
