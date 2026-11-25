@@ -235,7 +235,7 @@ internal class StorageUsageViewModel(
      * so the overview rows still add up to the rootfs.
      */
     private fun measureShell(): Pair<Long, Long> {
-        val rootfs = SessionStorage.directorySize(File(appContext.filesDir, "alpine-rootfs"))
+        val rootfs = SessionStorage.directorySize(File(appContext.filesDir, "ubuntu-rootfs"))
         val tmp = ShellTempCleaner.size(ShellTempCleaner.tmpDir(appContext))
         return (rootfs - tmp).coerceAtLeast(0L) to tmp
     }
