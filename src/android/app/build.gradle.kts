@@ -99,7 +99,7 @@ val gitDirty: Boolean = gitOutput(listOf("status", "--porcelain")).isNotEmpty()
  * `minisBaseVersionName` is parsed by `.github/workflows/android-apk.yml`, so keep
  * the assignment on one line and spelled exactly like this.
  */
-val minisBaseVersionName = "2.0.97"
+val minisBaseVersionName = "2.0.98"
 val minisVersionName: String = System.getenv("MINIS_VERSION_SUFFIX")
     ?.trim()
     ?.takeIf { it.isNotEmpty() }
