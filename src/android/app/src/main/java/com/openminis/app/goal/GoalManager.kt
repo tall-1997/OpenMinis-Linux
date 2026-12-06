@@ -236,9 +236,25 @@ class GoalManager internal constructor(private val persistence: GoalPersistence)
     suspend fun completeByModelVerified(
         sessionId: String,
         planStatuses: List<String>,
+    ): VerifiedCompletion = completeByModelVerified(sessionId, planStatuses, emptyList())
+
+    /**
+     * [T-plan-verify-command] The command-verified variant: [stepVerifications]
+     * carries the outcome of each board step's `verify_command` (already run
+     * by the tool layer in the session sandbox — the manager is
+     * persistence-only and never touches the shell). Rejection counting and
+     * the forced-acceptance limit are IDENTICAL to the board-only path, so an
+     * acceptance-check failure behaves exactly like a pending step: rejected,
+     * counted, and after [GoalCompletionVerifier.MAX_REJECTIONS] accepted
+     * with the failing check named in the forced reason.
+     */
+    suspend fun completeByModelVerified(
+        sessionId: String,
+        planStatuses: List<String>,
+        stepVerifications: List<GoalCompletionVerifier.StepVerification>,
     ): VerifiedCompletion = locked(sessionId) {
         val current = checkNotNull(persistence.load(sessionId)) { "No Goal exists for this session" }
-        val verification = GoalCompletionVerifier.verifyCompletion(planStatuses)
+        val verification = GoalCompletionVerifier.verifyCompletion(planStatuses, stepVerifications)
         if (verification.allowed) {
             completionRejections.remove(sessionId)
             return@locked VerifiedCompletion.Accepted(
@@ -262,7 +278,7 @@ class GoalManager internal constructor(private val persistence: GoalPersistence)
                 bump()
             },
             verification = verification,
-            forcedReason = GoalCompletionVerifier.forcedAcceptanceReason(planStatuses),
+            forcedReason = GoalCompletionVerifier.forcedAcceptanceReason(planStatuses, stepVerifications),
         )
     }
 
