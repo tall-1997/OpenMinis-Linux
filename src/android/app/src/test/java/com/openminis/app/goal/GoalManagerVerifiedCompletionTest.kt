@@ -190,8 +190,6 @@ class GoalManagerVerifiedCompletionTest {
  * acceptance check behaves exactly like a pending step — rejected, counted,
  * and after the limit accepted with the failing check named.
  */
-amed.
- */
 class GoalManagerCommandVerificationTest {
 
     private class FakePersistence : GoalPersistence {
