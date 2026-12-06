@@ -483,6 +483,10 @@ class MinisApp : Application(), ImageLoaderFactory {
         // Initialize sandbox singletons (does not trigger extraction)
         RootfsManager.getInstance(this)
         ExecutionCoordinator.init(this)
+        // [T-plan-verify-command] Host-side acceptance checks (goal completion
+        // verification) route through this seam; install the production
+        // runner right after the coordinator it wraps. JVM tests replace it.
+        com.openminis.app.sandbox.ExecutionCoordinatorRunner.installDefaultRunner()
         com.openminis.app.sandbox.jobs.JobSpawner.install(this)
         HostEventHooks.init(this)
         AppGraph.installExecutionEnvVarRepository(envVarRepository)
@@ -701,6 +705,14 @@ class MinisApp : Application(), ImageLoaderFactory {
             com.openminis.app.mcp.server.McpServerManager.init(this)
             com.openminis.app.mcp.server.McpServerManager.bootIfEnabled()
         }.onFailure { Log.w("MinisApp", "MCP server init failed: ${it.message}") }
+
+        // [T-web-readonly-panel] Optional read-only LAN session panel (loopback
+        // by default; LAN + pairing code on opt-in) — booted HERE, past the
+        // lateinit gate, so its repository wiring is safe. Optional by design:
+        // a failed start degrades silently.
+        runCatching {
+            com.openminis.app.webpanel.WebPanelHost.boot(this, chatRepository)
+        }.onFailure { Log.w("MinisApp", "Web panel start failed: ${it.message}") }
 
         // [T268] Ghost-alarm migration call moved into the startup IO block above.
         }.onFailure { t ->
