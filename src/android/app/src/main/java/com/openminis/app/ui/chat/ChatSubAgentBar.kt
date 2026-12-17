@@ -150,7 +150,7 @@ private fun SubAgentChip(
         modifier = Modifier
             .widthIn(max = 240.dp)
             .height(36.dp)
-            .background(bg, MinisShape.Card)
+            .background(bg, MinisShape.card)
             .clickable(onClick = onClick)
             .padding(start = 11.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -414,8 +414,8 @@ private fun PhaseBanner(phase: SubAgentPhase?, label: String, tool: String) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(color.copy(alpha = 0.12f), MinisShape.Field)
-            .border(0.5.dp, color.copy(alpha = 0.35f), MinisShape.Field)
+            .background(color.copy(alpha = 0.12f), MinisShape.field)
+            .border(0.5.dp, color.copy(alpha = 0.35f), MinisShape.field)
             .padding(horizontal = 12.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -460,7 +460,7 @@ private fun ToolStepBody(step: SubAgentActivityTracker.Step) {
         modifier = Modifier
             .fillMaxWidth()
             .padding(start = 12.dp, top = 4.dp, bottom = 4.dp)
-            .background(ChatColors.secondaryBg, MinisShape.Field)
+            .background(ChatColors.secondaryBg, MinisShape.field)
             .padding(10.dp),
     ) {
         Text(
@@ -516,7 +516,7 @@ private fun UserTaskBubble(title: String) {
             lineHeight = MinisTypography.lineBodyLg,
             modifier = Modifier
                 .widthIn(max = 280.dp)
-                .background(ChatColors.userBubble, MinisShape.Medium)
+                .background(ChatColors.userBubble, MinisShape.medium)
                 .padding(horizontal = 12.dp, vertical = 8.dp),
         )
     }

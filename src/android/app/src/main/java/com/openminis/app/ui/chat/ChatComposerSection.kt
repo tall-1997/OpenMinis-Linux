@@ -226,9 +226,9 @@ internal fun ChatComposerSlashAndMentionPopups(
                                 .padding(horizontal = 12.dp)
                                 // T240: keep a thin visible border instead of the
                                 // diffuse 8dp halo that bled out past the panel edge.
-                                .shadow(elevation = 3.dp, shape = MinisShape.Field)
-                                .background(ChatColors.inputBg, MinisShape.Field)
-                                .border(0.5.dp, ChatColors.toolBorder, MinisShape.Field),
+                                .shadow(elevation = 3.dp, shape = MinisShape.field)
+                                .background(ChatColors.inputBg, MinisShape.field)
+                                .border(0.5.dp, ChatColors.toolBorder, MinisShape.field),
                         ) {
                             androidx.compose.foundation.lazy.LazyColumn(
                                 state = slashListState,
@@ -397,9 +397,9 @@ internal fun ChatComposerSlashAndMentionPopups(
                                     },
                                 )
                                 .padding(horizontal = 12.dp)
-                                .shadow(elevation = 8.dp, shape = MinisShape.Field)
-                                .background(ChatColors.inputBg, MinisShape.Field)
-                                .border(0.5.dp, ChatColors.toolBorder, MinisShape.Field),
+                                .shadow(elevation = 8.dp, shape = MinisShape.field)
+                                .background(ChatColors.inputBg, MinisShape.field)
+                                .border(0.5.dp, ChatColors.toolBorder, MinisShape.field),
                         ) {
                             if (groupChatMentioning) {
                                 Text(
@@ -510,7 +510,7 @@ internal fun ChatComposerSlashAndMentionPopups(
                                                     modifier = Modifier
                                                         .background(
                                                             ChatColors.toolCapsuleBg,
-                                                            MinisShape.Small,
+                                                            MinisShape.small,
                                                         )
                                                         .padding(horizontal = 6.dp, vertical = 2.dp),
                                                 )
@@ -645,7 +645,7 @@ internal fun ChatComposerSlashAndMentionPopups(
                                                 modifier = Modifier
                                                     .background(
                                                         ChatColors.toolCapsuleBg,
-                                                        MinisShape.Small,
+                                                        MinisShape.small,
                                                     )
                                                     .padding(horizontal = 6.dp, vertical = 2.dp),
                                             )

@@ -1089,13 +1089,13 @@ fun SessionListScreen(
                                 .padding(top = 8.dp, start = 24.dp, end = 24.dp)
                                 .widthIn(max = 320.dp)
                                 .height(48.dp)
-                                .shadow(8.dp, MinisShape.Sheet)
-                                .clip(MinisShape.Sheet)
+                                .shadow(8.dp, MinisShape.sheet)
+                                .clip(MinisShape.sheet)
                                 .background(MaterialTheme.colorScheme.surfaceContainerLow)
                                 .border(
                                     0.5.dp,
                                     MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f),
-                                    MinisShape.Sheet,
+                                    MinisShape.sheet,
                                 )
                                 .padding(start = 10.dp, end = 8.dp),
                         ) {
@@ -1104,7 +1104,7 @@ fun SessionListScreen(
                                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                                 modifier = Modifier
                                     .weight(1f)
-                                    .clip(MinisShape.Medium)
+                                    .clip(MinisShape.medium)
                                     .clickable(enabled = headerIdx != null) {
                                         scope.launch {
                                             headerIdx?.let { listState.animateScrollToItem(it) }
@@ -2150,7 +2150,7 @@ private fun FolderCard(
                     if (isExpandedWithRows) {
                         RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp)
                     } else {
-                        MinisShape.Medium
+                        MinisShape.medium
                     },
                 )
                 // detectTapGestures instead of combinedClickable so the
@@ -2453,7 +2453,7 @@ private fun SessionRow(
                 if (!inFolder) {
                     Modifier
                         .padding(horizontal = 6.dp)
-                        .clip(MinisShape.Medium)
+                        .clip(MinisShape.medium)
                 } else {
                     Modifier
                 }
@@ -2530,7 +2530,7 @@ private fun SessionRow(
                         // whereas the square corners were.
                         .then(
                             if (inFolder) {
-                                Modifier.clip(MinisShape.Card)
+                                Modifier.clip(MinisShape.card)
                             } else {
                                 Modifier
                             },
@@ -2925,7 +2925,7 @@ internal fun SessionEditSheet(
                     val style = categoryStyle(cat.lowercase())
                     Box(
                         modifier = Modifier
-                            .clip(MinisShape.Field)
+                            .clip(MinisShape.field)
                             .background(
                                 if (isSelected) monetIconTint(style.color).copy(alpha = 0.2f)
                                 else MaterialTheme.colorScheme.surfaceContainerHigh

@@ -1,87 +1,124 @@
 package com.openminis.app.ui.tokens
 
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.unit.dp
 
 /**
- * 圆角令牌 —— 这套 UI 之前没有圆角约束层，18 个不同取值散在 50+ 个文件里：
- * 改一处视觉节奏要翻遍全项目，新代码也不知道「该用几」。
+ * 圆角的**语义层**——在 [MinisDimens] 的数值档位之上命名用途。
  *
- * 实测分布（改造前）：12dp 42 次 / 10dp 42 次 / 8dp 39 次 / 6dp 15 次 /
- * 16dp 15 次 / 14dp 13 次 / 4dp 8 次 / 2dp 7 次 / 24dp 4 次 / 18dp 4 次，
- * 其余 0/1/3/5/17/20/28/32/999 各 1-6 次。
+ * 为什么要这一层：`MinisDimens` 早已有完整圆角阶梯
+ * （radiusXs 2 / radiusXs2 4 / radiusSm3 6 / radiusSm 8 / radiusMd3 10 /
+ * radiusMd 12 / radiusLg3 14 / radiusLg 16 / radiusXl 18 / radiusXl2 20 /
+ * radiusXxl 24 / radiusHuge 28 / radiusHuge2 32 / radiusPill 999，含 Compact
+ * 变体），但它只回答「有几档」，不回答「这个元素该用哪档」。结果是 161 处
+ * 字面量绕过令牌直接写 `RoundedCornerShape(12.dp)` —— 数值对了，语义没落地，
+ * 换 Compact 时也不会跟着缩。
  *
- * 这不是「有人乱写」——10dp 是输入框族、14dp 是图标底板族，各自成体系。
- * 缺的是把它们**命名**，让「哪族用哪档」成为可查的契约，而不是口口相传。
+ * 这一层补的就是那个缺失的映射：**读语义名，值仍来自 dimens**。
  *
- * 取值阶梯：
- *   2  → 极细圆角（分隔装饰、极小 chip）
- *   4  → 小标签、角标
- *   6  → 紧凑 chip
- *   8  → 小卡片、菜单项
- *   10 → 输入框族（composer、工具卡内框）—— 既有主力档
- *   12 → 标准卡片（设置卡片、列表容器）—— 既有主力档
- *   14 → 图标底板、图片缩略 —— 既有族
- *   16 → 中卡片、弹层
- *   20 → 大卡片
- *   24 → Sheet
- *   28 → 全屏弹层
+ * 用法（在 @Composable 内）：
+ * ```
+ * Surface(shape = MinisShape.card) { ... }
+ * ```
  *
- * 圆形与胶囊不要在这里造：项目已用 Compose 官方
- * [androidx.compose.foundation.shape.CircleShape]，保持一种写法。
+ * 必须 @Composable：dimens 来自 CompositionLocal，Compact 变体要靠它生效。
+ * 非 Composable 上下文（如模块级 val）请直接用 `RoundedCornerShape(N.dp)`
+ * 并说明原因。
  *
- * 新代码一律从这里取，不要再写 `RoundedCornerShape(N.dp)`。
- * 存量迁移是渐进的：先在新增/改动处用令牌，别为了统一去批量重写正在用的文件。
+ * 注意：这里刻意**不**重新定义数值。改档位只改 MinisDimens，这一层跟着变。
  */
 object MinisShape {
 
-    /** 极细圆角：分隔装饰、极小 chip。 */
-    val Hairline = RoundedCornerShape(2.dp)  // token-literal-ok: 圆角令牌定义值
+    /** 极细圆角：分隔装饰、极小 chip。→ radiusXs (2) */
+    val hairline: RoundedCornerShape
+        @Composable @ReadOnlyComposable
+        get() = RoundedCornerShape(Minis.dimens.radiusXs.dp)
 
-    /** 小标签、角标。 */
-    val Badge = RoundedCornerShape(4.dp)  // token-literal-ok: 圆角令牌定义值
+    /** 小标签、角标。→ radiusXs2 (4) */
+    val badge: RoundedCornerShape
+        @Composable @ReadOnlyComposable
+        get() = RoundedCornerShape(Minis.dimens.radiusXs2.dp)
 
-    /** 紧凑 chip。 */
-    val Chip = RoundedCornerShape(6.dp)  // token-literal-ok: 圆角令牌定义值
+    /** 紧凑 chip。→ radiusSm3 (6) */
+    val chip: RoundedCornerShape
+        @Composable @ReadOnlyComposable
+        get() = RoundedCornerShape(Minis.dimens.radiusSm3.dp)
 
-    /** 小卡片、菜单项。 */
-    val Small = RoundedCornerShape(8.dp)  // token-literal-ok: 圆角令牌定义值
+    /** 小卡片、菜单项、缩略图。→ radiusSm (8) */
+    val small: RoundedCornerShape
+        @Composable @ReadOnlyComposable
+        get() = RoundedCornerShape(Minis.dimens.radiusSm.dp)
 
-    /** 输入框族：composer 内框、工具卡内框。既有主力档。 */
-    val Field = RoundedCornerShape(10.dp)  // token-literal-ok: 圆角令牌定义值
+    /** 输入框族：composer 内框、工具卡内框。→ radiusMd3 (10) */
+    val field: RoundedCornerShape
+        @Composable @ReadOnlyComposable
+        get() = RoundedCornerShape(Minis.dimens.radiusMd3.dp)
 
-    /** 标准卡片：设置卡片、列表容器。既有主力档。 */
-    val Card = RoundedCornerShape(12.dp)  // token-literal-ok: 圆角令牌定义值
+    /** 标准卡片：设置卡片、列表容器。→ radiusMd (12) */
+    val card: RoundedCornerShape
+        @Composable @ReadOnlyComposable
+        get() = RoundedCornerShape(Minis.dimens.radiusMd.dp)
 
-    /** 图标底板、图片缩略。既有族。 */
-    val Tile = RoundedCornerShape(14.dp)  // token-literal-ok: 圆角令牌定义值
+    /** 图标底板、图片缩略。→ radiusLg3 (14) */
+    val tile: RoundedCornerShape
+        @Composable @ReadOnlyComposable
+        get() = RoundedCornerShape(Minis.dimens.radiusLg3.dp)
 
-    /** 中卡片、弹层。 */
-    val Medium = RoundedCornerShape(16.dp)  // token-literal-ok: 圆角令牌定义值
+    /** 中卡片、弹层、气泡。→ radiusLg (16) */
+    val medium: RoundedCornerShape
+        @Composable @ReadOnlyComposable
+        get() = RoundedCornerShape(Minis.dimens.radiusLg.dp)
 
-    /** 大卡片。 */
-    val Large = RoundedCornerShape(20.dp)  // token-literal-ok: 圆角令牌定义值
+    /** 大卡片。→ radiusXl2 (20) */
+    val large: RoundedCornerShape
+        @Composable @ReadOnlyComposable
+        get() = RoundedCornerShape(Minis.dimens.radiusXl2.dp)
 
-    /** Sheet。 */
-    val Sheet = RoundedCornerShape(24.dp)  // token-literal-ok: 圆角令牌定义值
+    /** Sheet。→ radiusXxl (24) */
+    val sheet: RoundedCornerShape
+        @Composable @ReadOnlyComposable
+        get() = RoundedCornerShape(Minis.dimens.radiusXxl.dp)
 
-    /** 全屏弹层。 */
-    val Fullscreen = RoundedCornerShape(28.dp)  // token-literal-ok: 圆角令牌定义值
+    /** 全屏弹层。→ radiusHuge (28) */
+    val fullscreen: RoundedCornerShape
+        @Composable @ReadOnlyComposable
+        get() = RoundedCornerShape(Minis.dimens.radiusHuge.dp)
 
     // ─── 单边变体 ──────────────────────────────────────────────────────────
     // 列表首/末行、可展开卡片的「焊接边」需要只圆一侧，避免高亮或涟漪从
-    // 直角处溢出。这些是形状语义，不是随手取值，所以单独命名而不是让业务
-    // 代码临时拼 RoundedCornerShape(topStart = ..., topEnd = ...)。
+    // 直角处溢出。这些是形状语义，不是随手取值。
 
-    /** 列表首行：只圆顶部。 */
-    val CardTop = RoundedCornerShape(topStart = 12.dp, topEnd = 12.dp)  // token-literal-ok: 圆角令牌定义值
+    /** 列表首行：只圆顶部（radiusMd 12）。 */
+    val cardTop: RoundedCornerShape
+        @Composable @ReadOnlyComposable
+        get() {
+            val r = Minis.dimens.radiusMd.dp
+            return RoundedCornerShape(topStart = r, topEnd = r)
+        }
 
-    /** 列表末行：只圆底部。 */
-    val CardBottom = RoundedCornerShape(bottomStart = 12.dp, bottomEnd = 12.dp)  // token-literal-ok: 圆角令牌定义值
+    /** 列表末行：只圆底部（radiusMd 12）。 */
+    val cardBottom: RoundedCornerShape
+        @Composable @ReadOnlyComposable
+        get() {
+            val r = Minis.dimens.radiusMd.dp
+            return RoundedCornerShape(bottomStart = r, bottomEnd = r)
+        }
 
-    /** 可展开卡片折叠态：只圆顶部（与 [Card] 衔接）。 */
-    val MediumTop = RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp)  // token-literal-ok: 圆角令牌定义值
+    /** 可展开卡片折叠态：只圆顶部（radiusLg 16）。 */
+    val mediumTop: RoundedCornerShape
+        @Composable @ReadOnlyComposable
+        get() {
+            val r = Minis.dimens.radiusLg.dp
+            return RoundedCornerShape(topStart = r, topEnd = r)
+        }
 
-    /** 可展开卡片折叠态：只圆底部。 */
-    val MediumBottom = RoundedCornerShape(bottomStart = 16.dp, bottomEnd = 16.dp)  // token-literal-ok: 圆角令牌定义值
+    /** 可展开卡片折叠态：只圆底部（radiusLg 16）。 */
+    val mediumBottom: RoundedCornerShape
+        @Composable @ReadOnlyComposable
+        get() {
+            val r = Minis.dimens.radiusLg.dp
+            return RoundedCornerShape(bottomStart = r, bottomEnd = r)
+        }
 }

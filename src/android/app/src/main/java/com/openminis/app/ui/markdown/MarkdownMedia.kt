@@ -230,9 +230,9 @@ internal fun MinisImageBlock(block: MarkdownParser.Block.Image) {
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(max = 360.dp)
-            .clip(MinisShape.Small)
+            .clip(MinisShape.small)
             .background(surfaceBg)
-            .border(0.5.dp, borderColor, MinisShape.Small)
+            .border(0.5.dp, borderColor, MinisShape.small)
             .padding(vertical = 4.dp),
     ) {
         when (painter.state) {
@@ -284,9 +284,9 @@ internal fun MinisVideoBlock(block: MarkdownParser.Block.Video) {
         modifier = Modifier
             .fillMaxWidth()
             .padding(vertical = 4.dp)
-            .clip(MinisShape.Small)
+            .clip(MinisShape.small)
             .background(surfaceBg)
-            .border(0.5.dp, borderColor, MinisShape.Small)
+            .border(0.5.dp, borderColor, MinisShape.small)
             .clickable {
                 file?.let { openMediaExternally(context, it, "video/*") }
             },
@@ -414,9 +414,9 @@ internal fun MinisAudioBlock(block: MarkdownParser.Block.Audio) {
         modifier = Modifier
             .fillMaxWidth()
             .padding(vertical = 4.dp)
-            .clip(MinisShape.Field)
+            .clip(MinisShape.field)
             .background(cardBg)
-            .border(0.5.dp, borderColor, MinisShape.Field)
+            .border(0.5.dp, borderColor, MinisShape.field)
             .clickable(enabled = file != null) {
                 if (player == null) {
                     file?.let { openMediaExternally(context, it, "audio/*") }

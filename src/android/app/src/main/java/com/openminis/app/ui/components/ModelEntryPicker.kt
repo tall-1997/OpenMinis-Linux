@@ -288,9 +288,9 @@ fun LazyListScope.modelEntryPickerItems(
                         .padding(horizontal = 16.dp)
                         .background(
                             MaterialTheme.colorScheme.surfaceContainer,
-                            MinisShape.Card,
+                            MinisShape.card,
                         )
-                        .clip(MinisShape.Card)
+                        .clip(MinisShape.card)
                         .clickable { onToggleSelection(firstEntry.id) }
                         .padding(horizontal = 16.dp, vertical = 13.dp),
                     verticalAlignment = Alignment.CenterVertically,
@@ -334,10 +334,12 @@ fun LazyListScope.modelEntryPickerItems(
             // carrying the card background so the surface stays continuous.
             entries.forEachIndexed { index, entry ->
                 val isSelected = entry.id in selectedIds
+                // 非 @Composable 上下文（LazyListScope 扩展），dimens 取不到，
+                // 只能写字面量：值与 MinisShape.card / cardTop / cardBottom 一致。
                 val rowShape = when {
-                    entries.size == 1 -> MinisShape.Card
-                    index == 0 -> MinisShape.CardTop
-                    index == entries.size - 1 -> MinisShape.CardBottom
+                    entries.size == 1 -> RoundedCornerShape(12.dp)
+                    index == 0 -> RoundedCornerShape(topStart = 12.dp, topEnd = 12.dp)
+                    index == entries.size - 1 -> RoundedCornerShape(bottomStart = 12.dp, bottomEnd = 12.dp)
                     else -> RoundedCornerShape(0.dp)
                 }
                 item(key = "entry_${instance.id}_${entry.id}") {
@@ -498,9 +500,9 @@ fun LazyListScope.modelEntryPickerItems(
                             .padding(horizontal = 16.dp)
                             .background(
                                 MaterialTheme.colorScheme.surfaceContainer,
-                                MinisShape.Card,
+                                MinisShape.card,
                             )
-                            .clip(MinisShape.Card)
+                            .clip(MinisShape.card)
                             .combinedClickable(
                                 onClick = { onToggleSelection(entry.id) },
                                 onLongClick = onDeleteEntry?.let { cb -> { cb(entry) } },

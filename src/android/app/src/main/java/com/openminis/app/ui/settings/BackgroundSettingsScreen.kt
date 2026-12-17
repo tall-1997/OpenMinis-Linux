@@ -403,8 +403,8 @@ private fun BgToggleRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(MinisShape.Card)
-            .background(MaterialTheme.colorScheme.surfaceContainerHigh, MinisShape.Card)
+            .clip(MinisShape.card)
+            .background(MaterialTheme.colorScheme.surfaceContainerHigh, MinisShape.card)
             .clickable(enabled = enabled) { onCheckedChange(!checked) }
             .padding(horizontal = 12.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -412,7 +412,7 @@ private fun BgToggleRow(
         Box(
             modifier = Modifier
                 .size(28.dp)
-                .clip(MinisShape.Chip)
+                .clip(MinisShape.chip)
                 .background(iconColor.copy(alpha = 0.15f * rowAlpha)),
             contentAlignment = Alignment.Center,
         ) {
@@ -451,8 +451,8 @@ private fun BgRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(MinisShape.Card)
-            .background(MaterialTheme.colorScheme.surfaceContainerHigh, MinisShape.Card)
+            .clip(MinisShape.card)
+            .background(MaterialTheme.colorScheme.surfaceContainerHigh, MinisShape.card)
             .clickable(onClick = onClick)
             .padding(horizontal = 12.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -460,7 +460,7 @@ private fun BgRow(
         Box(
             modifier = Modifier
                 .size(28.dp)
-                .clip(MinisShape.Chip)
+                .clip(MinisShape.chip)
                 .background(iconColor.copy(alpha = 0.15f)),
             contentAlignment = Alignment.Center,
         ) {

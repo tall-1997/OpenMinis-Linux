@@ -36,7 +36,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.InsertDriveFile
 import androidx.compose.material.icons.filled.Close
@@ -84,6 +83,7 @@ import coil.request.ImageRequest
 import com.openminis.app.ui.DisplayBitmapLimits.limitDisplaySize
 import com.openminis.app.ui.theme.ChatColors
 import com.openminis.app.ui.theme.m3Icon
+import com.openminis.app.ui.tokens.MinisShape
 import com.openminis.app.ui.tokens.MinisTypography
 
 // ─── User Message (right-aligned, iOS: tertiarySystemFill bubble, 18dp radius) ─
@@ -191,7 +191,7 @@ internal fun UserMessageBubble(
                     ) {
                         val textColor = if (isQueued) secondaryTextColor else MaterialTheme.colorScheme.onSurface
                         val bubbleBg = if (isQueued) Color.Transparent else userBubbleColor
-                        val shape = RoundedCornerShape(18.dp)
+                        val shape = MinisShape.large
                         val dashedStroke = if (isQueued) {
                             Modifier.drawBehind {
                                 val stroke = androidx.compose.ui.graphics.drawscope.Stroke(
@@ -490,9 +490,9 @@ internal fun UserAttachmentList(
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
                     .size(tileSize)
-                    .clip(RoundedCornerShape(8.dp))
+                    .clip(MinisShape.small)
                     .background(ChatColors.secondaryBg)
-                    .border(0.5.dp, ChatColors.thumbnailBorder, RoundedCornerShape(8.dp))
+                    .border(0.5.dp, ChatColors.thumbnailBorder, MinisShape.small)
                     .clickable { previewImageIndex = idx },
             )
         }
@@ -543,7 +543,7 @@ private fun FileAttachmentTile(
         verticalArrangement = Arrangement.Center,
         modifier = Modifier
             .size(tileSize)
-            .clip(RoundedCornerShape(8.dp))
+            .clip(MinisShape.small)
             .background(ChatColors.secondaryBg)
             .clickable(onClick = onClick)
             .padding(horizontal = 4.dp, vertical = 6.dp),
@@ -643,7 +643,7 @@ private fun ImageGalleryDialog(
                     modifier = Modifier
                         .align(Alignment.TopCenter)
                         .padding(top = 16.dp)
-                        .background(Color.Black.copy(alpha = 0.5f), RoundedCornerShape(10.dp))
+                        .background(Color.Black.copy(alpha = 0.5f), MinisShape.field)
                         .padding(horizontal = 10.dp, vertical = 4.dp),
                 )
             }
