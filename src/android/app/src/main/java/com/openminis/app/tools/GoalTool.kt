@@ -71,8 +71,16 @@ object GoalTool {
      */
     private fun planStatuses(sessionId: String, context: Context?): List<String> {
         context ?: return emptyList()
-        return runCatching { AgentPlanStore.list(sessionId, context).map { it.status } }
-            .getOrDefault(emptyList())
+        // [T-goal-verifier-unreadable-board] An UNREADABLE board must never look
+        // like an EMPTY board. AgentPlanStore.loadLocked deliberately throws on a
+        // corrupt/unreadable file (see [T-plan-store-silent-loss]); swallowing
+        // that here turned a broken gate into a passed one — the verifier read
+        // an empty list, took the "no board to check" branch and accepted the
+        // completion on the model's word alone. Reading is still best-effort in
+        // the sense that it cannot crash the tool, but the failure is now
+        // REPORTED: the throw reaches execute()'s catch and becomes a failed
+        // tool result the model must deal with.
+        return AgentPlanStore.list(sessionId, context).map { it.status }
     }
 
     /**
@@ -91,7 +99,10 @@ object GoalTool {
         context: Context?,
     ): List<GoalCompletionVerifier.StepVerification> {
         context ?: return emptyList()
-        val steps = runCatching { AgentPlanStore.list(sessionId, context) }.getOrDefault(emptyList())
+        // [T-goal-verifier-unreadable-board] Same rule as planStatuses: a failed
+        // read must not become "no acceptance checks declared". It throws here
+        // and the tool result reports it.
+        val steps = AgentPlanStore.list(sessionId, context)
         val toCheck = steps.filter { it.status == "done" && it.verifyCommand.isNotBlank() }
         if (toCheck.isEmpty()) return emptyList()
         return toCheck.map { step ->
