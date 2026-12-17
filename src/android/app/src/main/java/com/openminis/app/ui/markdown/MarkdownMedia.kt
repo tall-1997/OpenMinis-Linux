@@ -110,6 +110,7 @@ import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.openminis.app.ui.tokens.MinisShape
 import com.openminis.app.ui.tokens.MinisTypography
 // ─── Media blocks (inline image / video / audio) ────────────────────────────
 
@@ -229,9 +230,9 @@ internal fun MinisImageBlock(block: MarkdownParser.Block.Image) {
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(max = 360.dp)
-            .clip(RoundedCornerShape(8.dp))
+            .clip(MinisShape.Small)
             .background(surfaceBg)
-            .border(0.5.dp, borderColor, RoundedCornerShape(8.dp))
+            .border(0.5.dp, borderColor, MinisShape.Small)
             .padding(vertical = 4.dp),
     ) {
         when (painter.state) {
@@ -283,9 +284,9 @@ internal fun MinisVideoBlock(block: MarkdownParser.Block.Video) {
         modifier = Modifier
             .fillMaxWidth()
             .padding(vertical = 4.dp)
-            .clip(RoundedCornerShape(8.dp))
+            .clip(MinisShape.Small)
             .background(surfaceBg)
-            .border(0.5.dp, borderColor, RoundedCornerShape(8.dp))
+            .border(0.5.dp, borderColor, MinisShape.Small)
             .clickable {
                 file?.let { openMediaExternally(context, it, "video/*") }
             },
@@ -413,9 +414,9 @@ internal fun MinisAudioBlock(block: MarkdownParser.Block.Audio) {
         modifier = Modifier
             .fillMaxWidth()
             .padding(vertical = 4.dp)
-            .clip(RoundedCornerShape(10.dp))
+            .clip(MinisShape.Field)
             .background(cardBg)
-            .border(0.5.dp, borderColor, RoundedCornerShape(10.dp))
+            .border(0.5.dp, borderColor, MinisShape.Field)
             .clickable(enabled = file != null) {
                 if (player == null) {
                     file?.let { openMediaExternally(context, it, "audio/*") }

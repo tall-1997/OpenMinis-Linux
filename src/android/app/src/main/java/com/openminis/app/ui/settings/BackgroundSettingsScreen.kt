@@ -66,6 +66,7 @@ import com.openminis.app.R
 import com.openminis.app.power.PowerOptimizationManager
 import com.openminis.app.i18n.uppercaseForDisplay
 import com.openminis.app.ui.theme.m3Icon
+import com.openminis.app.ui.tokens.MinisShape
 import com.openminis.app.ui.tokens.MinisTypography
 
 /**
@@ -402,8 +403,8 @@ private fun BgToggleRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
-            .background(MaterialTheme.colorScheme.surfaceContainerHigh, RoundedCornerShape(12.dp))
+            .clip(MinisShape.Card)
+            .background(MaterialTheme.colorScheme.surfaceContainerHigh, MinisShape.Card)
             .clickable(enabled = enabled) { onCheckedChange(!checked) }
             .padding(horizontal = 12.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -411,7 +412,7 @@ private fun BgToggleRow(
         Box(
             modifier = Modifier
                 .size(28.dp)
-                .clip(RoundedCornerShape(6.dp))
+                .clip(MinisShape.Chip)
                 .background(iconColor.copy(alpha = 0.15f * rowAlpha)),
             contentAlignment = Alignment.Center,
         ) {
@@ -450,8 +451,8 @@ private fun BgRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
-            .background(MaterialTheme.colorScheme.surfaceContainerHigh, RoundedCornerShape(12.dp))
+            .clip(MinisShape.Card)
+            .background(MaterialTheme.colorScheme.surfaceContainerHigh, MinisShape.Card)
             .clickable(onClick = onClick)
             .padding(horizontal = 12.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -459,7 +460,7 @@ private fun BgRow(
         Box(
             modifier = Modifier
                 .size(28.dp)
-                .clip(RoundedCornerShape(6.dp))
+                .clip(MinisShape.Chip)
                 .background(iconColor.copy(alpha = 0.15f)),
             contentAlignment = Alignment.Center,
         ) {

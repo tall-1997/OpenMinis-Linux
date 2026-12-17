@@ -95,14 +95,12 @@ import com.openminis.app.ui.components.MinisAlertDialog
 import com.openminis.app.ui.components.MinisOutlinedButton
 import com.openminis.app.ui.components.MinisMenu
 import com.openminis.app.ui.components.MinisMenuDivider
-import com.openminis.app.ui.components.MinisButton
 import com.openminis.app.ui.components.MinisTextButton
 import com.openminis.app.ui.components.SectionDesign
 import com.openminis.app.ui.components.SectionTextField
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.material3.Badge
@@ -164,7 +162,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.openminis.app.R
 import com.openminis.app.data.db.ChatSessionEntity
 import com.openminis.app.data.db.FolderEntity
@@ -187,6 +184,7 @@ import kotlinx.coroutines.withContext
 import java.util.Calendar
 import java.util.Date
 import java.util.concurrent.TimeUnit
+import com.openminis.app.ui.tokens.MinisShape
 import com.openminis.app.ui.tokens.MinisTypography
 
 internal data class CategoryStyle(val icon: ImageVector, val color: Color)
@@ -1091,13 +1089,13 @@ fun SessionListScreen(
                                 .padding(top = 8.dp, start = 24.dp, end = 24.dp)
                                 .widthIn(max = 320.dp)
                                 .height(48.dp)
-                                .shadow(8.dp, RoundedCornerShape(24.dp))
-                                .clip(RoundedCornerShape(24.dp))
+                                .shadow(8.dp, MinisShape.Sheet)
+                                .clip(MinisShape.Sheet)
                                 .background(MaterialTheme.colorScheme.surfaceContainerLow)
                                 .border(
                                     0.5.dp,
                                     MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f),
-                                    RoundedCornerShape(24.dp),
+                                    MinisShape.Sheet,
                                 )
                                 .padding(start = 10.dp, end = 8.dp),
                         ) {
@@ -1106,7 +1104,7 @@ fun SessionListScreen(
                                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                                 modifier = Modifier
                                     .weight(1f)
-                                    .clip(RoundedCornerShape(16.dp))
+                                    .clip(MinisShape.Medium)
                                     .clickable(enabled = headerIdx != null) {
                                         scope.launch {
                                             headerIdx?.let { listState.animateScrollToItem(it) }
@@ -2152,7 +2150,7 @@ private fun FolderCard(
                     if (isExpandedWithRows) {
                         RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp)
                     } else {
-                        RoundedCornerShape(16.dp)
+                        MinisShape.Medium
                     },
                 )
                 // detectTapGestures instead of combinedClickable so the
@@ -2455,7 +2453,7 @@ private fun SessionRow(
                 if (!inFolder) {
                     Modifier
                         .padding(horizontal = 6.dp)
-                        .clip(RoundedCornerShape(16.dp))
+                        .clip(MinisShape.Medium)
                 } else {
                     Modifier
                 }
@@ -2532,7 +2530,7 @@ private fun SessionRow(
                         // whereas the square corners were.
                         .then(
                             if (inFolder) {
-                                Modifier.clip(RoundedCornerShape(12.dp))
+                                Modifier.clip(MinisShape.Card)
                             } else {
                                 Modifier
                             },
@@ -2927,7 +2925,7 @@ internal fun SessionEditSheet(
                     val style = categoryStyle(cat.lowercase())
                     Box(
                         modifier = Modifier
-                            .clip(RoundedCornerShape(10.dp))
+                            .clip(MinisShape.Field)
                             .background(
                                 if (isSelected) monetIconTint(style.color).copy(alpha = 0.2f)
                                 else MaterialTheme.colorScheme.surfaceContainerHigh

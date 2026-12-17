@@ -1180,6 +1180,11 @@
       "color": 0,
       "sp": 0,
       "dp": 8
+    },
+    "src/android/app/src/main/java/com/openminis/app/ui/tokens/MinisShape.kt": {
+      "color": 0,
+      "sp": 0,
+      "dp": 15
     }
   },
   "exempt": {
@@ -1226,6 +1231,23 @@
       "429": "14 20",
       "430": "12 16",
       "431": "11"
+    },
+    "src/android/app/src/main/java/com/openminis/app/ui/tokens/MinisShape.kt": {
+      "39": "2",
+      "42": "4",
+      "45": "6",
+      "48": "8",
+      "51": "10",
+      "54": "12",
+      "57": "14",
+      "60": "16",
+      "63": "20",
+      "66": "24",
+      "69": "28",
+      "77": "12",
+      "80": "12",
+      "83": "16",
+      "86": "16"
     }
   },
   "allowlist": {
@@ -1315,6 +1337,14 @@
         "color": 0,
         "sp": 0,
         "dp": 8
+      }
+    },
+    "src/android/app/src/main/java/com/openminis/app/ui/tokens/MinisShape.kt": {
+      "reason": "圆角令牌的定义文件：dp 字面量就是本文件存在的理由（把散在 50+ 文件的圆角值收敛成命名档位）。与 Theme.kt 同类——定义层允许原始值，业务层不得使用。上限记录当前实测值，只降不升。",
+      "caps": {
+        "color": 0,
+        "sp": 0,
+        "dp": 15
       }
     }
   }

@@ -51,6 +51,7 @@ import com.openminis.app.data.model.hasAudioInput
 import com.openminis.app.data.model.hasAudioOutput
 import com.openminis.app.data.model.hasImageInput
 import com.openminis.app.data.model.normalizeModalities
+import com.openminis.app.ui.tokens.MinisShape
 import com.openminis.app.ui.tokens.MinisTypography
 
 /**
@@ -287,9 +288,9 @@ fun LazyListScope.modelEntryPickerItems(
                         .padding(horizontal = 16.dp)
                         .background(
                             MaterialTheme.colorScheme.surfaceContainer,
-                            RoundedCornerShape(12.dp),
+                            MinisShape.Card,
                         )
-                        .clip(RoundedCornerShape(12.dp))
+                        .clip(MinisShape.Card)
                         .clickable { onToggleSelection(firstEntry.id) }
                         .padding(horizontal = 16.dp, vertical = 13.dp),
                     verticalAlignment = Alignment.CenterVertically,
@@ -334,9 +335,9 @@ fun LazyListScope.modelEntryPickerItems(
             entries.forEachIndexed { index, entry ->
                 val isSelected = entry.id in selectedIds
                 val rowShape = when {
-                    entries.size == 1 -> RoundedCornerShape(12.dp)
-                    index == 0 -> RoundedCornerShape(topStart = 12.dp, topEnd = 12.dp)
-                    index == entries.size - 1 -> RoundedCornerShape(bottomStart = 12.dp, bottomEnd = 12.dp)
+                    entries.size == 1 -> MinisShape.Card
+                    index == 0 -> MinisShape.CardTop
+                    index == entries.size - 1 -> MinisShape.CardBottom
                     else -> RoundedCornerShape(0.dp)
                 }
                 item(key = "entry_${instance.id}_${entry.id}") {
@@ -497,9 +498,9 @@ fun LazyListScope.modelEntryPickerItems(
                             .padding(horizontal = 16.dp)
                             .background(
                                 MaterialTheme.colorScheme.surfaceContainer,
-                                RoundedCornerShape(12.dp),
+                                MinisShape.Card,
                             )
-                            .clip(RoundedCornerShape(12.dp))
+                            .clip(MinisShape.Card)
                             .combinedClickable(
                                 onClick = { onToggleSelection(entry.id) },
                                 onLongClick = onDeleteEntry?.let { cb -> { cb(entry) } },

@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Block
 import androidx.compose.material.icons.filled.CheckCircle
@@ -48,6 +47,7 @@ import com.openminis.app.R
 import com.openminis.app.data.model.ThinkingLevel
 import com.openminis.app.ui.theme.ChatColors
 import com.openminis.app.ui.theme.m3Icon
+import com.openminis.app.ui.tokens.MinisShape
 import com.openminis.app.ui.tokens.MinisTypography
 
 /**
@@ -226,9 +226,9 @@ internal fun ChatComposerSlashAndMentionPopups(
                                 .padding(horizontal = 12.dp)
                                 // T240: keep a thin visible border instead of the
                                 // diffuse 8dp halo that bled out past the panel edge.
-                                .shadow(elevation = 3.dp, shape = RoundedCornerShape(10.dp))
-                                .background(ChatColors.inputBg, RoundedCornerShape(10.dp))
-                                .border(0.5.dp, ChatColors.toolBorder, RoundedCornerShape(10.dp)),
+                                .shadow(elevation = 3.dp, shape = MinisShape.Field)
+                                .background(ChatColors.inputBg, MinisShape.Field)
+                                .border(0.5.dp, ChatColors.toolBorder, MinisShape.Field),
                         ) {
                             androidx.compose.foundation.lazy.LazyColumn(
                                 state = slashListState,
@@ -397,9 +397,9 @@ internal fun ChatComposerSlashAndMentionPopups(
                                     },
                                 )
                                 .padding(horizontal = 12.dp)
-                                .shadow(elevation = 8.dp, shape = RoundedCornerShape(10.dp))
-                                .background(ChatColors.inputBg, RoundedCornerShape(10.dp))
-                                .border(0.5.dp, ChatColors.toolBorder, RoundedCornerShape(10.dp)),
+                                .shadow(elevation = 8.dp, shape = MinisShape.Field)
+                                .background(ChatColors.inputBg, MinisShape.Field)
+                                .border(0.5.dp, ChatColors.toolBorder, MinisShape.Field),
                         ) {
                             if (groupChatMentioning) {
                                 Text(
@@ -510,7 +510,7 @@ internal fun ChatComposerSlashAndMentionPopups(
                                                     modifier = Modifier
                                                         .background(
                                                             ChatColors.toolCapsuleBg,
-                                                            RoundedCornerShape(8.dp),
+                                                            MinisShape.Small,
                                                         )
                                                         .padding(horizontal = 6.dp, vertical = 2.dp),
                                                 )
@@ -645,7 +645,7 @@ internal fun ChatComposerSlashAndMentionPopups(
                                                 modifier = Modifier
                                                     .background(
                                                         ChatColors.toolCapsuleBg,
-                                                        RoundedCornerShape(8.dp),
+                                                        MinisShape.Small,
                                                     )
                                                     .padding(horizontal = 6.dp, vertical = 2.dp),
                                             )
