@@ -1,4 +1,5 @@
 package com.openminis.app.ui.components
+import com.openminis.app.ui.tokens.MinisShape
 import com.openminis.app.ui.theme.m3Icon
 
 import android.widget.Toast
@@ -220,7 +221,7 @@ fun ImageGalleryViewer(
                                     .padding(bottom = 12.dp)
                                     .background(
                                         color = Color.Black.copy(alpha = 0.55f),
-                                        shape = RoundedCornerShape(14.dp),
+                                        shape = MinisShape.tile,
                                     )
                                     .padding(horizontal = 12.dp, vertical = 6.dp),
                             ) {
@@ -235,7 +236,7 @@ fun ImageGalleryViewer(
                             }
                         }
 
-                        val pillShape = RoundedCornerShape(32.dp)
+                        val pillShape = MinisShape.huge
                         Row(
                             modifier = Modifier
                                 .background(color = Color(0xFF3A3A3C), shape = pillShape)

@@ -102,12 +102,12 @@ internal fun LargeContentBadge(
             .padding(vertical = 4.dp)
             .background(
                 MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
-                RoundedCornerShape(12.dp),
+                Shapes.card,
             )
             .border(
                 0.5.dp,
                 MaterialTheme.colorScheme.outline.copy(alpha = 0.4f),
-                RoundedCornerShape(12.dp),
+                Shapes.card,
             )
             .padding(horizontal = 14.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),

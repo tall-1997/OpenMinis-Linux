@@ -148,7 +148,7 @@ fun MoveToSessionSheet(
                         // Clipping at the container rather than rounding each
                         // row is what keeps the MIDDLE rows square-edged: per-row
                         // rounding would carve notches between adjacent rows.
-                        .clip(RoundedCornerShape(16.dp))
+                        .clip(Shapes.medium)
                         .background(color = MaterialTheme.colorScheme.surface),
                 ) {
                     items(sessions, key = { it.id }) { session ->
@@ -186,7 +186,7 @@ private fun NewChatRow(onClick: () -> Unit) {
             // [T-android-moveto-hover-clip] Same ordering as the session list:
             // clip first, so this row's own click indication stays inside its
             // rounded shape instead of squaring off the corners.
-            .clip(RoundedCornerShape(16.dp))
+            .clip(Shapes.medium)
             .background(color = MaterialTheme.colorScheme.surface)
             .clickable(onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 12.dp),

@@ -137,4 +137,9 @@ object MinisShape {
             val r = Minis.dimens.radiusLg3.dp
             return RoundedCornerShape(bottomStart = r, bottomEnd = r)
         }
+
+    /** 超大圆角：大号胶囊按钮。→ radiusHuge2 (32) */
+    val huge: RoundedCornerShape
+        @Composable @ReadOnlyComposable
+        get() = RoundedCornerShape(Minis.dimens.radiusHuge2.dp)
 }

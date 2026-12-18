@@ -295,7 +295,7 @@ internal fun MinisMarkdownTextToolbarHost(toolbar: MinisMarkdownTextToolbar) {
         // shadow so the bar reads as a popped-out floating element.
         val barColor = MaterialTheme.colorScheme.surfaceContainerHigh
         Surface(
-            shape = RoundedCornerShape(10.dp),
+            shape = Shapes.field,
             color = barColor,
             tonalElevation = 3.dp,
             shadowElevation = 8.dp,
@@ -315,7 +315,7 @@ internal fun MinisMarkdownTextToolbarHost(toolbar: MinisMarkdownTextToolbar) {
             val toolbarScroll = rememberScrollState()
             Row(
                 modifier = Modifier
-                    .clip(RoundedCornerShape(10.dp))
+                    .clip(Shapes.field)
                     .background(barColor)
                     .height(40.dp)
                     .horizontalScroll(toolbarScroll),

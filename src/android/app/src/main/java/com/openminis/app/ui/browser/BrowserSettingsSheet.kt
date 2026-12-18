@@ -1,4 +1,5 @@
 package com.openminis.app.ui.browser
+import com.openminis.app.ui.tokens.MinisShape
 import com.openminis.app.ui.theme.m3Icon
 
 import android.webkit.CookieManager
@@ -654,7 +655,7 @@ private fun ViewportSection(
                 }
                 Surface(
                     modifier = Modifier
-                        .clip(RoundedCornerShape(8.dp)),
+                        .clip(MinisShape.small),
                     color = bg,
                     onClick = { onPreset(w, h) },
                 ) {
@@ -715,7 +716,7 @@ private fun UaMismatchBanner(message: String) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(8.dp))
+            .clip(MinisShape.small)
             .background(MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.5f))
             .padding(8.dp),
         verticalAlignment = Alignment.Top,

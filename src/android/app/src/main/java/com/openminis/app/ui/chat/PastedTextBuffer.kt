@@ -383,7 +383,7 @@ fun PastedTextChip(
     onRemove: () -> Unit,
 ) {
     var showPreview by remember(pasted.id) { mutableStateOf(false) }
-    val chipShape = RoundedCornerShape(8.dp)
+    val chipShape = Shapes.small
     Box(modifier = Modifier.size(width = 72.dp, height = 70.dp)) {
         Column(
             modifier = Modifier
@@ -466,7 +466,7 @@ private fun PastedTextPreviewDialog(
 ) {
     Dialog(onDismissRequest = onDismiss) {
         Surface(
-            shape = RoundedCornerShape(16.dp),
+            shape = Shapes.medium,
             color = MaterialTheme.colorScheme.surface,
             tonalElevation = 6.dp,
         ) {

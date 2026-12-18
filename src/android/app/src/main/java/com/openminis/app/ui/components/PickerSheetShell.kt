@@ -49,6 +49,7 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.openminis.app.ui.tokens.MinisShape
 import com.openminis.app.R
 import com.openminis.app.ui.theme.IosBlue
 import com.openminis.app.ui.theme.IosGreen
@@ -205,7 +206,7 @@ internal fun PickerSheetShell(
                                 isError = false,
                                 interactionSource = searchInteraction,
                                 colors = OutlinedTextFieldDefaults.colors(),
-                                shape = RoundedCornerShape(50),
+                                shape = CircleShape,
                             )
                         },
                     )
@@ -242,10 +243,10 @@ internal fun PickerSectionCard(
             .padding(horizontal = 16.dp, vertical = 6.dp)
             .background(
                 MaterialTheme.colorScheme.surfaceContainerHigh,
-                RoundedCornerShape(14.dp),
+                MinisShape.tile,
             )
             .then(
-                if (clipChildren) Modifier.clip(RoundedCornerShape(14.dp)) else Modifier,
+                if (clipChildren) Modifier.clip(MinisShape.tile) else Modifier,
             ),
         content = content,
     )
@@ -416,7 +417,7 @@ internal fun PickerActiveBadge() {
         modifier = Modifier
             .background(
                 badgeTint.copy(alpha = 0.1f),
-                RoundedCornerShape(50),
+                CircleShape,
             )
             .padding(horizontal = 5.dp, vertical = 1.dp),
     )

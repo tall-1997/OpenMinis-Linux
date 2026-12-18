@@ -138,8 +138,8 @@ internal fun RenderTable(block: MdBlock.Table) {
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(6.dp))
-                .border(1.dp, colors.tableBorder, RoundedCornerShape(6.dp))
+                .clip(Shapes.chip)
+                .border(1.dp, colors.tableBorder, Shapes.chip)
                 // Record this draw pass into the GraphicsLayer so Copy Table
                 // Image can materialise the styled table (cells, borders, header
                 // shading, inline code) via toImageBitmap() — drawLayer also
