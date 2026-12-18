@@ -200,29 +200,6 @@ fun SettingsScreen(
                     onClick = onSkillsClick,
                 )
                 SettingsRow(
-                    icon = m3Icon(Icons.Outlined.TravelExplore),
-                    iconColor = IosGreen,
-                    title = stringResource(R.string.settings_web_search),
-                    subtitle = stringResource(R.string.settings_web_search_subtitle),
-                    onClick = onWebSearchClick,
-                )
-                // [GH#131] Session lifecycle hooks (start / response / end).
-                SettingsRow(
-                    icon = m3Icon(Icons.Outlined.Build),
-                    iconColor = IosOrange,
-                    title = stringResource(R.string.settings_lifecycle_hooks),
-                    subtitle = stringResource(R.string.settings_lifecycle_hooks_subtitle),
-                    onClick = onLifecycleHooksClick,
-                )
-                SettingsRow(
-                    icon = m3Icon(Icons.Outlined.Translate),
-                    iconColor = IosBlue,
-                    title = stringResource(R.string.settings_translate),
-                    subtitle = stringResource(R.string.settings_translate_subtitle),
-                    onClick = onTranslateClick,
-                )
-                // [T-soul-md] insertion between Skills and Memory per spec.
-                SettingsRow(
                     icon = m3Icon(Icons.Outlined.AutoAwesome),
                     iconColor = IosOrange,
                     title = stringResource(R.string.settings_soul),
@@ -247,7 +224,39 @@ fun SettingsScreen(
                     title = stringResource(R.string.settings_mcp),
                     subtitle = stringResource(R.string.settings_mcp_subtitle),
                     onClick = onMcpClick,
+                    showDivider = false,
                 )
+            }
+
+            // [T-settings-ia-split] 原本 10 项的「Agent 运行时」拆成两组。
+            // 上组回答「它能做什么」（多智能体 / 技能 / 灵魂 / 记忆 / MCP），
+            // 下组回答「它怎么做事」（联网、生命周期、翻译、插件市场、环境变量）。
+            // 原顺序里两类是交错的（联网夹在技能和灵魂之间），找 MCP 和找翻译
+            // 要翻同一份长列表；重排后每组内部是同一类问题。
+            SettingsSection(header = stringResource(R.string.settings_section_agent_behavior)) {
+                SettingsRow(
+                    icon = m3Icon(Icons.Outlined.TravelExplore),
+                    iconColor = IosGreen,
+                    title = stringResource(R.string.settings_web_search),
+                    subtitle = stringResource(R.string.settings_web_search_subtitle),
+                    onClick = onWebSearchClick,
+                )
+                // [GH#131] Session lifecycle hooks (start / response / end).
+                SettingsRow(
+                    icon = m3Icon(Icons.Outlined.Build),
+                    iconColor = IosOrange,
+                    title = stringResource(R.string.settings_lifecycle_hooks),
+                    subtitle = stringResource(R.string.settings_lifecycle_hooks_subtitle),
+                    onClick = onLifecycleHooksClick,
+                )
+                SettingsRow(
+                    icon = m3Icon(Icons.Outlined.Translate),
+                    iconColor = IosBlue,
+                    title = stringResource(R.string.settings_translate),
+                    subtitle = stringResource(R.string.settings_translate_subtitle),
+                    onClick = onTranslateClick,
+                )
+                // [T-soul-md] insertion between Skills and Memory per spec.
                 SettingsRow(
                     icon = m3Icon(Icons.Outlined.Extension),
                     iconColor = IosOrange,
@@ -336,19 +345,17 @@ fun SettingsScreen(
             }
 
             // -- Network [port-upstream-1.16] --
-            SettingsSection(header = stringResource(R.string.settings_network_title)) {
+            // [T-settings-ia-split] 网络与权限原本各是一个单条目分组，
+            // 两行标题只为两行内容。它们同属「系统级配置」（能连什么、
+            // 被允许做什么），合并后标题数与内容数匹配。
+            SettingsSection(header = stringResource(R.string.settings_section_system)) {
                 SettingsRow(
                     icon = m3Icon(Icons.Outlined.Wifi),
                     iconColor = IosBlue,
                     title = stringResource(R.string.settings_network_title),
                     subtitle = stringResource(R.string.settings_network_subtitle),
                     onClick = onNetworkClick,
-                    showDivider = false,
                 )
-            }
-
-            // -- Permissions --
-            SettingsSection(header = stringResource(R.string.settings_section_permissions)) {
                 SettingsRow(
                     icon = m3Icon(Icons.Outlined.Shield),
                     iconColor = IosBlue,
@@ -363,9 +370,12 @@ fun SettingsScreen(
                 )
             }
 
-            // -- Background & Notifications (T50) --
+            // -- Runtime & diagnostics --
+            // [T-settings-ia-split] 后台通知与日志原本是两个单条目分组，
+            // 各占一行标题。它们回答同一类问题（应用在后台怎么运行、出问题
+            // 去哪看），合并后少一层标题，也少一次视觉跳跃。
             SettingsSection(
-                header = stringResource(R.string.bg_section_header),
+                header = stringResource(R.string.settings_section_runtime),
                 footer = stringResource(R.string.bg_section_footer),
             ) {
                 SettingsRow(
@@ -374,12 +384,7 @@ fun SettingsScreen(
                     title = stringResource(R.string.bg_section_header),
                     subtitle = stringResource(R.string.bg_section_subtitle),
                     onClick = onBackgroundClick,
-                    showDivider = false,
                 )
-            }
-
-            // -- Logs --
-            SettingsSection(header = stringResource(R.string.settings_section_logs)) {
                 SettingsRow(
                     icon = m3Icon(Icons.Outlined.Description),
                     iconColor = IosBlue,

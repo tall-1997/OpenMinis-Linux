@@ -115,6 +115,7 @@
     <string name="mic_permission_message">语音输入需要麦克风权限。点击「打开设置」以为 Minis Ultra 授权。</string>
     <string name="mic_permission_open_settings">打开设置</string>
     <string name="mic_permission_cancel">取消</string>
+    <string name="settings_section_runtime">运行与诊断</string>
     <string name="bg_section_header">后台与通知</string>
     <string name="bg_section_subtitle">任务通知与悬浮状态层</string>
     <string name="bg_keepalive_moved_footer">电池优化与 OEM 自启动已统一到「权限」页，与其它系统授权放在一起。</string>
@@ -176,6 +177,7 @@
     <string name="settings_token_usage_subtitle">跨提供商追踪 API 使用情况</string>
     <string name="settings_section_appearance">外观</string>
     <string name="settings_appearance_subtitle">主题、字号与显示</string>
+    <string name="settings_section_agent_behavior">行为与扩展</string>
     <string name="settings_section_agent_runtime">Agent 运行时</string>
     <string name="settings_skills">技能</string>
     <string name="settings_skills_subtitle">管理 Minis Ultra Agent 的技能与指令</string>
@@ -490,6 +492,9 @@
     <string name="settings_env_vars_subtitle">注入到沙箱内的变量</string>
     <string name="settings_section_storage">存储</string>
     <string name="settings_storage_subtitle">管理 Ubuntu rootfs 并浏览文件</string>
+    <string name="settings_section_system">系统与网络</string>
+    <string name="settings_network_title">网络</string>
+    <string name="settings_network_subtitle">路由、Tailscale 与代理</string>
     <string name="settings_section_permissions">权限</string>
     <string name="settings_permissions_subtitle">系统权限与逐工具访问：无障碍、Shizuku、主机 su、隐私档位；各工具的 Agent 权限在此页逐项配置。</string>
     <string name="chat_menu_perm_yoyo">完全访问</string>

@@ -137,6 +137,7 @@
     <string name="mic_permission_cancel">Cancel</string>
 
     <!-- T50: Background & notifications -->
+    <string name="settings_section_runtime">Runtime &amp; diagnostics</string>
     <string name="bg_section_header">Background &amp; notifications</string>
     <string name="bg_section_subtitle">Task notifications and the floating status overlay</string>
     <string name="bg_keepalive_moved_footer">Battery optimisation and OEM autostart live on the Permissions page, together with the other system grants.</string>
@@ -209,6 +210,7 @@
     <string name="settings_token_usage_subtitle">Track API usage across providers</string>
     <string name="settings_section_appearance">Appearance</string>
     <string name="settings_appearance_subtitle">Theme, font size, and display</string>
+    <string name="settings_section_agent_behavior">Behaviour &amp; extensions</string>
     <string name="settings_section_agent_runtime">Agent Runtime</string>
     <string name="settings_skills">Skills</string>
     <string name="settings_skills_subtitle">Manage Minis Ultra Agent skills and instructions</string>
@@ -535,6 +537,9 @@
     <string name="settings_env_vars_subtitle">Variables injected into the sandbox</string>
     <string name="settings_section_storage">Storage</string>
     <string name="settings_storage_subtitle">Manage Ubuntu Linux rootfs and browse files</string>
+    <string name="settings_section_system">System &amp; network</string>
+    <string name="settings_network_title">Network</string>
+    <string name="settings_network_subtitle">Routing, Tailscale and proxies</string>
     <string name="settings_section_permissions">Permissions</string>
     <string name="settings_permissions_subtitle">System privileges and per-tool access: accessibility, Shizuku, host su, privacy level. Agent permission for each tool is set on this page.</string>
     <!-- [#31] Four-tier session tool gate (cycle order ASK → SAFE_AUTO → YOLO → OFF). -->
