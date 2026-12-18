@@ -1,6 +1,7 @@
 package com.openminis.app.ui.sandbox
 
 import com.openminis.app.R
+import com.openminis.app.ui.components.BreadcrumbBar
 import androidx.compose.ui.res.stringResource
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -129,8 +130,9 @@ fun FileBrowserScreen(
                 .padding(padding),
         ) {
             // Breadcrumb bar
+            // [T-breadcrumb-unify] 共享组件；末段为当前目录，不可点。
             BreadcrumbBar(
-                pathComponents = state.pathComponents,
+                segments = state.pathComponents,
                 onNavigate = { index -> viewModel.navigateToPathComponent(index) },
             )
 
@@ -239,38 +241,6 @@ fun FileBrowserScreen(
                 }
             },
         )
-    }
-}
-
-@Composable
-private fun BreadcrumbBar(
-    pathComponents: List<String>,
-    onNavigate: (Int) -> Unit,
-) {
-    val scrollState = rememberScrollState()
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .horizontalScroll(scrollState)
-            .padding(horizontal = 16.dp, vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        pathComponents.forEachIndexed { index, component ->
-            Text(
-                text = component,
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.clickable { onNavigate(index) },
-            )
-            if (index < pathComponents.lastIndex) {
-                Icon(
-                    m3Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight),
-                    contentDescription = null,
-                    modifier = Modifier.size(16.dp),
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-        }
     }
 }
 

@@ -83,6 +83,7 @@ import com.openminis.app.ui.theme.ChatColors
 // this composable's chat caller (ChatSubAgentBar) is outside this wave and
 // would keep rendering with the default null. Report documents the retained
 // dependency.
+import com.openminis.app.ui.chat.BrokenImagePlaceholder
 import com.openminis.app.ui.chat.LocalMarkdownSessionId
 import com.openminis.app.ui.chat.resolveMdMediaFile
 import kotlinx.coroutines.Dispatchers
@@ -159,43 +160,14 @@ private fun openMediaExternally(context: Context, file: File, mime: String) {
 // -- Image block --
 
 /**
- * Markdown-package stand-in for chat's internal BrokenImagePlaceholder
- * (#15 of the fix wave): the placeholder is a pure leaf visual, so it is
- * replicated here instead of importing chat's copy. Visual parity — toolBg
- * fill, broken-image glyph, alt text — is kept via the shared theme palette.
+ * 图片加载失败时的占位。
+ *
+ * 之前这里复制了一份 chat 包的同名实现（原注释：「replicated here instead of
+ * importing chat's copy」），两份逐行相同，只有全限定名与 import 的写法差异。
+ * chat 版已是 internal 且 markdown 包本就依赖 chat（LocalMarkdownSessionId、
+ * resolveMdMediaFile），复制没有任何收益，已改为直接引用。
  */
-@Composable
-private fun BrokenImagePlaceholder(alt: String?) {
-    val palette = LocalChatPalette.current
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .aspectRatio(4f / 3f)
-            .background(palette.toolBg),
-        contentAlignment = Alignment.Center,
-    ) {
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(4.dp),
-            modifier = Modifier.padding(12.dp),
-        ) {
-            Icon(
-                imageVector = m3Icon(Icons.Outlined.BrokenImage),
-                contentDescription = null,
-                modifier = Modifier.size(28.dp),
-                tint = palette.secondaryText,
-            )
-            Text(
-                text = alt?.takeIf { it.isNotBlank() } ?: "Image not available",
-                fontSize = MinisTypography.foot,
-                color = palette.secondaryText,
-                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-                maxLines = 2,
-                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
-            )
-        }
-    }
-}
+
 
 @Composable
 internal fun MinisImageBlock(block: MarkdownParser.Block.Image) {

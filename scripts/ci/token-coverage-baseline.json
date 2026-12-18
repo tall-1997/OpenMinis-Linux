@@ -554,7 +554,7 @@
     "src/android/app/src/main/java/com/openminis/app/ui/markdown/MarkdownMedia.kt": {
       "color": 0,
       "sp": 0,
-      "dp": 29
+      "dp": 26
     },
     "src/android/app/src/main/java/com/openminis/app/ui/markdown/MarkdownText.kt": {
       "color": 1,
@@ -609,7 +609,7 @@
     "src/android/app/src/main/java/com/openminis/app/ui/sandbox/FileBrowserScreen.kt": {
       "color": 0,
       "sp": 0,
-      "dp": 16
+      "dp": 13
     },
     "src/android/app/src/main/java/com/openminis/app/ui/sandbox/FilePreviewPdf.kt": {
       "color": 0,
@@ -1159,7 +1159,7 @@
     "src/android/app/src/main/java/com/openminis/app/ui/settings/backup/RestoreBrowseScreen.kt": {
       "color": 0,
       "sp": 0,
-      "dp": 34
+      "dp": 30
     },
     "src/android/app/src/main/java/com/openminis/app/ui/terminal/TerminalScreen.kt": {
       "color": 7,
