@@ -346,13 +346,21 @@ def main():
         for f in old:
             if f not in now:
                 merged[f] = {k: 0 for k in ('color', 'sp', 'dp')}
+        # [T-allowlist-preserved] allowlist 必须随收紧一起保留。之前这里
+        # 只写 note/files/exempt，于是每次 --update-baseline 都会静默清空
+        # allowlist —— 而 allowlist 存的正是 reason + caps 双重校验，清空它
+        # 等于把加固降级成普通预算。收紧预算不该丢掉已有的豁免说明。
+        previous_allow = json.loads(BASELINE.read_text(encoding='utf-8')).get('allowlist', {})
         BASELINE.write_text(json.dumps(
             {'note': '未命名字面量预算，只许下调。由 --update-baseline 生成。'
                      ' exempt 记录每个豁免行的数值指纹：值变了必须重新登记，'
                      '否则按行放行的豁免就成了绕过棘轮的洞。',
              'files': dict(sorted(merged.items())),
              'exempt': dict(sorted((f, dict(sorted(v.items(), key=lambda x: int(x[0]))))
-                                   for f, v in prints.items()))},
+                                   for f, v in prints.items())),
+             # 只保留仍存在于 files 的条目，避免留下陈旧 allowlist。
+             'allowlist': dict(sorted((f, v) for f, v in previous_allow.items()
+                                      if f in merged))},
             ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
         print('token coverage: baseline 写入 %s' % BASELINE.relative_to(ROOT))
         print('  合计预算 color/sp/dp = %s' % totals(merged))

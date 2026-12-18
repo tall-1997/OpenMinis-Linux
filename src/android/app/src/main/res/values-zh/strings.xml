@@ -299,6 +299,7 @@
     <string name="mcp_transport_stdio">STDIO</string>
     <string name="mcp_tab_form">表单</string>
     <string name="mcp_tab_import">导入 JSON</string>
+    <string name="mcp_form_advanced_section">高级选项</string>
     <string name="mcp_form_name">名称</string>
     <string name="mcp_form_name_placeholder">例如 notion</string>
     <string name="mcp_form_note">备注（展示给 AI）</string>

@@ -334,6 +334,7 @@
     <string name="mcp_transport_stdio">STDIO</string>
     <string name="mcp_tab_form">Form</string>
     <string name="mcp_tab_import">Import JSON</string>
+    <string name="mcp_form_advanced_section">Advanced options</string>
     <string name="mcp_form_name">Name</string>
     <string name="mcp_form_name_placeholder">e.g. notion</string>
     <string name="mcp_form_note">Note (shown to the Agent)</string>

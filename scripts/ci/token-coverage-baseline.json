@@ -814,7 +814,7 @@
     "src/android/app/src/main/java/com/openminis/app/ui/settings/MCPIntegrationsScreen.kt": {
       "color": 0,
       "sp": 0,
-      "dp": 30
+      "dp": 11
     },
     "src/android/app/src/main/java/com/openminis/app/ui/settings/MCPMergedServerList.kt": {
       "color": 0,
@@ -830,6 +830,16 @@
       "color": 2,
       "sp": 0,
       "dp": 16
+    },
+    "src/android/app/src/main/java/com/openminis/app/ui/settings/McpFormComponents.kt": {
+      "color": 0,
+      "sp": 0,
+      "dp": 6
+    },
+    "src/android/app/src/main/java/com/openminis/app/ui/settings/McpFormTab.kt": {
+      "color": 0,
+      "sp": 0,
+      "dp": 13
     },
     "src/android/app/src/main/java/com/openminis/app/ui/settings/MemoryManagementScreen.kt": {
       "color": 0,
@@ -1231,6 +1241,40 @@
       "429": "14 20",
       "430": "12 16",
       "431": "11"
+    }
+  },
+  "allowlist": {
+    "src/android/app/src/main/java/com/openminis/app/ui/settings/EmbeddedSectionScaffold.kt": {
+      "reason": "既有文件（fc4603d8 设置收口时引入），唯一一处 4.dp 是 padding 内边距，不是圆角，不在 MinisShape 管辖内。只降不升。",
+      "caps": {
+        "color": 0,
+        "sp": 0,
+        "dp": 1
+      }
+    },
+    "src/android/app/src/main/java/com/openminis/app/ui/settings/McpFormComponents.kt": {
+      "reason": "MCP 表单通用组件（env 变量选择器），从 MCPIntegrationsScreen.kt 抽出。6 处 dp 随组件原样搬家，非新增。本轮只拆分不改视觉。只降不升。",
+      "caps": {
+        "color": 0,
+        "sp": 0,
+        "dp": 6
+      }
+    },
+    "src/android/app/src/main/java/com/openminis/app/ui/settings/McpFormTab.kt": {
+      "reason": "MCP 表单功能层，从 MCPIntegrationsScreen.kt 抽出以回到架构行数上限内。13 处 dp 随函数体原样搬家，非新增（抽出前该文件 30 处，抽出后三文件合计仍 30）。本轮只拆分不改视觉。只降不升。",
+      "caps": {
+        "color": 0,
+        "sp": 0,
+        "dp": 13
+      }
+    },
+    "src/android/app/src/main/java/com/openminis/app/ui/theme/Theme.kt": {
+      "reason": "设计系统的定义文件：三色系统契约明文允许原始 Color 字面量只出现在 Theme.kt / ChatColors.kt / AccentTokens.kt。这里的上限记录 M3 角色补齐后的实测值，只降不升。",
+      "caps": {
+        "color": 65,
+        "sp": 0,
+        "dp": 10
+      }
     }
   }
 }
