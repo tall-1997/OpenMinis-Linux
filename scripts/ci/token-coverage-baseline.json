@@ -884,7 +884,7 @@
     "src/android/app/src/main/java/com/openminis/app/ui/settings/ModelGroupsScreen.kt": {
       "color": 0,
       "sp": 0,
-      "dp": 29
+      "dp": 27
     },
     "src/android/app/src/main/java/com/openminis/app/ui/settings/ModelSlotPicker.kt": {
       "color": 0,
@@ -964,7 +964,7 @@
     "src/android/app/src/main/java/com/openminis/app/ui/settings/ProviderListScreen.kt": {
       "color": 0,
       "sp": 0,
-      "dp": 41
+      "dp": 38
     },
     "src/android/app/src/main/java/com/openminis/app/ui/settings/ProviderOAuthBlock.kt": {
       "color": 0,

@@ -1820,6 +1820,8 @@
     <string name="settings_shared_folders">Shared Folders</string>
     <string name="settings_shared_folders_subtitle">Browse /var/minis shared, skills, and memory</string>
     <string name="shared_folders_title">Shared Folders</string>
+    <string name="shared_folders_empty">No shared folders yet</string>
+    <string name="shared_folders_empty_desc">Directories created in the sandbox appear here.</string>
     <string name="shared_folders_info_banner">These directories are visible inside the Linux sandbox. Skills and Memory are maintained by Minis Ultra Agent tools — do not edit manually.</string>
     <string name="shared_folder_name_shared">Shared</string>
     <string name="shared_folder_name_skills">Skills</string>

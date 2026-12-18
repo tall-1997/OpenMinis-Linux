@@ -1,5 +1,6 @@
 package com.openminis.app.ui.settings
 
+import com.openminis.app.ui.tokens.Minis
 import com.openminis.app.ui.tokens.MinisShape
 import com.openminis.app.ui.theme.IosBlue
 import com.openminis.app.ui.theme.IosGreen
@@ -23,6 +24,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.Folder
+import androidx.compose.material.icons.outlined.FolderShared
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -42,6 +44,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.openminis.app.R
+import com.openminis.app.ui.components.EmptyStateCard
 
 /**
  * Settings → Shared Folders. Mirrors iOS SharedFoldersView.
@@ -70,6 +73,17 @@ fun SharedFoldersScreen(
                 .padding(padding),
         ) {
             InfoBanner()
+            // [T-empty-state-unify] 之前这里直接 items() 渲染，空列表时整屏
+            // 只剩一条说明横幅，用户无法判断是「还没有」还是「加载失败」。
+            if (SharedFolderRegistry.entries.isEmpty()) {
+                EmptyStateCard(
+                    icon = m3Icon(Icons.Outlined.FolderShared),
+                    text = stringResource(R.string.shared_folders_empty),
+                    subText = stringResource(R.string.shared_folders_empty_desc),
+                    modifier = Modifier.padding(horizontal = Minis.dimens.spaceXl.dp, vertical = Minis.dimens.spaceMd.dp),
+                )
+                return@Column
+            }
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),
                 verticalArrangement = Arrangement.spacedBy(8.dp),

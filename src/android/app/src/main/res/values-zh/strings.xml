@@ -1631,6 +1631,8 @@
     <string name="settings_shared_folders">共享文件夹</string>
     <string name="settings_shared_folders_subtitle">浏览 /var/minis 下的共享、技能、记忆目录</string>
     <string name="shared_folders_title">共享文件夹</string>
+    <string name="shared_folders_empty">暂无共享文件夹</string>
+    <string name="shared_folders_empty_desc">在沙箱中创建的目录会显示在这里。</string>
     <string name="shared_folders_info_banner">这些目录在 Linux 沙箱内可见，技能与记忆由 Minis Ultra Agent 工具自动维护，请勿手动修改。</string>
     <string name="shared_folder_name_shared">共享</string>
     <string name="shared_folder_name_skills">技能</string>

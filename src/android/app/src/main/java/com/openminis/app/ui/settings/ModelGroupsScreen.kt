@@ -64,6 +64,7 @@ import com.openminis.app.data.model.ModelGroup
 import com.openminis.app.data.repository.AutoModelGroups
 import com.openminis.app.data.repository.ProviderRepository
 import com.openminis.app.R
+import com.openminis.app.ui.components.EmptyStateCard
 import com.openminis.app.ui.components.MinisOutlinedButton
 import com.openminis.app.ui.components.MinisTextButton
 import androidx.compose.material.icons.filled.Edit
@@ -177,31 +178,16 @@ fun ModelGroupsScreen(
 
                 if (groups.isEmpty()) {
                     item("empty_state") {
-                        Column(
+                        // [T-empty-state-unify] 统一空态卡片。
+                        EmptyStateCard(
+                            icon = m3Icon(Icons.Default.Layers),
+                            text = stringResource(R.string.model_groups_no_model_groups),
+                            subText = stringResource(R.string.model_groups_groups_let_you_combine_models_for_fallba),
+                            iconSize = 48.dp,
                             modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 16.dp, vertical = 32.dp),
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                        ) {
-                            Icon(
-                                m3Icon(Icons.Default.Layers),
-                                contentDescription = null,
-                                modifier = Modifier.size(48.dp),
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                            Spacer(modifier = Modifier.height(12.dp))
-                            Text(
-                                text = stringResource(R.string.model_groups_no_model_groups),
-                                style = MaterialTheme.typography.titleMedium,
-                                color = MaterialTheme.colorScheme.onSurface,
-                            )
-                            Spacer(modifier = Modifier.height(4.dp))
-                            Text(
-                                text = stringResource(R.string.model_groups_groups_let_you_combine_models_for_fallba),
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
+                                .padding(horizontal = 16.dp)
+                                .padding(top = 20.dp),
+                        )
                     }
                 } else {
                     // [T-android-modelgroup-reorder] Groups are individual LazyColumn items keyed "group:<id>" (not one item wrapping a forEach), so ReorderableLazyListState can reorder them; drag lives on the leading handle.

@@ -80,6 +80,7 @@ import com.openminis.app.ui.components.SwipeRowAction
 import com.openminis.app.ui.components.SwipeRowActions
 import com.openminis.app.logging.AppLogger
 import com.openminis.app.R
+import com.openminis.app.ui.components.EmptyStateCard
 
 
 
@@ -373,34 +374,16 @@ fun ProviderListScreen(
             Spacer(Modifier.height(8.dp))
         }
         if (instances.isEmpty()) {
-            Column(
+            // [T-empty-state-unify] 统一空态卡片：结构与 ModelGroups /
+            // SharedFolders 等处一致，间距由组件保证，不再各写一遍。
+            EmptyStateCard(
+                icon = m3Icon(Icons.Outlined.VpnKey),
+                text = stringResource(R.string.provider_list_no_providers_configured),
+                subText = stringResource(R.string.provider_list_add_a_provider_to_get_started),
                 modifier = Modifier
-                    .fillMaxWidth()
                     .padding(top = 20.dp)
-                    .padding(horizontal = 16.dp)
-                    .clip(MinisShape.tile)
-                    .background(MaterialTheme.colorScheme.surfaceContainerLow)
-                    .padding(vertical = 32.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                Icon(
-                    imageVector = m3Icon(Icons.Outlined.VpnKey),
-                    contentDescription = null,
-                    modifier = Modifier.size(36.dp),
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                Text(
-                    text = stringResource(R.string.provider_list_no_providers_configured),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                Text(
-                    text = stringResource(R.string.provider_list_add_a_provider_to_get_started),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
+                    .padding(horizontal = 16.dp),
+            )
         } else {
             val pinnedInstances = instances.filter { it.pinned }
             if (pinnedInstances.isNotEmpty()) {
