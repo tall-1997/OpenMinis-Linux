@@ -89,8 +89,6 @@ git rebase origin/main                 # 或 rebase 到指定 tag：git rebase <
    `ui/settings/SoulSettingsScreen.kt`、`strings.xml`（上游加新键时）、`build.gradle.kts`（依赖行）
 2. **冲突解决原则**：上游新特性优先保留；我们的功能块按本文件第三节的映射原样保留；
    系统提示区冲突时以上游新结构为骨架、把 Ubuntu/Minis Ultra 措辞重新套回去。
-3. **版本号**：rebase 到上游新 tag 后，把 `build.gradle.kts` 的 `versionCode = 37001` 改为
-   `上游vc*1000+001`、`minisBaseVersionName = "<上游版本>.001"`。
 3. **版本号（按提交自动递增）**：后缀 = `git rev-list --count 1a71df0..HEAD`，
    每次提交构建自动 +1，无需手动改。rebase 到上游新 tag 时，把
    `build.gradle.kts` 顶层的 `upstreamVersionCode`、`upstreamVersionName`
@@ -120,3 +118,43 @@ git rebase origin/main                 # 或 rebase 到指定 tag：git rebase <
 - [ ] 首启装 Ubuntu rootfs：guest 内 `cat /etc/os-release` = Ubuntu 24.04；`apt-get update` 走 ports.ubuntu.com；`which bash` 为 GNU bash
 - [ ] 模型回答中自述环境为 Ubuntu 24.04 + apt（不再出现 Alpine/apk）
 - [ ] About 页版本显示 1.15.001；仓库链接指向 tall-1997/OpenMinis-Linux
+
+## 七、上游 1.16 对照（2026-12-18 按代码核查）
+
+> 核查对象：上游 tag `1.16`（`91901db`，2026-12-12，Android 1.16 正式版；`versionName` 字面量仍是 `1.16-beta.10`、`versionCode 48`）。
+> 自 ultra 基线 `1a71df0` 起：**22 个提交、2762 个文件、+555,850 / -40,426**。
+> **结论：清单里的功能，上游 1.16 一项都没有真正实现。** 唯一接近的两处是
+> ①人格长度上限从「1600 字 / 1000 词」放宽为「3000 tokens」但**仍是硬上限**；
+> ②上游自己新增了签名配置（`MINIS_KEYSTORE_*` 环境变量），**不是** fork 的签名 keystore 链。
+> 因此本次不需要因为"上游实现了"而删除任何 ultra 功能；rebase 时按下面各行处理。
+
+| 清单项（§二/§三） | 1.16 实现？ | 1.16 代码证据 | 对 ultra 的含义 |
+|---|---|---|---|
+| 人格文件长度不再截断（`0271667`） | ❌ 未实现（**部分放宽**） | `SoulStore.kt:288` `BODY_TOKEN_LIMIT = 3000`；`:319` `isOverLimit()` 仍返回 `OverLimit(count, cap)`；`:716-718` 超限仍回退 identity-only；`ConfigBuiltins.kt:1884-1891` writer 仍抛 `InvalidValue("Over limit…")`；`SoulSettingsScreen.kt:832` 仍显示 `soul_count_tokens` 上限 | 不能删。且 1.16 把 `SoulBodyLimitCheck` 改成 `OverLimit(count, cap)`（原 `OverLimitChinese/English` 没了）、字符串改成 token 版 → 我们的 `isOverLimit` 恒 Ok、计数纯显示 patch 需按新结构重做 |
+| 自定义导入人格文件（`5916f0d`） | ❌ 未实现 | 无 `PersonaPromptLibrary` / `PersonaSessionOverride` / `SoulPromptEditorScreen`；`SoulStore.identitySection(context)` 仍是单参（`:661`），无 provider/session 概念；`SoulSettingsScreen` 没有 persona 文件选择器（只有头像 `PickVisualMedia`） | 整套保留。1.16 新增的 `SoulUserProfile.kt`（用户称呼/头像）和 `SoulIconCrop.kt`（头像裁剪）不是人格库，别混淆；`SoulSettingsScreen`/`SoulStore`/`ChatViewModel` 需重新接线 |
+| 358 厂商图标（`b5676d2`/`585903a`/`1fabe8f`） | ❌ 未实现 | 1.16 `res/` 下 SVG 数为 0，无 `ic_brand_*`；无 `ModelBrand*`/`VendorMark`/`BrandAccent` 文件；无 coil-svg / SvgDecoder；`widget/WidgetProviderIcons.kt:16` 注释直言 "The app ships no vendor logos and this adds none"（用的是系统 material 图标） | 资源、核心层、四处接线全部保留。1.16 的 `WidgetProviderIcons` 是小组件用的 provider 类型图标，不是厂商 logo |
+| Root/su 首选、Shizuku 次选（`a5d65dd`） | ❌ 未实现 | 无 `SuOffloadHandler`/`HostSuFallback`/`HostSuManager`/`SuPermissionScreen`；`ShizukuManager.kt:116` `runProcess()` 仍只走 binder（not ready → 126）；`OffloadPermissionManager.toolRegistry` 只有 `a11y_cli`/`shizuku_cli`，无 `su_cli` | 整套保留。1.16 无 `OffloadPermissionManager.isRegistered()`（这是我们 patch 加的），重做 su handler 时别丢 |
+| 特权后端 UI 显示 su（`fb0bade`） | ❌ 未实现 | `OffloadPermissionScreen` 只有 a11y 与 shizuku 两张 `IntegrationSection`；1.16 把 `IntegrationSection` 重构成 `agentPolicyRow` lambda + `sectionHeaderRes: Int?` | 保留，并按 1.16 新签名重新插 su 卡片 |
+| Ubuntu 24.04 沙箱（`5dca73d`） | ❌ 未实现 | `scripts/prepare_android_sandbox.sh:21-27` 仍是 `ALPINE_VERSION=3.21` / `alpine-minirootfs-3.21.3-aarch64.tar.gz`；`RootfsManager.kt:42` `rootfsDir = …/"alpine-rootfs"`、`:771-772` `ROOTFS_ASSET = "alpine-minirootfs.tar.gz"`；java/scripts 中无 ubuntu 字样 | 整套保留。1.16 对 `RootfsManager.kt`（89 行）、`PRootKernel.kt`（12 行）有改动 → 需重新三路合并 |
+| 系统提示 Ubuntu+apt（`b6bdc6d`） | ❌ 未实现 | `SoulStore.kt:633` `IDENTITY_TEMPLATE` 仍 "(Alpine Linux via PRoot, aarch64)"；`ChatViewModel.kt:18289` 起仍 `apk add`、`apk search py3-`、`apk add openjdk21-jdk`、`BusyBox ash`；`HelperRunner.kt:370` 仍 "app called Minis … (Alpine Linux, aarch64)"；`AgentTools.kt:121` 仍 "Alpine Linux via PRoot" | 保留并重贴到 1.16 的新提示文本上（`ChatViewModel.kt` 1.16 改了 4163 行） |
+| 品牌 Minis Ultra / 包名 / 图标 / 签名（`14286f6`） | ❌ 未实现（签名有自有方案） | `app_name` 仍 `Minis`；`applicationId = "com.openminis.app"`；无 `com.openminis.ultra` / "Minis Ultra" 字符串；launcher 图标与 1.15 相同（未换）。签名：1.16 **新增** `signingConfigs { create("minis") }`，读 `MINIS_KEYSTORE_PATH` / `MINIS_KEYSTORE_PASSWORD` / `MINIS_KEY_ALIAS`，无 tracked keystore、无 `signing.properties`、无 `release.keystore` | 保留。`build.gradle.kts` 会冲突：需保留我们的 `MINIS_UPLOAD_*` → `signing.properties` → `release.keystore` 链，同时不丢 1.16 新增的 `minis` 签名配置（可并存，release 用我们的） |
+| 版本号按提交自动递增（`fc69aa3`/`92066e1`） | ❌ 未实现 | `build.gradle.kts` 仍是硬编码 `versionCode = 48`、`versionName = "1.16-beta.10"`；无 `git rev-list` 计算；无 workflows | 保留。rebase 到 1.16 后把顶层 `upstreamVersionCode=48`、`upstreamVersionName="1.16"`、`ultraBaseline` 换成 1.16 的 commit（`91901db`） |
+| CI 流水线（`94e4f8e`） | ❌ 未实现 | 1.16 `.github/` 只有 `ISSUE_TEMPLATE/bug_report.md` 和 `pull_request_template.md`，**没有 workflows** | 我们的 ultra 版 workflow 继续保留；`prepare_android_sandbox.sh` 改过 → sandbox-assets 缓存键变化会自动重建 rootfs |
+| alpine-rootfs 残留路径修复（`b6bdc6d` 附带） | n/a | 1.16 沙箱仍是 Alpine，`alpine-rootfs` 对它是正确路径 | 无需对照；我们切 Ubuntu 后仍需这些路径为 `ubuntu-rootfs` |
+
+### 1.16 里对我们有影响的上游变化（rebase 前必读）
+
+- **`SoulBodyLimitCheck` 结构变了**：1.16 把 `OverLimitChinese/OverLimitEnglish` 合并为 `OverLimit(count, cap)`，
+  `SoulStore.isOverLimit` 改为 token 计数（`BODY_TOKEN_LIMIT = 3000`），`ConfigBuiltins.soul.body` 描述/校验同步改写。
+  我们的 `0271667`（`isOverLimit` 恒 Ok）与 `5916f0d`（`identitySection` 三参 + 人格库）都要在这个新结构上重做。
+- **`ChatViewModel.kt` 大改（4163 行）**：系统提示块（`18289` 起）行号/措辞结构变了但内容仍是 Alpine；重贴 Ubuntu 措辞。
+- **`OffloadPermissionScreen` 重构成 `IntegrationSection(agentPolicyRow = …)`**，`sectionHeaderRes` 可空 → su 卡片插入点要重找。
+- **`SettingsRow` 1.16 新增 `below` 参数（没有 `leading`）**：我们的 `leading` 槽位（图标接线用）仍需保留。
+- **`build.gradle.kts` 新增 `signingConfigs("minis")` 与 `minisSigning` 等**：与我们的签名链冲突，需要合并两套。
+- **冲突面**：`git merge-tree --write-tree 1.16 ultra` 报 **26 个内容冲突文件**（121 个文件双方都改过）：
+  `build.gradle.kts`、`minis.sh`、`MinisApp.kt`、`SoulStore.kt`、`ConfigBuiltins.kt`、`CrashFileReporter.kt`、
+  `ExitInfoCollector.kt`、`AnthropicProvider.kt`、`PRootKernel.kt`、`RootfsManager.kt`、
+  `AccessibilityOffloadHandler.kt`、`NotificationOffloadHandler.kt`、`ShizukuOffloadHandler.kt`、
+  `AgentForegroundService.kt`、`ChatViewModel.kt`、`AppNavigation.kt`、`RootfsManagementScreen.kt`、
+  `OffloadPermissionScreen.kt`、`SettingsScreen.kt`、`SoulSettingsScreen.kt`、`StorageUsageViewModel.kt`、
+  `SystemPermissionsScreen.kt`、`values/strings.xml`、`values-zh/strings.xml`、`values-zh-rTW/strings.xml`、`values-ru/strings.xml`。
