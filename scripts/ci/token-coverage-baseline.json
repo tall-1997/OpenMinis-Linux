@@ -59,7 +59,7 @@
     "src/android/app/src/main/java/com/openminis/app/ui/browser/BrowserSettingsSheet.kt": {
       "color": 0,
       "sp": 0,
-      "dp": 44
+      "dp": 42
     },
     "src/android/app/src/main/java/com/openminis/app/ui/browser/BrowserSheet.kt": {
       "color": 0,
@@ -89,12 +89,12 @@
     "src/android/app/src/main/java/com/openminis/app/ui/chat/ChatComposerSection.kt": {
       "color": 0,
       "sp": 0,
-      "dp": 54
+      "dp": 46
     },
     "src/android/app/src/main/java/com/openminis/app/ui/chat/ChatComposerWidgets.kt": {
       "color": 2,
       "sp": 0,
-      "dp": 40
+      "dp": 37
     },
     "src/android/app/src/main/java/com/openminis/app/ui/chat/ChatFlatItems.kt": {
       "color": 0,
@@ -164,7 +164,7 @@
     "src/android/app/src/main/java/com/openminis/app/ui/chat/ChatSubAgentBar.kt": {
       "color": 1,
       "sp": 1,
-      "dp": 50
+      "dp": 45
     },
     "src/android/app/src/main/java/com/openminis/app/ui/chat/ChatThinkingLevel.kt": {
       "color": 0,
@@ -174,17 +174,17 @@
     "src/android/app/src/main/java/com/openminis/app/ui/chat/ChatToolDetailUI.kt": {
       "color": 8,
       "sp": 0,
-      "dp": 106
+      "dp": 101
     },
     "src/android/app/src/main/java/com/openminis/app/ui/chat/ChatTopBarSection.kt": {
       "color": 1,
       "sp": 0,
-      "dp": 15
+      "dp": 12
     },
     "src/android/app/src/main/java/com/openminis/app/ui/chat/ChatUserMessageUI.kt": {
       "color": 1,
       "sp": 0,
-      "dp": 38
+      "dp": 33
     },
     "src/android/app/src/main/java/com/openminis/app/ui/chat/ChatVerticalScrollbar.kt": {
       "color": 1,
@@ -214,7 +214,7 @@
     "src/android/app/src/main/java/com/openminis/app/ui/chat/LargeContentGuard.kt": {
       "color": 0,
       "sp": 0,
-      "dp": 16
+      "dp": 14
     },
     "src/android/app/src/main/java/com/openminis/app/ui/chat/LongTextEditorDialog.kt": {
       "color": 0,
@@ -234,12 +234,12 @@
     "src/android/app/src/main/java/com/openminis/app/ui/chat/MinisMarkdownTextToolbar.kt": {
       "color": 0,
       "sp": 0,
-      "dp": 10
+      "dp": 8
     },
     "src/android/app/src/main/java/com/openminis/app/ui/chat/MinisTextKitGesture.kt": {
       "color": 0,
       "sp": 0,
-      "dp": 31
+      "dp": 27
     },
     "src/android/app/src/main/java/com/openminis/app/ui/chat/ModelBrandIcon.kt": {
       "color": 0,
@@ -249,7 +249,7 @@
     "src/android/app/src/main/java/com/openminis/app/ui/chat/MoveToSessionSheet.kt": {
       "color": 8,
       "sp": 0,
-      "dp": 20
+      "dp": 18
     },
     "src/android/app/src/main/java/com/openminis/app/ui/chat/OffloadPermissionDialog.kt": {
       "color": 0,
@@ -259,7 +259,7 @@
     "src/android/app/src/main/java/com/openminis/app/ui/chat/PastedTextBuffer.kt": {
       "color": 0,
       "sp": 0,
-      "dp": 16
+      "dp": 14
     },
     "src/android/app/src/main/java/com/openminis/app/ui/chat/PlanBoardIcons.kt": {
       "color": 0,
@@ -269,12 +269,12 @@
     "src/android/app/src/main/java/com/openminis/app/ui/chat/PlanBoardStyle.kt": {
       "color": 0,
       "sp": 0,
-      "dp": 33
+      "dp": 31
     },
     "src/android/app/src/main/java/com/openminis/app/ui/chat/PlanGoalCard.kt": {
       "color": 0,
       "sp": 0,
-      "dp": 14
+      "dp": 12
     },
     "src/android/app/src/main/java/com/openminis/app/ui/chat/PresentCard.kt": {
       "color": 0,
@@ -349,7 +349,7 @@
     "src/android/app/src/main/java/com/openminis/app/ui/chat/StreamingMarkdownTable.kt": {
       "color": 0,
       "sp": 0,
-      "dp": 7
+      "dp": 5
     },
     "src/android/app/src/main/java/com/openminis/app/ui/chat/StreamingMarkdownText.kt": {
       "color": 0,
@@ -379,7 +379,7 @@
     "src/android/app/src/main/java/com/openminis/app/ui/chat/ToolDetailsClipboardFormat.kt": {
       "color": 1,
       "sp": 0,
-      "dp": 5
+      "dp": 3
     },
     "src/android/app/src/main/java/com/openminis/app/ui/chat/TurnChangesCard.kt": {
       "color": 0,
@@ -409,7 +409,7 @@
     "src/android/app/src/main/java/com/openminis/app/ui/chat/voice/InlineVoicePanelParts.kt": {
       "color": 0,
       "sp": 0,
-      "dp": 30
+      "dp": 27
     },
     "src/android/app/src/main/java/com/openminis/app/ui/chat/voice/SpeechPlayerCapsule.kt": {
       "color": 0,
@@ -439,7 +439,7 @@
     "src/android/app/src/main/java/com/openminis/app/ui/components/ImageGalleryViewer.kt": {
       "color": 1,
       "sp": 0,
-      "dp": 12
+      "dp": 10
     },
     "src/android/app/src/main/java/com/openminis/app/ui/components/MinisAlertDialog.kt": {
       "color": 0,
@@ -469,17 +469,17 @@
     "src/android/app/src/main/java/com/openminis/app/ui/components/ModelEntryPicker.kt": {
       "color": 9,
       "sp": 0,
-      "dp": 55
+      "dp": 51
     },
     "src/android/app/src/main/java/com/openminis/app/ui/components/PickerSheetShell.kt": {
       "color": 0,
       "sp": 0,
-      "dp": 28
+      "dp": 26
     },
     "src/android/app/src/main/java/com/openminis/app/ui/components/QuickTestSheet.kt": {
       "color": 0,
       "sp": 0,
-      "dp": 22
+      "dp": 19
     },
     "src/android/app/src/main/java/com/openminis/app/ui/components/SectionDesign.kt": {
       "color": 0,
@@ -504,12 +504,12 @@
     "src/android/app/src/main/java/com/openminis/app/ui/components/UnifiedModelPickerSheet.kt": {
       "color": 0,
       "sp": 0,
-      "dp": 76
+      "dp": 70
     },
     "src/android/app/src/main/java/com/openminis/app/ui/git/GitPanelChanges.kt": {
       "color": 2,
       "sp": 2,
-      "dp": 24
+      "dp": 22
     },
     "src/android/app/src/main/java/com/openminis/app/ui/git/GitPanelCommitBar.kt": {
       "color": 0,
@@ -529,12 +529,12 @@
     "src/android/app/src/main/java/com/openminis/app/ui/git/GitPanelHeader.kt": {
       "color": 3,
       "sp": 4,
-      "dp": 47
+      "dp": 42
     },
     "src/android/app/src/main/java/com/openminis/app/ui/git/GitPanelHistory.kt": {
       "color": 5,
       "sp": 1,
-      "dp": 25
+      "dp": 23
     },
     "src/android/app/src/main/java/com/openminis/app/ui/git/GitPanelScreen.kt": {
       "color": 5,
@@ -554,7 +554,7 @@
     "src/android/app/src/main/java/com/openminis/app/ui/markdown/MarkdownMedia.kt": {
       "color": 0,
       "sp": 0,
-      "dp": 35
+      "dp": 29
     },
     "src/android/app/src/main/java/com/openminis/app/ui/markdown/MarkdownText.kt": {
       "color": 1,
@@ -569,7 +569,7 @@
     "src/android/app/src/main/java/com/openminis/app/ui/media/InlineMediaPlayer.kt": {
       "color": 0,
       "sp": 0,
-      "dp": 27
+      "dp": 24
     },
     "src/android/app/src/main/java/com/openminis/app/ui/navigation/ChatSplitScaffold.kt": {
       "color": 0,
@@ -594,7 +594,7 @@
     "src/android/app/src/main/java/com/openminis/app/ui/quota/ProviderQuotaSection.kt": {
       "color": 0,
       "sp": 0,
-      "dp": 65
+      "dp": 62
     },
     "src/android/app/src/main/java/com/openminis/app/ui/quota/QuotaPickerHints.kt": {
       "color": 7,
@@ -689,7 +689,7 @@
     "src/android/app/src/main/java/com/openminis/app/ui/sessions/SessionListScreen.kt": {
       "color": 8,
       "sp": 0,
-      "dp": 127
+      "dp": 119
     },
     "src/android/app/src/main/java/com/openminis/app/ui/sessions/SessionRunNowMenuItem.kt": {
       "color": 0,
@@ -734,17 +734,17 @@
     "src/android/app/src/main/java/com/openminis/app/ui/settings/AgentLoopAddSheets.kt": {
       "color": 0,
       "sp": 0,
-      "dp": 18
+      "dp": 12
     },
     "src/android/app/src/main/java/com/openminis/app/ui/settings/AppearanceScreen.kt": {
       "color": 1,
       "sp": 2,
-      "dp": 21
+      "dp": 18
     },
     "src/android/app/src/main/java/com/openminis/app/ui/settings/BackgroundSettingsScreen.kt": {
       "color": 0,
       "sp": 0,
-      "dp": 30
+      "dp": 24
     },
     "src/android/app/src/main/java/com/openminis/app/ui/settings/CheckUpdateSection.kt": {
       "color": 0,
@@ -754,12 +754,12 @@
     "src/android/app/src/main/java/com/openminis/app/ui/settings/ConfigAuditScreen.kt": {
       "color": 5,
       "sp": 0,
-      "dp": 19
+      "dp": 17
     },
     "src/android/app/src/main/java/com/openminis/app/ui/settings/ConfigConfirmDialog.kt": {
       "color": 5,
       "sp": 0,
-      "dp": 15
+      "dp": 13
     },
     "src/android/app/src/main/java/com/openminis/app/ui/settings/DegradedStartupBanner.kt": {
       "color": 1,
@@ -776,10 +776,15 @@
       "sp": 0,
       "dp": 7
     },
+    "src/android/app/src/main/java/com/openminis/app/ui/settings/EmbeddedSectionScaffold.kt": {
+      "color": 0,
+      "sp": 0,
+      "dp": 1
+    },
     "src/android/app/src/main/java/com/openminis/app/ui/settings/EnvironmentVariablesScreen.kt": {
       "color": 1,
       "sp": 0,
-      "dp": 28
+      "dp": 26
     },
     "src/android/app/src/main/java/com/openminis/app/ui/settings/EvolutionSettingsScreen.kt": {
       "color": 0,
@@ -824,7 +829,7 @@
     "src/android/app/src/main/java/com/openminis/app/ui/settings/McpApprovalSection.kt": {
       "color": 2,
       "sp": 0,
-      "dp": 18
+      "dp": 16
     },
     "src/android/app/src/main/java/com/openminis/app/ui/settings/MemoryManagementScreen.kt": {
       "color": 0,
@@ -864,7 +869,7 @@
     "src/android/app/src/main/java/com/openminis/app/ui/settings/ModelGroupRows.kt": {
       "color": 0,
       "sp": 0,
-      "dp": 11
+      "dp": 7
     },
     "src/android/app/src/main/java/com/openminis/app/ui/settings/ModelGroupsScreen.kt": {
       "color": 0,
@@ -879,12 +884,12 @@
     "src/android/app/src/main/java/com/openminis/app/ui/settings/MountDetailScreen.kt": {
       "color": 0,
       "sp": 0,
-      "dp": 24
+      "dp": 20
     },
     "src/android/app/src/main/java/com/openminis/app/ui/settings/MountedFoldersScreen.kt": {
       "color": 0,
       "sp": 0,
-      "dp": 39
+      "dp": 34
     },
     "src/android/app/src/main/java/com/openminis/app/ui/settings/MultiAgentSettingsScreen.kt": {
       "color": 0,
@@ -949,7 +954,7 @@
     "src/android/app/src/main/java/com/openminis/app/ui/settings/ProviderListScreen.kt": {
       "color": 0,
       "sp": 0,
-      "dp": 43
+      "dp": 41
     },
     "src/android/app/src/main/java/com/openminis/app/ui/settings/ProviderOAuthBlock.kt": {
       "color": 0,
@@ -974,7 +979,7 @@
     "src/android/app/src/main/java/com/openminis/app/ui/settings/SettingsComponents.kt": {
       "color": 0,
       "sp": 0,
-      "dp": 28
+      "dp": 26
     },
     "src/android/app/src/main/java/com/openminis/app/ui/settings/SettingsScreen.kt": {
       "color": 0,
@@ -994,12 +999,12 @@
     "src/android/app/src/main/java/com/openminis/app/ui/settings/SharedFolderDetailScreen.kt": {
       "color": 0,
       "sp": 0,
-      "dp": 18
+      "dp": 14
     },
     "src/android/app/src/main/java/com/openminis/app/ui/settings/SharedFoldersScreen.kt": {
       "color": 0,
       "sp": 0,
-      "dp": 15
+      "dp": 12
     },
     "src/android/app/src/main/java/com/openminis/app/ui/settings/ShizukuPermissionScreen.kt": {
       "color": 0,
@@ -1099,7 +1104,7 @@
     "src/android/app/src/main/java/com/openminis/app/ui/settings/UsageStatsScreen.kt": {
       "color": 0,
       "sp": 0,
-      "dp": 41
+      "dp": 39
     },
     "src/android/app/src/main/java/com/openminis/app/ui/settings/UsageTrendChart.kt": {
       "color": 0,
@@ -1149,7 +1154,7 @@
     "src/android/app/src/main/java/com/openminis/app/ui/terminal/TerminalScreen.kt": {
       "color": 7,
       "sp": 0,
-      "dp": 17
+      "dp": 15
     },
     "src/android/app/src/main/java/com/openminis/app/ui/theme/AccentTokens.kt": {
       "color": 20,
@@ -1226,96 +1231,6 @@
       "429": "14 20",
       "430": "12 16",
       "431": "11"
-    }
-  },
-  "allowlist": {
-    "src/android/app/src/main/java/com/openminis/app/ui/theme/Theme.kt": {
-      "reason": "设计系统的定义文件：三色系统契约明文允许原始 Color 字面量只出现在 Theme.kt / ChatColors.kt / AccentTokens.kt。这里的上限记录 M3 角色补齐后的实测值（error/tertiary/inverse*/surfaceTint 等原先缺失的角色），只降不升。",
-      "caps": {
-        "color": 65,
-        "sp": 0,
-        "dp": 10
-      }
-    },
-    "src/android/app/src/main/java/com/openminis/app/ui/theme/ChatColors.kt": {
-      "reason": "同上：聊天色板的定义处。上限记录文字三层级/placeholder/胶囊底色改实色后的实测值。",
-      "caps": {
-        "color": 64,
-        "sp": 0,
-        "dp": 0
-      }
-    },
-    "src/android/app/src/main/java/com/openminis/app/ui/theme/AccentTokens.kt": {
-      "reason": "同上：accent 桥与统一强调色对的定义处。",
-      "caps": {
-        "color": 20,
-        "sp": 0,
-        "dp": 0
-      }
-    },
-    "src/android/app/src/main/java/com/openminis/app/automation/ui/AutomationRuleEditScreen.kt": {
-      "reason": "2026-11-23 G3 扩面纳入（cards/, automation/ui/, webapp/, quick/）：既有字面量，非新增债务；此为登记时的实测上限，只降不升。",
-      "caps": {
-        "color": 0,
-        "sp": 2,
-        "dp": 6
-      }
-    },
-    "src/android/app/src/main/java/com/openminis/app/automation/ui/AutomationRuleRunsScreen.kt": {
-      "reason": "2026-11-23 G3 扩面纳入（cards/, automation/ui/, webapp/, quick/）：既有字面量，非新增债务；此为登记时的实测上限，只降不升。",
-      "caps": {
-        "color": 0,
-        "sp": 4,
-        "dp": 5
-      }
-    },
-    "src/android/app/src/main/java/com/openminis/app/automation/ui/AutomationRulesTab.kt": {
-      "reason": "2026-11-23 G3 扩面纳入（cards/, automation/ui/, webapp/, quick/）：既有字面量，非新增债务；此为登记时的实测上限，只降不升。",
-      "caps": {
-        "color": 0,
-        "sp": 3,
-        "dp": 13
-      }
-    },
-    "src/android/app/src/main/java/com/openminis/app/cards/CardRenderers.kt": {
-      "reason": "2026-11-23 G3 扩面纳入（cards/, automation/ui/, webapp/, quick/）：既有字面量，非新增债务；此为登记时的实测上限，只降不升。",
-      "caps": {
-        "color": 0,
-        "sp": 21,
-        "dp": 41
-      }
-    },
-    "src/android/app/src/main/java/com/openminis/app/cards/CardTitleParts.kt": {
-      "reason": "2026-11-23 G3 扩面纳入（cards/, automation/ui/, webapp/, quick/）：既有字面量，非新增债务；此为登记时的实测上限，只降不升。",
-      "caps": {
-        "color": 0,
-        "sp": 2,
-        "dp": 1
-      }
-    },
-    "src/android/app/src/main/java/com/openminis/app/quick/QuickActivity.kt": {
-      "reason": "2026-11-23 G3 扩面纳入（cards/, automation/ui/, webapp/, quick/）：既有字面量，非新增债务；此为登记时的实测上限，只降不升。",
-      "caps": {
-        "color": 0,
-        "sp": 0,
-        "dp": 16
-      }
-    },
-    "src/android/app/src/main/java/com/openminis/app/webapp/AddToHomeSheet.kt": {
-      "reason": "2026-11-23 G3 扩面纳入（cards/, automation/ui/, webapp/, quick/）：既有字面量，非新增债务；此为登记时的实测上限，只降不升。",
-      "caps": {
-        "color": 0,
-        "sp": 0,
-        "dp": 17
-      }
-    },
-    "src/android/app/src/main/java/com/openminis/app/webapp/WebAppActivity.kt": {
-      "reason": "2026-11-23 G3 扩面纳入（cards/, automation/ui/, webapp/, quick/）：既有字面量，非新增债务；此为登记时的实测上限，只降不升。",
-      "caps": {
-        "color": 0,
-        "sp": 0,
-        "dp": 8
-      }
     }
   }
 }
