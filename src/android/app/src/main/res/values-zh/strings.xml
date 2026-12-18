@@ -116,7 +116,8 @@
     <string name="mic_permission_open_settings">打开设置</string>
     <string name="mic_permission_cancel">取消</string>
     <string name="bg_section_header">后台与通知</string>
-    <string name="bg_section_subtitle">电池优化与 OEM 自启动</string>
+    <string name="bg_section_subtitle">任务通知与悬浮状态层</string>
+    <string name="bg_keepalive_moved_footer">电池优化与 OEM 自启动已统一到「权限」页，与其它系统授权放在一起。</string>
     <string name="bg_section_footer">长时间运行的 Agent 任务需要权限以在屏幕熄灭时保持 CPU 唤醒。没有这些设置，系统可能会在后台几分钟后暂停推理。</string>
     <string name="bg_service_channel_name">Agent 状态</string>
     <string name="bg_service_channel_description">显示运行中 Agent 会话的状态。</string>

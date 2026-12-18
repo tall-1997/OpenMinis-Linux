@@ -127,9 +127,6 @@ fun BackgroundSettingsScreen(onBack: () -> Unit) {
     }
     var askedNotificationPermission by remember { mutableStateOf(false) }
 
-    var ignoringOptimizations by remember {
-        mutableStateOf(PowerOptimizationManager.isIgnoringBatteryOptimizations(context))
-    }
     var canDrawOverlays by remember {
         mutableStateOf(
             Build.VERSION.SDK_INT < Build.VERSION_CODES.M ||
@@ -149,8 +146,6 @@ fun BackgroundSettingsScreen(onBack: () -> Unit) {
     LaunchedEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {
-                ignoringOptimizations =
-                    PowerOptimizationManager.isIgnoringBatteryOptimizations(context)
                 canDrawOverlays =
                     Build.VERSION.SDK_INT < Build.VERSION_CODES.M ||
                         Settings.canDrawOverlays(context)
@@ -173,7 +168,6 @@ fun BackgroundSettingsScreen(onBack: () -> Unit) {
     }
 
     val vendor = remember { PowerOptimizationManager.Vendor.current() }
-    val needsOemGuidance = remember { PowerOptimizationManager.needsOemAutostartGuidance() }
 
     Scaffold(
         topBar = {
@@ -320,49 +314,13 @@ fun BackgroundSettingsScreen(onBack: () -> Unit) {
                 },
             )
 
+            // [T-bg-dup-removed] 电池优化与 OEM 自启动两段曾在此重复实现：
+            // 权限页的 SystemGrantSections 已经提供同样的两行（同样的
+            // PowerOptimizationManager 调用、同样的文案），同一个设置出现在
+            // 两个入口，用户不知道该信哪个。这里只保留本页独有的
+            // 「通知 / 悬浮窗」开关，保活相关统一指向权限页。
             Spacer(Modifier.size(16.dp))
-            BgSectionTitle(stringResource(R.string.battery_opt_section_title))
-            BgRow(
-                icon = m3Icon(Icons.Outlined.BatteryFull),
-                iconColor = if (ignoringOptimizations) IosGreen else IosOrange,
-                title = stringResource(R.string.battery_opt_row_title),
-                subtitle = if (ignoringOptimizations) {
-                    stringResource(R.string.battery_opt_already_exempt)
-                } else {
-                    stringResource(R.string.battery_opt_request_subtitle)
-                },
-                onClick = {
-                    if (!ignoringOptimizations && activity != null) {
-                        PowerOptimizationManager.requestBatteryOptimizationExemption(activity)
-                    }
-                },
-            )
-            BgFooter(stringResource(R.string.battery_opt_section_footer))
-
-            if (needsOemGuidance) {
-                Spacer(Modifier.size(16.dp))
-                BgSectionTitle(stringResource(R.string.rom_autostart_section_title))
-                BgRow(
-                    icon = m3Icon(Icons.Outlined.PhoneAndroid),
-                    iconColor = IosOrange,
-                    title = stringResource(R.string.rom_autostart_row_title),
-                    subtitle = stringResource(
-                        R.string.rom_autostart_row_subtitle,
-                        vendor.displayName,
-                    ),
-                    onClick = {
-                        if (activity != null) {
-                            val ok = PowerOptimizationManager.openOemAutostartSettings(activity)
-                            if (!ok) PowerOptimizationManager.openAppDetailsSettings(activity)
-                        }
-                    },
-                )
-                BgFooter(
-                    stringResource(R.string.rom_autostart_section_footer, vendor.displayName),
-                )
-            }
-
-            Spacer(Modifier.size(16.dp))
+            BgFooter(stringResource(R.string.bg_keepalive_moved_footer))
         }
     }
 }

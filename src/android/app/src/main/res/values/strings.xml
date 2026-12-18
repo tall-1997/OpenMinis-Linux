@@ -138,7 +138,8 @@
 
     <!-- T50: Background & notifications -->
     <string name="bg_section_header">Background &amp; notifications</string>
-    <string name="bg_section_subtitle">Battery optimisation and OEM autostart</string>
+    <string name="bg_section_subtitle">Task notifications and the floating status overlay</string>
+    <string name="bg_keepalive_moved_footer">Battery optimisation and OEM autostart live on the Permissions page, together with the other system grants.</string>
     <string name="bg_section_footer">Long-running Agent tasks need permission to keep the CPU awake while the screen is off. Without these settings, the system may pause inference after a few minutes in the background.</string>
     <string name="bg_service_channel_name">Agent Status</string>
     <string name="bg_service_channel_description">Shows status of running Agent sessions.</string>
