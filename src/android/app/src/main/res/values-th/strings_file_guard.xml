@@ -2,8 +2,8 @@
 <!-- [FEAT-261121-06] Delete confirmation for protected folders: the dialog,
      its notification, and the switches in Settings. -->
 <resources>
-    <string name="file_guard_title_delete">Minis ต้องการลบไฟล์</string>
-    <string name="file_guard_title_replace">Minis ต้องการแทนที่ไฟล์</string>
+    <string name="file_guard_title_delete">Minis Ultra ต้องการลบไฟล์</string>
+    <string name="file_guard_title_replace">Minis Ultra ต้องการแทนที่ไฟล์</string>
     <string name="file_guard_row_folder">โฟลเดอร์</string>
     <string name="file_guard_row_files">ไฟล์</string>
     <string name="file_guard_row_asked_by">ร้องขอโดย</string>
@@ -19,11 +19,11 @@
     <string name="file_guard_deny">ไม่อนุญาต</string>
     <string name="file_guard_stop_command">หยุดคำสั่งนี้</string>
     <string name="file_guard_notif_channel">คำขอลบไฟล์</string>
-    <string name="file_guard_notif_title">Minis กำลังรอคำตอบของคุณ</string>
-    <string name="file_guard_notif_body_delete">มีคำสั่งต้องการลบไฟล์ใน %1$s เปิด Minis เพื่ออนุญาตหรือปฏิเสธ</string>
-    <string name="file_guard_notif_body_replace">มีคำสั่งต้องการแทนที่ไฟล์ใน %1$s เปิด Minis เพื่ออนุญาตหรือปฏิเสธ</string>
+    <string name="file_guard_notif_title">Minis Ultra กำลังรอคำตอบของคุณ</string>
+    <string name="file_guard_notif_body_delete">มีคำสั่งต้องการลบไฟล์ใน %1$s เปิด Minis Ultra เพื่ออนุญาตหรือปฏิเสธ</string>
+    <string name="file_guard_notif_body_replace">มีคำสั่งต้องการแทนที่ไฟล์ใน %1$s เปิด Minis Ultra เพื่ออนุญาตหรือปฏิเสธ</string>
     <string name="file_guard_settings_header">การป้องกันการลบ</string>
-    <string name="file_guard_settings_footer">Minis จะถามก่อนที่คำสั่งเชลล์ของผู้ช่วยจะลบหรือแทนที่ไฟล์ในโฟลเดอร์เหล่านี้ ไม่รวม: ไฟล์ที่ถูกเขียนทับในที่เดิม เครื่องมือเขียนไฟล์ของผู้ช่วย และไฟล์ที่คุณลบเองในแอป โฟลเดอร์ภายนอกมีสวิตช์ของตัวเองในหน้าของแต่ละโฟลเดอร์</string>
+    <string name="file_guard_settings_footer">Minis Ultra จะถามก่อนที่คำสั่งเชลล์ของผู้ช่วยจะลบหรือแทนที่ไฟล์ในโฟลเดอร์เหล่านี้ ไม่รวม: ไฟล์ที่ถูกเขียนทับในที่เดิม เครื่องมือเขียนไฟล์ของผู้ช่วย และไฟล์ที่คุณลบเองในแอป โฟลเดอร์ภายนอกมีสวิตช์ของตัวเองในหน้าของแต่ละโฟลเดอร์</string>
     <string name="file_guard_settings_shared">โฟลเดอร์ที่แชร์</string>
     <string name="file_guard_settings_memory">หน่วยความจำ</string>
     <string name="file_guard_settings_skills">ทักษะ</string>

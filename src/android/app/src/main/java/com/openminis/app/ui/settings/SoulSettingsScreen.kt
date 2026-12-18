@@ -367,12 +367,14 @@ fun SoulSettingsScreen(
                     )
                     // [persona-import] Identity-only changes keep whatever body
                     // the file holds right now (a prompt editor may have written it
-                    // since this screen loaded); a pending restore-default body is
-                    // written as-is.
-                    val diskBody = if (snapshot.body == body && pendingRestoreBody == null) {
-                        SoulStore.load(context)?.body.orEmpty()
-                    } else {
+                    // since this screen loaded). Restore Default only applies while
+                    // the disk body is still the one this page loaded: if the prompt
+                    // editor saved a newer body, that edit wins.
+                    val diskBodyNow = SoulStore.load(context)?.body.orEmpty()
+                    val diskBody = if (pendingRestoreBody != null && diskBodyNow == baseline?.body) {
                         snapshot.body
+                    } else {
+                        diskBodyNow
                     }
                     SoulStore.save(
                         context,
@@ -619,7 +621,12 @@ fun SoulSettingsScreen(
             Column(modifier = Modifier.padding(vertical = 4.dp)) {
                 SoulPromptFileRow(
                     fileName = selectedPrompt.fileName,
-                    onOpen = { editingPromptId = selectedPrompt.id },
+                    // Entering the body editor supersedes an unsaved Restore
+                    // Default request: the editor reads/writes the disk body.
+                    onOpen = {
+                        pendingRestoreBody = null
+                        editingPromptId = selectedPrompt.id
+                    },
                     onImport = {
                         // [T-android-picker-anf] 1.16 guard: a device without a
                         // resolvable DocumentsUI gets a toast, not a crash.

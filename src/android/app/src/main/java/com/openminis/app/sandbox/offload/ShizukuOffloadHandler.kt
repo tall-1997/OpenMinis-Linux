@@ -1098,7 +1098,7 @@ class ShizukuOffloadHandler(private val context: Context) : NativeOffloadHandler
     companion object {
         private const val TAG = "ShizukuOffload"
 
-        /** [FEAT-261111-01] `error.reason` when Shizuku itself has not authorized Minis. */
+        /** [FEAT-261111-01] `error.reason` when Shizuku itself has not authorized Minis Ultra. */
         const val REASON_SHIZUKU_NOT_AUTHORIZED = "shizuku_not_authorized"
 
         private const val HELP = """android-shizuku-cli — privileged Android system control via Shizuku.
@@ -1162,7 +1162,7 @@ Permission:
   (Settings has the tool at Not Allowed), denied_by_session_cache (the
   user chose "Deny in this session"), dialog_denied, timeout (the prompt
   was not answered), no_turn (another prompt held the screen),
-  shizuku_not_authorized (Shizuku itself has not authorized Minis).
+  shizuku_not_authorized (Shizuku itself has not authorized Minis Ultra).
   Dismissing the permission prompt denies only that call; the next call
   asks again.
 

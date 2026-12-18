@@ -2,8 +2,8 @@
 <!-- [FEAT-261121-06] Delete confirmation for protected folders: the dialog,
      its notification, and the switches in Settings. -->
 <resources>
-    <string name="file_guard_title_delete">Minis muốn xóa tệp</string>
-    <string name="file_guard_title_replace">Minis muốn thay thế tệp</string>
+    <string name="file_guard_title_delete">Minis Ultra muốn xóa tệp</string>
+    <string name="file_guard_title_replace">Minis Ultra muốn thay thế tệp</string>
     <string name="file_guard_row_folder">Thư mục</string>
     <string name="file_guard_row_files">Tệp</string>
     <string name="file_guard_row_asked_by">Được yêu cầu bởi</string>
@@ -19,11 +19,11 @@
     <string name="file_guard_deny">Không cho phép</string>
     <string name="file_guard_stop_command">Dừng lệnh này</string>
     <string name="file_guard_notif_channel">Yêu cầu xóa tệp</string>
-    <string name="file_guard_notif_title">Minis đang chờ câu trả lời của bạn</string>
-    <string name="file_guard_notif_body_delete">Một lệnh muốn xóa tệp trong %1$s. Mở Minis để cho phép hoặc từ chối.</string>
-    <string name="file_guard_notif_body_replace">Một lệnh muốn thay thế tệp trong %1$s. Mở Minis để cho phép hoặc từ chối.</string>
+    <string name="file_guard_notif_title">Minis Ultra đang chờ câu trả lời của bạn</string>
+    <string name="file_guard_notif_body_delete">Một lệnh muốn xóa tệp trong %1$s. Mở Minis Ultra để cho phép hoặc từ chối.</string>
+    <string name="file_guard_notif_body_replace">Một lệnh muốn thay thế tệp trong %1$s. Mở Minis Ultra để cho phép hoặc từ chối.</string>
     <string name="file_guard_settings_header">Bảo vệ khi xóa</string>
-    <string name="file_guard_settings_footer">Minis sẽ hỏi trước khi các lệnh shell của trợ lý xóa hoặc thay thế tệp trong các thư mục này. Không bao gồm: tệp bị ghi đè tại chỗ, công cụ ghi tệp của trợ lý và tệp do chính bạn xóa trong ứng dụng. Thư mục ngoài có công tắc riêng trên trang của từng thư mục.</string>
+    <string name="file_guard_settings_footer">Minis Ultra sẽ hỏi trước khi các lệnh shell của trợ lý xóa hoặc thay thế tệp trong các thư mục này. Không bao gồm: tệp bị ghi đè tại chỗ, công cụ ghi tệp của trợ lý và tệp do chính bạn xóa trong ứng dụng. Thư mục ngoài có công tắc riêng trên trang của từng thư mục.</string>
     <string name="file_guard_settings_shared">Thư mục dùng chung</string>
     <string name="file_guard_settings_memory">Bộ nhớ</string>
     <string name="file_guard_settings_skills">Kỹ năng</string>

@@ -2,8 +2,8 @@
 <!-- [FEAT-261121-06] Delete confirmation for protected folders: the dialog,
      its notification, and the switches in Settings. -->
 <resources>
-    <string name="file_guard_title_delete">Minis 想要删除文件</string>
-    <string name="file_guard_title_replace">Minis 想要替换文件</string>
+    <string name="file_guard_title_delete">Minis Ultra 想要删除文件</string>
+    <string name="file_guard_title_replace">Minis Ultra 想要替换文件</string>
     <string name="file_guard_row_folder">文件夹</string>
     <string name="file_guard_row_files">文件</string>
     <string name="file_guard_row_asked_by">请求来源</string>
@@ -19,11 +19,11 @@
     <string name="file_guard_deny">不允许</string>
     <string name="file_guard_stop_command">停止这个命令</string>
     <string name="file_guard_notif_channel">文件删除请求</string>
-    <string name="file_guard_notif_title">Minis 正在等待你的答复</string>
-    <string name="file_guard_notif_body_delete">有命令想要删除 %1$s 中的文件。打开 Minis 以允许或拒绝。</string>
-    <string name="file_guard_notif_body_replace">有命令想要替换 %1$s 中的文件。打开 Minis 以允许或拒绝。</string>
+    <string name="file_guard_notif_title">Minis Ultra 正在等待你的答复</string>
+    <string name="file_guard_notif_body_delete">有命令想要删除 %1$s 中的文件。打开 Minis Ultra 以允许或拒绝。</string>
+    <string name="file_guard_notif_body_replace">有命令想要替换 %1$s 中的文件。打开 Minis Ultra 以允许或拒绝。</string>
     <string name="file_guard_settings_header">删除保护</string>
-    <string name="file_guard_settings_footer">在助手的 shell 命令删除或替换这些文件夹中的文件之前，Minis 会先询问你。不包含：就地覆盖写入的文件、助手的文件写入工具，以及你在应用中自行删除的文件。外部文件夹在各文件夹的页面中有各自的开关。</string>
+    <string name="file_guard_settings_footer">在助手的 shell 命令删除或替换这些文件夹中的文件之前，Minis Ultra 会先询问你。不包含：就地覆盖写入的文件、助手的文件写入工具，以及你在应用中自行删除的文件。外部文件夹在各文件夹的页面中有各自的开关。</string>
     <string name="file_guard_settings_shared">共享文件夹</string>
     <string name="file_guard_settings_memory">记忆</string>
     <string name="file_guard_settings_skills">技能</string>

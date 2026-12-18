@@ -565,8 +565,8 @@ class MainActivity : ComponentActivity() {
                 }
                 enableEdgeToEdge(statusBarStyle = barStyle, navigationBarStyle = barStyle)
                 // [UI-261106-02] SystemBarStyle.auto picks the icon colour from
-                // the SYSTEM night mode, not from Minis's own theme setting. With
-                // the phone in dark mode and Minis set to Light, the status bar
+                // the SYSTEM night mode, not from Minis Ultra's own theme setting. With
+                // the phone in dark mode and Minis Ultra set to Light, the status bar
                 // kept white icons on the white page and looked blank. Set the
                 // icon colour from the theme actually in use, after
                 // enableEdgeToEdge so it is not overwritten.

@@ -2,8 +2,8 @@
 <!-- [FEAT-261121-06] Delete confirmation for protected folders: the dialog,
      its notification, and the switches in Settings. -->
 <resources>
-    <string name="file_guard_title_delete">Minis がファイルを削除しようとしています</string>
-    <string name="file_guard_title_replace">Minis がファイルを置き換えようとしています</string>
+    <string name="file_guard_title_delete">Minis Ultra がファイルを削除しようとしています</string>
+    <string name="file_guard_title_replace">Minis Ultra がファイルを置き換えようとしています</string>
     <string name="file_guard_row_folder">フォルダ</string>
     <string name="file_guard_row_files">ファイル</string>
     <string name="file_guard_row_asked_by">要求元</string>
@@ -19,11 +19,11 @@
     <string name="file_guard_deny">許可しない</string>
     <string name="file_guard_stop_command">このコマンドを停止</string>
     <string name="file_guard_notif_channel">ファイル削除のリクエスト</string>
-    <string name="file_guard_notif_title">Minis があなたの回答を待っています</string>
-    <string name="file_guard_notif_body_delete">コマンドが %1$s のファイルを削除しようとしています。Minis を開いて許可または拒否してください。</string>
-    <string name="file_guard_notif_body_replace">コマンドが %1$s のファイルを置き換えようとしています。Minis を開いて許可または拒否してください。</string>
+    <string name="file_guard_notif_title">Minis Ultra があなたの回答を待っています</string>
+    <string name="file_guard_notif_body_delete">コマンドが %1$s のファイルを削除しようとしています。Minis Ultra を開いて許可または拒否してください。</string>
+    <string name="file_guard_notif_body_replace">コマンドが %1$s のファイルを置き換えようとしています。Minis Ultra を開いて許可または拒否してください。</string>
     <string name="file_guard_settings_header">削除の保護</string>
-    <string name="file_guard_settings_footer">アシスタントのシェルコマンドがこれらのフォルダ内のファイルを削除または置き換える前に、Minis が確認します。対象外: その場で上書きされるファイル、アシスタントのファイル書き込みツール、アプリ内でご自身が削除するファイル。外部フォルダは、各フォルダのページに専用のスイッチがあります。</string>
+    <string name="file_guard_settings_footer">アシスタントのシェルコマンドがこれらのフォルダ内のファイルを削除または置き換える前に、Minis Ultra が確認します。対象外: その場で上書きされるファイル、アシスタントのファイル書き込みツール、アプリ内でご自身が削除するファイル。外部フォルダは、各フォルダのページに専用のスイッチがあります。</string>
     <string name="file_guard_settings_shared">共有フォルダ</string>
     <string name="file_guard_settings_memory">記憶</string>
     <string name="file_guard_settings_skills">スキル</string>

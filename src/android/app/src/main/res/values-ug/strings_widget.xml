@@ -15,7 +15,7 @@
     <string name="widget_usage_desc">توكېن ئىشلىتىش مىقدارى ياكى مەلۇم تەمىنلىگۈچىنىڭ قالدۇقى</string>
     <string name="widget_usage_all_providers">بارلىق تەمىنلىگۈچىلەر</string>
     <string name="widget_usage_no_balance">تېخى قالدۇق سانلىق مەلۇماتى يوق</string>
-    <string name="widget_usage_no_balance_hint">پەقەت Minis قالدۇقىنى يۈكلەپ بولغان تەمىنلىگۈچىلەرنىلا تاللىغىلى بولىدۇ. قالدۇقىنى يۈكلەش ئۈچۈن Minis تا تەمىنلىگۈچىنى ئېچىڭ. كىچىك قورال ئۆزلۈكىدىن ھەرگىز تورغا ئۇلانمايدۇ.</string>
+    <string name="widget_usage_no_balance_hint">پەقەت Minis Ultra قالدۇقىنى يۈكلەپ بولغان تەمىنلىگۈچىلەرنىلا تاللىغىلى بولىدۇ. قالدۇقىنى يۈكلەش ئۈچۈن Minis Ultra تا تەمىنلىگۈچىنى ئېچىڭ. كىچىك قورال ئۆزلۈكىدىن ھەرگىز تورغا ئۇلانمايدۇ.</string>
     <string name="widget_usage_items">كۆرسىتىدىغان تۈرلەر</string>
     <!-- [FEAT-WIDGET-V2-ANDROID] Chats widget: content types and scope. -->
     <string name="widget_unfinished">تاماملانمىغان</string>

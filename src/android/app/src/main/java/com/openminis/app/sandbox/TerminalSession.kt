@@ -105,9 +105,9 @@ class TerminalSession internal constructor(
         /** [FIX-261113-08] Shown once when input arrives and no shell can take it. Pure. */
         internal fun inputDroppedNotice(state: State): String = when (state) {
             State.BOOTING ->
-                "\r\n\u001b[2m[Minis] The shell is still starting. Input is ignored until the prompt appears.\u001b[0m\r\n"
+                "\r\n\u001b[2m[Minis Ultra] The shell is still starting. Input is ignored until the prompt appears.\u001b[0m\r\n"
             else ->
-                "\r\n\u001b[2m[Minis] The shell is not running, so input is ignored. " +
+                "\r\n\u001b[2m[Minis Ultra] The shell is not running, so input is ignored. " +
                     "Close the terminal and open it again.\u001b[0m\r\n"
         }
 

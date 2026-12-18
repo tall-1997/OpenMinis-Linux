@@ -23,7 +23,9 @@ import com.openminis.app.offload.HostSuManager
 import com.openminis.app.offload.ShizukuManager
 import com.openminis.app.sandbox.offload.SuCommand
 import com.openminis.app.ui.components.MinisTextButton
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * [T-host-su-fallback] Host Magisk/KernelSU su permission detail screen.
@@ -77,7 +79,7 @@ fun SuPermissionScreen(onBack: () -> Unit, onOpenShizuku: () -> Unit) {
             )
             SettingsRow(
                 title = stringResource(R.string.host_su_recheck),
-                onClick = { HostSuManager.refresh() },
+                onClick = { scope.launch { HostSuManager.refresh() } },
                 showDivider = false,
             )
         }
@@ -102,10 +104,26 @@ fun SuPermissionScreen(onBack: () -> Unit, onOpenShizuku: () -> Unit) {
                 testing = true
                 testResult = null
                 scope.launch {
-                    val (code, output) = SuCommand.runHost(listOf("su", "-c", "id"), 30_000L)
-                    testResult = "exit $code".trim() + "\n" + output.trimEnd()
-                    AppLogger.info("SuPermissionScreen", "su -c id -> $code")
-                    testing = false
+                    try {
+                        val (code, output) = withContext(Dispatchers.IO) {
+                            // Prefer the path the probe actually found; a device
+                            // without su returns a normal result instead of an
+                            // IOException from ProcessBuilder("su").
+                            val su = HostSuManager.snapshot.value.path ?: SuCommand.findSuBinary()
+                            if (su == null) {
+                                127 to "android-su: no su binary found on this device\n"
+                            } else {
+                                SuCommand.runHost(listOf(su, "-c", "id"), 30_000L)
+                            }
+                        }
+                        testResult = "exit $code".trim() + "\n" + output.trimEnd()
+                        AppLogger.info("SuPermissionScreen", "su -c id -> $code")
+                    } catch (t: Throwable) {
+                        testResult = "su -c id failed: ${t.message ?: t.javaClass.simpleName}"
+                        AppLogger.warning("SuPermissionScreen", "su -c id failed: ${t.message}")
+                    } finally {
+                        testing = false
+                    }
                 }
             }) {
                 Text(stringResource(R.string.host_su_test_run))

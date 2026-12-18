@@ -4,6 +4,7 @@ import com.openminis.app.logging.AppLogger
 import com.openminis.app.offload.OffloadPermissionManager
 import com.openminis.app.offload.ShizukuManager
 import com.openminis.app.sandbox.BoundedOutputBuffer
+import com.openminis.app.sandbox.SpawnSignalMask
 import com.openminis.app.sandbox.NativeOffloadHandler
 import com.openminis.app.sandbox.NativeOffloadRequest
 import com.openminis.app.sandbox.NativeOffloadResult
@@ -258,20 +259,18 @@ internal object SuCommand {
         if (token.isNotEmpty() && SHELL_SAFE_TOKEN.matches(token)) token
         else "'" + token.replace("'", "'\\''") + "'"
 
+    // Only binaries that actually implement the `su [-c CMD]` interface. The
+    // Magisk / KernelSU manager binaries (magisk, ksu, ksud) are NOT su: calling
+    // them as `magisk -c id` prints their version / usage and never elevates, and
+    // the odd output would not even trigger the Shizuku fallback. Both projects
+    // install a real `su` wrapper at /system/bin/su (overlay) when rooted.
     val SU_CANDIDATES: List<String> = listOf(
         "/system/bin/su",
         "/system/xbin/su",
         "/sbin/su",
         "/su/bin/su",
         "/debug_ramdisk/su",
-        "/debug_ramdisk/ksu",
-        "/debug_ramdisk/magisk",
-        "/system/bin/ksu",
-        "/system/xbin/ksu",
-        "/system/bin/magisk",
-        "/data/adb/ksu/bin/ksu",
-        "/data/adb/ksud",
-        "/data/adb/magisk/magisk",
+        "/data/adb/ksu/bin/su",
     )
 
     fun parse(argv: List<String>): Parsed {
@@ -293,8 +292,17 @@ internal object SuCommand {
                     continue
                 }
                 "-c", "--command" -> {
-                    val cmd = args.getOrNull(i + 1)
-                    return if (cmd.isNullOrBlank()) Parsed(Kind.INVALID, timeoutMs = timeoutMs)
+                    // One token = an already-composed shell command line (our own
+                    // callers pass that): keep it verbatim. Several tokens = the
+                    // user's argv (`android-su -c echo hi`): quote and join them
+                    // all instead of silently dropping everything after the first.
+                    val rest = args.drop(i + 1)
+                    val cmd = when {
+                        rest.isEmpty() -> ""
+                        rest.size == 1 -> rest[0]
+                        else -> rest.joinToString(" ") { quoteArg(it) }
+                    }.trim()
+                    return if (cmd.isEmpty()) Parsed(Kind.INVALID, timeoutMs = timeoutMs)
                     else Parsed(Kind.EXEC, command = cmd, timeoutMs = timeoutMs)
                 }
                 "exec" -> {
@@ -303,10 +311,8 @@ internal object SuCommand {
                     else Parsed(Kind.EXEC, command = cmd, timeoutMs = timeoutMs)
                 }
                 else -> {
-                    if (a.startsWith("-")) {
-                        i++
-                        continue
-                    }
+                    // [PAR-261101-11] Unknown options are refused, never ignored.
+                    if (a.startsWith("-")) return Parsed(Kind.INVALID, timeoutMs = timeoutMs)
                     val cmd = args.drop(i).joinToString(" ") { quoteArg(it) }.trim()
                     return if (cmd.isEmpty()) Parsed(Kind.INVALID, timeoutMs = timeoutMs)
                     else Parsed(Kind.EXEC, command = cmd, timeoutMs = timeoutMs)
@@ -321,9 +327,9 @@ internal object SuCommand {
             val f = File(path)
             if (f.exists() && f.canExecute()) return path
         }
-        for (which in listOf("su", "ksu", "ksud")) {
+        for (which in listOf("su")) {
             try {
-                val proc = ProcessBuilder("/system/bin/sh", "-c", "command -v $which").start()
+                val proc = SpawnSignalMask.start(ProcessBuilder("/system/bin/sh", "-c", "command -v $which"))
                 val out = proc.inputStream.bufferedReader().readText().trim()
                 if (!proc.waitFor(3, TimeUnit.SECONDS)) {
                     proc.destroyForcibly()
@@ -339,7 +345,7 @@ internal object SuCommand {
     fun runHost(argv: List<String>, timeoutMs: Long, sessionId: String? = null): Pair<Int, String> {
         val pb = ProcessBuilder(argv)
         pb.redirectErrorStream(true)
-        val proc = pb.start()
+        val proc = SpawnSignalMask.start(pb)
         val buf = BoundedOutputBuffer(headChars = 32 * 1024, tailChars = 32 * 1024)
         val reader = Thread {
             try {

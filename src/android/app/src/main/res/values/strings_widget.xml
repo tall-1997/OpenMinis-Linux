@@ -15,7 +15,7 @@
     <string name="widget_usage_desc">Token usage, or a provider’s balance</string>
     <string name="widget_usage_all_providers">All Providers</string>
     <string name="widget_usage_no_balance">No balance data yet</string>
-    <string name="widget_usage_no_balance_hint">Only providers whose balance Minis has already loaded can be chosen. Open a provider in Minis to load its balance. The widget never goes online by itself.</string>
+    <string name="widget_usage_no_balance_hint">Only providers whose balance Minis Ultra has already loaded can be chosen. Open a provider in Minis Ultra to load its balance. The widget never goes online by itself.</string>
     <string name="widget_usage_items">Items to Show</string>
     <string name="widget_usage_items_hint">The first item you turn on is the large figure and the others are listed with it. With none turned on, the widget chooses.</string>
     <!-- [FEAT-WIDGET-V2-ANDROID] Chats widget: content types and scope. -->

@@ -57,6 +57,16 @@ class PersonaPromptLibraryTest {
     }
 
     @Test
+    fun `markdown that opens with a thematic break keeps its text`() {
+        // A `---` rule is not SOUL frontmatter unless the block carries SOUL fields.
+        val md = "---\nA\n---\nB"
+        assertEquals(md, PersonaPromptLogic.extractImportedBody(md))
+        // Real SOUL frontmatter is stripped once; the body that itself starts
+        // with `---` survives (commitPrepared must not extract a second time).
+        assertEquals("---\nA\n---\nB", PersonaPromptLogic.extractImportedBody("---\nname: \"F\"\n---\n---\nA\n---\nB"))
+    }
+
+    @Test
     fun `bom is stripped`() {
         assertEquals("hi", PersonaPromptLogic.extractImportedBody("\uFEFFhi"))
     }

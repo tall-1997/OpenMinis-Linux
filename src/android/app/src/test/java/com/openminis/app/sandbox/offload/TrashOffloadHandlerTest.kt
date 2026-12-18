@@ -81,7 +81,7 @@ class TrashOffloadHandlerTest {
     @Test fun `help, and an unknown command`() {
         val help = run("--help")
         assertEquals(0, help.exitCode)
-        assertTrue(help.output.startsWith("trash - Minis's Trash"))
+        assertTrue(help.output.startsWith("trash - Minis Ultra's Trash"))
         val bad = run("frobnicate")
         assertEquals(2, bad.exitCode)
         assertTrue(bad.output.contains("\"invalid_args\""))

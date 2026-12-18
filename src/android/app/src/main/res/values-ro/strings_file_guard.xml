@@ -2,8 +2,8 @@
 <!-- [FEAT-261121-06] Delete confirmation for protected folders: the dialog,
      its notification, and the switches in Settings. -->
 <resources>
-    <string name="file_guard_title_delete">Minis vrea să șteargă fișiere</string>
-    <string name="file_guard_title_replace">Minis vrea să înlocuiască fișiere</string>
+    <string name="file_guard_title_delete">Minis Ultra vrea să șteargă fișiere</string>
+    <string name="file_guard_title_replace">Minis Ultra vrea să înlocuiască fișiere</string>
     <string name="file_guard_row_folder">Dosar</string>
     <string name="file_guard_row_files">Fișiere</string>
     <string name="file_guard_row_asked_by">Cerut de</string>
@@ -19,11 +19,11 @@
     <string name="file_guard_deny">Nu permite</string>
     <string name="file_guard_stop_command">Oprește această comandă</string>
     <string name="file_guard_notif_channel">Solicitări de ștergere a fișierelor</string>
-    <string name="file_guard_notif_title">Minis așteaptă răspunsul tău</string>
-    <string name="file_guard_notif_body_delete">O comandă vrea să șteargă fișiere în %1$s. Deschide Minis pentru a permite sau a refuza.</string>
-    <string name="file_guard_notif_body_replace">O comandă vrea să înlocuiască fișiere în %1$s. Deschide Minis pentru a permite sau a refuza.</string>
+    <string name="file_guard_notif_title">Minis Ultra așteaptă răspunsul tău</string>
+    <string name="file_guard_notif_body_delete">O comandă vrea să șteargă fișiere în %1$s. Deschide Minis Ultra pentru a permite sau a refuza.</string>
+    <string name="file_guard_notif_body_replace">O comandă vrea să înlocuiască fișiere în %1$s. Deschide Minis Ultra pentru a permite sau a refuza.</string>
     <string name="file_guard_settings_header">Protecție la ștergere</string>
-    <string name="file_guard_settings_footer">Minis întreabă înainte ca comenzile shell ale asistentului să șteargă sau să înlocuiască fișiere din aceste dosare. Nu sunt acoperite: fișierele suprascrise pe loc, instrumentele de scriere a fișierelor ale asistentului și fișierele pe care le ștergi tu însuți în aplicație. Dosarele externe au propriul comutator pe pagina fiecărui dosar.</string>
+    <string name="file_guard_settings_footer">Minis Ultra întreabă înainte ca comenzile shell ale asistentului să șteargă sau să înlocuiască fișiere din aceste dosare. Nu sunt acoperite: fișierele suprascrise pe loc, instrumentele de scriere a fișierelor ale asistentului și fișierele pe care le ștergi tu însuți în aplicație. Dosarele externe au propriul comutator pe pagina fiecărui dosar.</string>
     <string name="file_guard_settings_shared">Dosar partajat</string>
     <string name="file_guard_settings_memory">Memorie</string>
     <string name="file_guard_settings_skills">Abilități</string>

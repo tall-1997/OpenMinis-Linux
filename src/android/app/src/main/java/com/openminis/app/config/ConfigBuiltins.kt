@@ -167,7 +167,7 @@ internal object ConfigBuiltins {
             PrefsBoolField(
                 path = trash.KEY_ENABLED,
                 displayName = "Trash",
-                description = "Keep files the assistant deletes in protected folders in Minis's Trash instead of deleting them. The user is still asked before each deletion. Default false. In the app: Settings > Storage > Trash.",
+                description = "Keep files the assistant deletes in protected folders in Minis Ultra's Trash instead of deleting them. The user is still asked before each deletion. Default false. In the app: Settings > Storage > Trash.",
                 prefs = prefs,
                 key = trash.KEY_ENABLED,
                 defaultValue = trash.ENABLED_DEFAULT,
@@ -1050,7 +1050,7 @@ internal object ConfigBuiltins {
                         "Live Updates requires Android 16 or newer; this device runs " +
                             "Android ${android.os.Build.VERSION.RELEASE}."
                     } else {
-                        "This is Android 16, but the system does not let Minis post " +
+                        "This is Android 16, but the system does not let Minis Ultra post " +
                             "Live Updates: the per-app Live Updates switch is off, or this " +
                             "system does not offer Live Updates to apps. The user can check " +
                             "it in Settings > Background > Open Live Updates settings."

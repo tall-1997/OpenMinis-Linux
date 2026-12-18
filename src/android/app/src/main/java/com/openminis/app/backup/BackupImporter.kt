@@ -976,7 +976,7 @@ class BackupImporter(
         // [PAR-261112-01] SOUL.md was just rewritten outside SoulStore.save:
         // re-read the name and icon the chat header draws. They were only
         // read at launch, so a restore onto a new install kept showing the
-        // default "Minis" until the app was restarted (ref iOS 7ac75e8aa).
+        // default "Minis Ultra" until the app was restarted (ref iOS 7ac75e8aa).
         if (report.filesWritten > 0) com.openminis.app.agent.SoulStore.refreshCache(context)
         return report
     }

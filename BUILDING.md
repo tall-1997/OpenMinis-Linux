@@ -222,8 +222,26 @@ cd src/android
 ./gradlew :app:installDebug           # install onto a connected device
 ```
 
-Release builds are configured with the debug signing config, so no keystore is
-required to produce one locally.
+Release builds are signed through the fork's upload-keystore chain (see
+"Release 签名（Minis Ultra fork）" below); without credentials the release
+signing task fails instead of silently publishing a debug-signed APK.
+
+### Release 签名（Minis Ultra fork）
+
+`release` / `perf` use `signingConfigs.releaseUpload`, resolved in this order:
+
+1. Environment variables `MINIS_UPLOAD_STORE_FILE`, `MINIS_UPLOAD_STORE_PASSWORD`,
+   `MINIS_UPLOAD_KEY_ALIAS`, `MINIS_UPLOAD_KEY_PASSWORD`.
+2. `src/android/signing.properties` (copy `signing.properties.example`; gitignored).
+3. The tracked `src/android/release.keystore` plus `MINIS_UPLOAD_STORE_PASSWORD`
+   (and optionally `MINIS_UPLOAD_KEY_ALIAS` / `MINIS_UPLOAD_KEY_PASSWORD`).
+
+Upstream 1.16's own `MINIS_KEYSTORE_PATH` / `MINIS_KEYSTORE_PASSWORD` /
+`MINIS_KEY_ALIAS` chain (`signingConfigs.minis`) is kept for debug builds when
+configured. In GitHub Actions the `Upload keystore` step decodes
+`MINIS_UPLOAD_KEYSTORE_BASE64` or exports the `MINIS_UPLOAD_*` secrets; if no
+keystore credentials are available the workflow fails before building so a
+debug-signed APK is never published as an update.
 
 ### Performance builds
 

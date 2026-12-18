@@ -4,7 +4,7 @@
     <string name="network_title">Rede</string>
     <string name="network_default_route">Rota padrão</string>
     <string name="network_default_route_footer">Usada por todas as partes do app configuradas como “Seguir padrão”. Com o Tailscale ativado, os endereços da sua tailnet sempre passam pelo Tailscale, seja qual for a rota.</string>
-    <string name="network_tailscale_footer">Funciona dentro do Minis, sem perfil de VPN: só as conexões do próprio Minis chegam à sua tailnet, e só enquanto o Minis está em execução. “Usar rotas de sub-rede” faz os endereços compartilhados por outros dispositivos (como uma rede doméstica) passarem pelo Tailscale.</string>
+    <string name="network_tailscale_footer">Funciona dentro do Minis Ultra, sem perfil de VPN: só as conexões do próprio Minis Ultra chegam à sua tailnet, e só enquanto o Minis Ultra está em execução. “Usar rotas de sub-rede” faz os endereços compartilhados por outros dispositivos (como uma rede doméstica) passarem pelo Tailscale.</string>
     <string name="network_status">Status</string>
     <string name="network_status_starting">Iniciando…</string>
     <string name="network_status_connected">Conectado</string>
@@ -57,7 +57,7 @@
     <string name="network_default_route_covers">As solicitações do próprio app também a usam: verificação de atualizações, downloads de habilidades, voz, clima e imagens nas conversas. A lista de modelos, o uso e o login de um provedor seguem a rota desse provedor. Os testes de velocidade de espelhos sempre se conectam diretamente, para medir esta própria rede.</string>
     <string name="network_tailscale">Tailscale</string>
     <string name="network_login_opening">Abrindo a página de login…</string>
-    <string name="network_login_in_browser">Conclua o login no navegador. O Minis volta sozinho.</string>
+    <string name="network_login_in_browser">Conclua o login no navegador. O Minis Ultra volta sozinho.</string>
     <string name="network_login_no_page">O Tailscale não retornou uma página de login. Verifique a conexão e tente de novo.</string>
     <string name="network_login_no_browser">Nenhum navegador conseguiu abrir a página de login. Copie o link e abra-o em um navegador.</string>
     <string name="network_exit_node_dns">DNS do nó de saída</string>
@@ -73,7 +73,7 @@
     <string name="network_proxy_username">Nome de usuário</string>
     <string name="network_auth_key">Auth Key</string>
     <string name="network_restore_direct">Restaurar conexões diretas</string>
-    <string name="network_restore_direct_footer">Desativa de uma vez o Tailscale e todas as rotas de proxy, sem reiniciar: todo o Minis se conecta como se nada disto estivesse definido. Suas configurações são mantidas.</string>
+    <string name="network_restore_direct_footer">Desativa de uma vez o Tailscale e todas as rotas de proxy, sem reiniciar: todo o Minis Ultra se conecta como se nada disto estivesse definido. Suas configurações são mantidas.</string>
     <string name="network_paused_title">As configurações de rede estão desativadas</string>
     <string name="network_paused_message">Todas as conexões são diretas. Ative-as de novo para usar o Tailscale e seus proxies.</string>
     <string name="network_turn_back_on">Ativar de novo</string>
@@ -82,7 +82,7 @@
     <string name="network_diagnostics_running">Verificando…</string>
     <string name="network_diagnostics_copy">Copiar resultado</string>
     <string name="network_copied">Copiado</string>
-    <string name="network_entry_note">O Minis escuta em 127.0.0.1 para suas próprias conexões. Outros apps deste dispositivo podem alcançar essa porta, mas não podem usá-la sem uma senha que muda toda vez que o Minis inicia.</string>
+    <string name="network_entry_note">O Minis Ultra escuta em 127.0.0.1 para suas próprias conexões. Outros apps deste dispositivo podem alcançar essa porta, mas não podem usá-la sem uma senha que muda toda vez que o Minis Ultra inicia.</string>
     <string name="network_container_dns">DNS do contêiner do shell</string>
     <string name="network_add_providers">Adicionar provedores</string>
     <string name="network_route">Rota</string>
@@ -97,7 +97,7 @@
     <string name="network_stop_using_proxy">Parar de usar este proxy</string>
     <string name="network_stop_using_proxy_footer">Tudo o que passa por este proxy passa a se conectar diretamente. O proxy permanece na lista; escolha-o como rota novamente para usá-lo.</string>
     <string name="network_proxy_not_in_use">Nada mais passa por este proxy.</string>
-    <string name="network_tailscale_failing_footer">Desative o Tailscale acima para voltar a se conectar diretamente, ou mantenha-o ativado e o Minis continuará tentando.</string>
+    <string name="network_tailscale_failing_footer">Desative o Tailscale acima para voltar a se conectar diretamente, ou mantenha-o ativado e o Minis Ultra continuará tentando.</string>
     <string name="network_reason_timeout">tempo esgotado</string>
     <string name="network_reason_dns">nome do servidor não encontrado</string>
     <string name="network_reason_refused">conexão recusada</string>

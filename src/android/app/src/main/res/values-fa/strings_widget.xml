@@ -15,7 +15,7 @@
     <string name="widget_usage_desc">مصرف توکن یا موجودی یک ارائه‌دهنده</string>
     <string name="widget_usage_all_providers">همهٔ ارائه‌دهنده‌ها</string>
     <string name="widget_usage_no_balance">هنوز دادهٔ موجودی وجود ندارد</string>
-    <string name="widget_usage_no_balance_hint">فقط ارائه‌دهنده‌هایی قابل انتخاب‌اند که Minis قبلاً موجودی‌شان را بارگیری کرده است. برای بارگیری موجودی، یک ارائه‌دهنده را در Minis باز کنید. ابزارک هرگز خودش به اینترنت وصل نمی‌شود.</string>
+    <string name="widget_usage_no_balance_hint">فقط ارائه‌دهنده‌هایی قابل انتخاب‌اند که Minis Ultra قبلاً موجودی‌شان را بارگیری کرده است. برای بارگیری موجودی، یک ارائه‌دهنده را در Minis Ultra باز کنید. ابزارک هرگز خودش به اینترنت وصل نمی‌شود.</string>
     <string name="widget_usage_items">موارد نمایش</string>
     <!-- [FEAT-WIDGET-V2-ANDROID] Chats widget: content types and scope. -->
     <string name="widget_unfinished">ناتمام</string>

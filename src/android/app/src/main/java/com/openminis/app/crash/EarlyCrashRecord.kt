@@ -33,7 +33,7 @@ object EarlyCrashRecord {
             val threads = statusField("Threads:")
             val maxMaps = readInt("/proc/sys/vm/max_map_count")
             val sb = StringBuilder(4096)
-            sb.append("=== Minis Java/Kotlin Crash (early record) ===\n")
+            sb.append("=== Minis Ultra Java/Kotlin Crash (early record) ===\n")
             sb.append("Time: ").append(CrashStamp.timeLine(now)).append('\n')
             sb.append("Thread: ").append(thread.name).append('\n')
             sb.append("Resources: maps=").append(maps).append(" threads=").append(threads)

@@ -2,8 +2,8 @@
 <!-- [FEAT-261121-06] Delete confirmation for protected folders: the dialog,
      its notification, and the switches in Settings. -->
 <resources>
-    <string name="file_guard_title_delete">Minis chce usunąć pliki</string>
-    <string name="file_guard_title_replace">Minis chce zastąpić pliki</string>
+    <string name="file_guard_title_delete">Minis Ultra chce usunąć pliki</string>
+    <string name="file_guard_title_replace">Minis Ultra chce zastąpić pliki</string>
     <string name="file_guard_row_folder">Folder</string>
     <string name="file_guard_row_files">Pliki</string>
     <string name="file_guard_row_asked_by">Zażądał</string>
@@ -19,11 +19,11 @@
     <string name="file_guard_deny">Nie zezwalaj</string>
     <string name="file_guard_stop_command">Zatrzymaj to polecenie</string>
     <string name="file_guard_notif_channel">Prośby o usunięcie plików</string>
-    <string name="file_guard_notif_title">Minis czeka na Twoją odpowiedź</string>
-    <string name="file_guard_notif_body_delete">Polecenie chce usunąć pliki w folderze %1$s. Otwórz Minis, aby zezwolić lub odmówić.</string>
-    <string name="file_guard_notif_body_replace">Polecenie chce zastąpić pliki w folderze %1$s. Otwórz Minis, aby zezwolić lub odmówić.</string>
+    <string name="file_guard_notif_title">Minis Ultra czeka na Twoją odpowiedź</string>
+    <string name="file_guard_notif_body_delete">Polecenie chce usunąć pliki w folderze %1$s. Otwórz Minis Ultra, aby zezwolić lub odmówić.</string>
+    <string name="file_guard_notif_body_replace">Polecenie chce zastąpić pliki w folderze %1$s. Otwórz Minis Ultra, aby zezwolić lub odmówić.</string>
     <string name="file_guard_settings_header">Ochrona przed usunięciem</string>
-    <string name="file_guard_settings_footer">Minis pyta, zanim polecenia powłoki asystenta usuną lub zastąpią pliki w tych folderach. Nie obejmuje: plików nadpisywanych w miejscu, narzędzi asystenta do zapisu plików oraz plików, które sam usuwasz w aplikacji. Foldery zewnętrzne mają osobny przełącznik na stronie każdego folderu.</string>
+    <string name="file_guard_settings_footer">Minis Ultra pyta, zanim polecenia powłoki asystenta usuną lub zastąpią pliki w tych folderach. Nie obejmuje: plików nadpisywanych w miejscu, narzędzi asystenta do zapisu plików oraz plików, które sam usuwasz w aplikacji. Foldery zewnętrzne mają osobny przełącznik na stronie każdego folderu.</string>
     <string name="file_guard_settings_shared">Folder udostępniony</string>
     <string name="file_guard_settings_memory">Pamięć</string>
     <string name="file_guard_settings_skills">Umiejętności</string>

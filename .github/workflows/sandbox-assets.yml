@@ -47,12 +47,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           ASSET_NAME: ubuntu-base-${{ hashFiles('scripts/prepare_android_sandbox.sh') }}.tar.gz
-          # [T-sandbox-asset-name] Uploads made before the hashed-name fix stored
-          # the tarball under its local basename, so every fetch missed and every
-          # cache eviction paid a full qemu rebuild. Accepting the legacy name
-          # once keeps such an asset usable; the publish step below prunes it, so
-          # this fallback cannot serve a stale rootfs indefinitely.
-          LEGACY_NAME: ubuntu-base.tar.gz
+          # [ultra] No legacy plain-name fallback: an old `ubuntu-base.tar.gz`
+          # asset from a previous script hash would satisfy the download, set
+          # restored=true, and skip both the rebuild and the prune that replaces
+          # it — serving a stale rootfs forever. A hash miss must rebuild.
         run: |
           set -euo pipefail
           mkdir -p src/android/app/src/main/assets
@@ -61,11 +59,6 @@ jobs:
               --pattern "$ASSET_NAME" --output "$DEST" 2>/dev/null \
               && gzip -t "$DEST"; then
             echo "asset store hit: $ASSET_NAME"
-            echo "restored=true" >> "$GITHUB_OUTPUT"
-          elif gh release download sandbox-assets --repo "$GITHUB_REPOSITORY" \
-              --pattern "$LEGACY_NAME" --output "$DEST" 2>/dev/null \
-              && gzip -t "$DEST"; then
-            echo "asset store hit (legacy name): $LEGACY_NAME"
             echo "restored=true" >> "$GITHUB_OUTPUT"
           else
             rm -f "$DEST"

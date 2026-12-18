@@ -2,8 +2,8 @@
 <!-- [FEAT-261121-06] Delete confirmation for protected folders: the dialog,
      its notification, and the switches in Settings. -->
 <resources>
-    <string name="file_guard_title_delete">Minis ingin menghapus file</string>
-    <string name="file_guard_title_replace">Minis ingin mengganti file</string>
+    <string name="file_guard_title_delete">Minis Ultra ingin menghapus file</string>
+    <string name="file_guard_title_replace">Minis Ultra ingin mengganti file</string>
     <string name="file_guard_row_folder">Folder</string>
     <string name="file_guard_row_files">File</string>
     <string name="file_guard_row_asked_by">Diminta oleh</string>
@@ -19,11 +19,11 @@
     <string name="file_guard_deny">Jangan Izinkan</string>
     <string name="file_guard_stop_command">Hentikan Perintah Ini</string>
     <string name="file_guard_notif_channel">Permintaan penghapusan file</string>
-    <string name="file_guard_notif_title">Minis menunggu jawaban Anda</string>
-    <string name="file_guard_notif_body_delete">Sebuah perintah ingin menghapus file di %1$s. Buka Minis untuk mengizinkan atau menolak.</string>
-    <string name="file_guard_notif_body_replace">Sebuah perintah ingin mengganti file di %1$s. Buka Minis untuk mengizinkan atau menolak.</string>
+    <string name="file_guard_notif_title">Minis Ultra menunggu jawaban Anda</string>
+    <string name="file_guard_notif_body_delete">Sebuah perintah ingin menghapus file di %1$s. Buka Minis Ultra untuk mengizinkan atau menolak.</string>
+    <string name="file_guard_notif_body_replace">Sebuah perintah ingin mengganti file di %1$s. Buka Minis Ultra untuk mengizinkan atau menolak.</string>
     <string name="file_guard_settings_header">Perlindungan Penghapusan</string>
-    <string name="file_guard_settings_footer">Minis akan bertanya sebelum perintah shell asisten menghapus atau mengganti file di folder ini. Tidak tercakup: file yang ditimpa di tempat, alat penulisan file milik asisten, dan file yang Anda hapus sendiri di aplikasi. Folder eksternal memiliki sakelar sendiri di halaman masing-masing folder.</string>
+    <string name="file_guard_settings_footer">Minis Ultra akan bertanya sebelum perintah shell asisten menghapus atau mengganti file di folder ini. Tidak tercakup: file yang ditimpa di tempat, alat penulisan file milik asisten, dan file yang Anda hapus sendiri di aplikasi. Folder eksternal memiliki sakelar sendiri di halaman masing-masing folder.</string>
     <string name="file_guard_settings_shared">Folder Bersama</string>
     <string name="file_guard_settings_memory">Memori</string>
     <string name="file_guard_settings_skills">Keterampilan</string>

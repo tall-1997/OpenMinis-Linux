@@ -6,8 +6,8 @@ import android.Manifest
  * What `android-shizuku-cli` may not do for an Agent, while everything else it
  * does stays available.
  *
- * Whether Minis can control the screen is the user's call. An Agent that could
- * write these settings, or grant Minis the permission behind the "Keep
+ * Whether Minis Ultra can control the screen is the user's call. An Agent that could
+ * write these settings, or grant Minis Ultra the permission behind the "Keep
  * accessibility online" switch, would be enabling its own screen control, and a
  * prompt injection could make it do that. Reading stays allowed: it changes
  * nothing and `service status` already reports the same facts.
@@ -32,7 +32,7 @@ internal object ProtectedAccessibilitySettings {
     fun isProtectedGrant(pkg: String?, permission: String?, ownPackage: String): Boolean =
         pkg == ownPackage && permission?.trim()?.lowercase() == PERMISSION
 
-    /** A shell line that writes a protected key, or grants Minis the permission. */
+    /** A shell line that writes a protected key, or grants Minis Ultra the permission. */
     fun isProtectedCommand(command: String, ownPackage: String): Boolean {
         // Quotes and backslashes change nothing for the shell but split the words.
         val plain = command.lowercase().filterNot { it == '\'' || it == '"' || it == '\\' }

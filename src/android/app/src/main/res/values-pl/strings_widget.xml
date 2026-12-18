@@ -15,7 +15,7 @@
     <string name="widget_usage_desc">Użycie tokenów lub saldo dostawcy</string>
     <string name="widget_usage_all_providers">Wszyscy dostawcy</string>
     <string name="widget_usage_no_balance">Brak jeszcze danych o saldzie</string>
-    <string name="widget_usage_no_balance_hint">Można wybrać tylko dostawców, których saldo Minis już wczytał. Otwórz dostawcę w Minis, aby wczytać jego saldo. Widżet nigdy sam nie łączy się z siecią.</string>
+    <string name="widget_usage_no_balance_hint">Można wybrać tylko dostawców, których saldo Minis Ultra już wczytał. Otwórz dostawcę w Minis Ultra, aby wczytać jego saldo. Widżet nigdy sam nie łączy się z siecią.</string>
     <string name="widget_usage_items">Pozycje do wyświetlenia</string>
     <!-- [FEAT-WIDGET-V2-ANDROID] Chats widget: content types and scope. -->
     <string name="widget_unfinished">Niedokończone</string>

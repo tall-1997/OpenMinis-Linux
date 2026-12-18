@@ -247,7 +247,7 @@
     <string name="settings_proot_compat_state_on">On (detected automatically)</string>
     <string name="settings_proot_compat_state_ineffective">Off: it did not help on this device</string>
     <string name="settings_proot_compat_reset_title">Reset Compatibility Mode?</string>
-    <string name="settings_proot_compat_reset_message">The sandbox goes back to PRoot\'s default fast path. If commands then fail with "Function not implemented" again, Minis checks once more and switches back automatically.</string>
+    <string name="settings_proot_compat_reset_message">The sandbox goes back to PRoot\'s default fast path. If commands then fail with "Function not implemented" again, Minis Ultra checks once more and switches back automatically.</string>
     <string name="settings_proot_compat_reset">Reset</string>
     <string name="settings_proot_seccomp_status">PRoot seccomp: %1$s</string>
     <string name="settings_skills">Skills</string>
@@ -437,7 +437,7 @@
     <string name="settings_env_vars">Environment Variables</string>
     <string name="settings_env_vars_subtitle">Variables injected into the sandbox</string>
     <string name="settings_section_storage">Storage</string>
-    <string name="settings_storage_subtitle">Manage Alpine Linux rootfs and browse files</string>
+    <string name="settings_storage_subtitle">Manage Ubuntu 24.04 rootfs and browse files</string>
     <string name="settings_section_permissions">Permissions</string>
     <string name="settings_permissions_subtitle">Control Agent access to privacy-sensitive features</string>
     <string name="settings_section_logs">Logs</string>
@@ -757,7 +757,7 @@
     <string name="chat_input_placeholder_hint_4">Long-press anywhere in a reply to select and copy it all</string>
     <string name="browser_takeover">Takeover</string>
     <string name="browser_in_control">You’re in control</string>
-    <string name="browser_minis_paused">Minis is paused</string>
+    <string name="browser_minis_paused">Minis Ultra is paused</string>
     <string name="browser_hand_back">Hand Back</string>
     <string name="browser_takeover_pending">Pausing after this step…</string>
     <string name="browser_settings_done">Done</string>
@@ -958,7 +958,7 @@
     <string name="env_var_import_status_identical">Identical</string>
     <string name="env_var_import_status_invalid_key">Invalid name</string>
     <string name="env_var_import_status_invalid_value">Invalid value</string>
-    <string name="env_var_import_status_sanitized">Minis does not support multi-line values</string>
+    <string name="env_var_import_status_sanitized">Minis Ultra does not support multi-line values</string>
     <string name="env_var_import_status_empty">Empty</string>
     <string name="env_var_import_status_duplicate">Duplicate in file</string>
     <string name="env_var_import_error_too_large">The file is larger than 1 MB.</string>
@@ -970,7 +970,7 @@
     <string name="env_var_export_count">%1$d variables will be exported.</string>
     <string name="env_var_export_empty">No variables to export.</string>
     <string name="env_var_export_mode_base64">Base64 (recommended)</string>
-    <string name="env_var_export_mode_base64_desc">Every value base64-encoded. Lossless when imported back into Minis.</string>
+    <string name="env_var_export_mode_base64_desc">Every value base64-encoded. Lossless when imported back into Minis Ultra.</string>
     <string name="env_var_export_mode_plain">Plain</string>
     <string name="env_var_export_mode_plain_desc">KEY=value where the value allows it, for docker, dotenv and source. Other values stay base64.</string>
     <string name="env_var_export_mode_template">Template (names only)</string>
@@ -1019,7 +1019,7 @@
     <string name="log_section_storage_footer">Total log storage: %1$s</string>
     <string name="log_cpu_guard_notice_title">A thread stayed at high CPU. View the record</string>
     <string name="log_cpu_guard_notice_dismiss">Dismiss</string>
-    <string name="log_cpu_guard_notice_footer">Minis noticed one of its background threads running at full speed in one place for a long time. Nothing was stopped. The record holds thread names and code locations only, no chat content; you can share it from its page when reporting a problem.</string>
+    <string name="log_cpu_guard_notice_footer">Minis Ultra noticed one of its background threads running at full speed in one place for a long time. Nothing was stopped. The record holds thread names and code locations only, no chat content; you can share it from its page when reporting a problem.</string>
     <string name="log_section_cpu_guard">CPU Records</string>
     <string name="log_section_cpu_guard_footer">Written when a background thread stays at high CPU in one place. The most recent 5 are kept.</string>
     <string name="log_delete_all_title">Delete All Logs</string>
@@ -1340,7 +1340,7 @@
     <string name="rootfs_result_section">Result</string>
     <string name="rootfs_info_section">Info</string>
     <string name="rootfs_about_title">About Rootfs</string>
-    <string name="rootfs_about_description">The rootfs contains the Alpine Linux filesystem used by the sandbox. Resetting will delete all data and restore to factory state.</string>
+    <string name="rootfs_about_description">The rootfs contains the Ubuntu 24.04 filesystem used by the sandbox. Resetting will delete all data and restore to factory state.</string>
     <string name="rootfs_about_operations">Reset: Delete everything | Backup: Save /root directory | Restore: Recover saved data</string>
     <string name="rootfs_reset_confirm_title">Reset Rootfs?</string>
     <string name="rootfs_reset_confirm_message">This will delete the entire rootfs. All data will be lost.</string>
@@ -1649,7 +1649,7 @@
         <item quantity="other">%d minutes before</item>
     </plurals>
     <string name="settings_dynamic_island_unsupported">Your current system version doesn\'t support Live Updates yet (requires Android 16+ with the feature enabled).</string>
-    <string name="settings_dynamic_island_not_allowed">Android 16 is installed, but the system does not let Minis show Live Updates. The Live Updates switch for Minis may be off, or this system may not offer Live Updates to apps.</string>
+    <string name="settings_dynamic_island_not_allowed">Android 16 is installed, but the system does not let Minis Ultra show Live Updates. The Live Updates switch for Minis Ultra may be off, or this system may not offer Live Updates to apps.</string>
     <string name="settings_dynamic_island_open_settings">Open Live Updates settings</string>
 
     <!-- T182 agent loop section i18n -->
@@ -2085,7 +2085,7 @@
     <string name="memory_toggle_on_notice">Memory on for this chat: memory is read and can be written.</string>
     <string name="memory_toggle_off_notice">Memory off for this chat: memory is no longer read or written.</string>
     <string name="appearance_section_context">Context</string>
-    <string name="appearance_auto_compact_footer">When a chat nears its model\'s context limit, compact older messages into a summary and send without asking. Off by default: Minis asks first. The \"%1$s\" button turns this on.</string>
+    <string name="appearance_auto_compact_footer">When a chat nears its model\'s context limit, compact older messages into a summary and send without asking. Off by default: Minis Ultra asks first. The \"%1$s\" button turns this on.</string>
     <string name="slash_thinking_subtitle">Thinking %1$s — tap to toggle</string>
     <string name="slash_thinking_unsupported">Not supported by current model</string>
     <string name="slash_clear_subtitle">Clear all messages in this session</string>
@@ -2222,7 +2222,7 @@
     <string name="system_permissions_a11y_restricted_header">Toggle greyed out? (\"Restricted setting\")</string>
     <string name="system_permissions_a11y_restricted_footer">Android blocks the accessibility toggle for apps installed from a downloaded APK file. This is an OS security policy, not a Minis Ultra bug — nothing is wrong with your install. Allowing restricted settings only re-enables the toggle; it grants nothing on its own, and you still choose whether to turn the service on.</string>
     <string name="system_permissions_a11y_restricted_manual">Allow restricted settings</string>
-    <string name="system_permissions_a11y_restricted_manual_steps">Try turning on Minis under Accessibility first. If Android blocks it, look for \"Allow restricted settings\" on that prompt. Otherwise find it on this app\'s info page: it may be under the ⋮ menu, or further down the page.</string>
+    <string name="system_permissions_a11y_restricted_manual_steps">Try turning on Minis Ultra under Accessibility first. If Android blocks it, look for \"Allow restricted settings\" on that prompt. Otherwise find it on this app\'s info page: it may be under the ⋮ menu, or further down the page.</string>
     <string name="system_permissions_a11y_restricted_manual_open">Opens this app\'s info page</string>
     <string name="system_permissions_a11y_restricted_shizuku">Allow restricted settings via Shizuku</string>
     <string name="system_permissions_a11y_restricted_shizuku_sub">One tap — clears the flag without leaving Minis Ultra</string>
@@ -2949,7 +2949,7 @@
     <string name="user_ask_notify_no_permission">Notification permission is off, so nothing can be posted.</string>
     <string name="user_ask_notify_open_settings">Open System Settings</string>
     <string name="notif_permission_title">Notifications are off</string>
-    <string name="notif_permission_message">Minis needs notification permission to send notifications. Open Settings to allow it.</string>
+    <string name="notif_permission_message">Minis Ultra needs notification permission to send notifications. Open Settings to allow it.</string>
     <string name="user_ask_notif_high_risk">Needs your approval · High risk</string>
     <string name="user_ask_notif_open_app">Open App</string>
     <string name="user_ask_notif_hidden_body">A question is waiting for your answer</string>
@@ -3082,10 +3082,10 @@
     <!-- [FEAT-261115-06] Usage statistics: the first-launch notice and Settings > Privacy.
          Shown only in builds configured for statistics. Wording: privacy draft, sections 3 and 4. -->
     <string name="stats_notice_title">About anonymous usage statistics</string>
-    <string name="stats_notice_body">To keep improving Minis\'s experience and stability, official builds collect a small amount of anonymous usage data: launch counts and approximate usage time, approximate counts of new and active chats, chat turns, crash counts, plus app and OS versions, language and country or region. We never collect your conversations, files, keys or IP address. You can review, adjust or turn this off at any time in Settings → Privacy → Anonymous usage statistics.</string>
-    <string name="stats_notice_body_consent">To keep improving Minis\'s experience and stability, we would like official builds to send a small amount of anonymous usage data: launch counts and approximate usage time, approximate counts of new and active chats, chat turns, crash counts, plus app and OS versions, language and country or region. We never collect your conversations, files, keys or IP address. You can change this at any time in Settings → Privacy → Anonymous usage statistics. Nothing is sent before you make a choice.</string>
-    <string name="stats_banner_body">To keep improving Minis\'s experience and stability, official builds collect a small amount of anonymous usage data, such as launch counts, approximate usage time and crash counts. We never collect your conversations, files, keys or IP address.</string>
-    <string name="stats_banner_body_consent">To keep improving Minis\'s experience and stability, we would like official builds to send a small amount of anonymous usage data, such as launch counts, approximate usage time and crash counts. Nothing is sent before you make a choice.</string>
+    <string name="stats_notice_body">To keep improving Minis Ultra\'s experience and stability, official builds collect a small amount of anonymous usage data: launch counts and approximate usage time, approximate counts of new and active chats, chat turns, crash counts, plus app and OS versions, language and country or region. We never collect your conversations, files, keys or IP address. You can review, adjust or turn this off at any time in Settings → Privacy → Anonymous usage statistics.</string>
+    <string name="stats_notice_body_consent">To keep improving Minis Ultra\'s experience and stability, we would like official builds to send a small amount of anonymous usage data: launch counts and approximate usage time, approximate counts of new and active chats, chat turns, crash counts, plus app and OS versions, language and country or region. We never collect your conversations, files, keys or IP address. You can change this at any time in Settings → Privacy → Anonymous usage statistics. Nothing is sent before you make a choice.</string>
+    <string name="stats_banner_body">To keep improving Minis Ultra\'s experience and stability, official builds collect a small amount of anonymous usage data, such as launch counts, approximate usage time and crash counts. We never collect your conversations, files, keys or IP address.</string>
+    <string name="stats_banner_body_consent">To keep improving Minis Ultra\'s experience and stability, we would like official builds to send a small amount of anonymous usage data, such as launch counts, approximate usage time and crash counts. Nothing is sent before you make a choice.</string>
     <string name="stats_notice_got_it">Got it</string>
     <string name="stats_notice_go_to_turn_off">Go to turn off</string>
     <string name="stats_notice_agree">Agree and turn on</string>

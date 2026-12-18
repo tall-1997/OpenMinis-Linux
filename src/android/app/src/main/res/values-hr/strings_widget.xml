@@ -15,7 +15,7 @@
     <string name="widget_usage_desc">Potrošnja tokena ili stanje kod pružatelja</string>
     <string name="widget_usage_all_providers">Svi pružatelji</string>
     <string name="widget_usage_no_balance">Još nema podataka o stanju</string>
-    <string name="widget_usage_no_balance_hint">Mogu se odabrati samo pružatelji čije je stanje Minis već učitao. Otvorite pružatelja u Minisu da se učita njegovo stanje. Widget se nikad sam ne spaja na internet.</string>
+    <string name="widget_usage_no_balance_hint">Mogu se odabrati samo pružatelji čije je stanje Minis Ultra već učitao. Otvorite pružatelja u Minisu da se učita njegovo stanje. Widget se nikad sam ne spaja na internet.</string>
     <string name="widget_usage_items">Stavke za prikaz</string>
     <!-- [FEAT-WIDGET-V2-ANDROID] Chats widget: content types and scope. -->
     <string name="widget_unfinished">Nedovršeno</string>

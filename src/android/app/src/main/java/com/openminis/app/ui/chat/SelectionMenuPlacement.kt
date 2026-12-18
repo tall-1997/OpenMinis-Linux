@@ -7,7 +7,7 @@ import androidx.compose.ui.unit.dp
 
 /**
  * [PAR-261111-01] Where a touch selection's menu goes, measured from iOS
- * Minis on the vphone (iOS 26, the system edit menu over a UITextView; Minis
+ * Minis Ultra on the vphone (iOS 26, the system edit menu over a UITextView; Minis Ultra
  * sets no placement of its own):
  *
  * - Side: the one with more room. A selection in the upper half of the chat

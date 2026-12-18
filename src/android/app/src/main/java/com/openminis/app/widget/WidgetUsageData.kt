@@ -20,7 +20,7 @@ import java.time.ZoneId
  * out apart from any view so it can be tested.
  *
  * Two sources that must not be mixed (PLAN 6.3):
- *  - token usage is Minis's own count, from `messages.token_usage`;
+ *  - token usage is Minis Ultra's own count, from `messages.token_usage`;
  *  - a balance is what the provider itself reported, from the quota cache.
  */
 object WidgetUsageData {

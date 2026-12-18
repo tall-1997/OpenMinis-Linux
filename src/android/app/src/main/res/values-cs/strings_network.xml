@@ -27,13 +27,13 @@
     <string name="network_default_route_footer">Používají ji všechny části aplikace nastavené na „Podle výchozí“. Adresy ve tvé tailnet jdou při zapnutém Tailscale vždy přes Tailscale, bez ohledu na trasu.</string>
     <string name="network_default_route_covers">Používají ji i vlastní požadavky aplikace: kontroly aktualizací, stahování dovedností, hlas, počasí a obrázky v chatech. Seznam modelů poskytovatele, využití a přihlášení se řídí trasou tohoto poskytovatele. Testy rychlosti zrcadel se vždy připojují přímo, aby změřily samotnou tuto síť.</string>
     <string name="network_tailscale">Tailscale</string>
-    <string name="network_tailscale_footer">Běží uvnitř Minis bez profilu VPN: k tvé tailnet se dostanou jen vlastní připojení Minis, a jen když Minis běží. „Použít trasy podsítí“ pošle přes Tailscale adresy, které sdílejí jiná zařízení (třeba domácí síť).</string>
+    <string name="network_tailscale_footer">Běží uvnitř Minis Ultra bez profilu VPN: k tvé tailnet se dostanou jen vlastní připojení Minis Ultra, a jen když Minis Ultra běží. „Použít trasy podsítí“ pošle přes Tailscale adresy, které sdílejí jiná zařízení (třeba domácí síť).</string>
     <string name="network_status_connected">Připojeno</string>
     <string name="network_status_not_logged_in">Nepřihlášeno</string>
     <string name="network_login_browser">Přihlásit se v prohlížeči</string>
     <string name="network_copy_login_link">Kopírovat přihlašovací odkaz</string>
     <string name="network_login_opening">Otevírání přihlašovací stránky…</string>
-    <string name="network_login_in_browser">Dokonči přihlášení v prohlížeči. Minis se vrátí sám.</string>
+    <string name="network_login_in_browser">Dokonči přihlášení v prohlížeči. Minis Ultra se vrátí sám.</string>
     <string name="network_login_no_page">Tailscale nevrátil přihlašovací stránku. Zkontroluj připojení a zkus to znovu.</string>
     <string name="network_login_no_browser">Žádný prohlížeč nemohl přihlašovací stránku otevřít. Zkopíruj odkaz a otevři ho v prohlížeči.</string>
     <string name="network_login_auth_key">Přihlásit se pomocí auth key</string>
@@ -71,7 +71,7 @@
     <string name="network_log_in">Přihlásit se</string>
     <string name="network_provider_route_footer">Jak se požadavky tohoto poskytovatele připojují. Tailscale a proxy nastavíš v Nastavení &gt; Síť.</string>
     <string name="network_restore_direct">Obnovit přímá připojení</string>
-    <string name="network_restore_direct_footer">Najednou vypne Tailscale i všechny trasy přes proxy, bez restartu: celý Minis se připojuje, jako by tu nic nebylo nastaveno. Tvá nastavení zůstanou zachována.</string>
+    <string name="network_restore_direct_footer">Najednou vypne Tailscale i všechny trasy přes proxy, bez restartu: celý Minis Ultra se připojuje, jako by tu nic nebylo nastaveno. Tvá nastavení zůstanou zachována.</string>
     <string name="network_paused_title">Nastavení sítě jsou vypnutá</string>
     <string name="network_paused_message">Všechna připojení jsou přímá. Znovu je zapni, abys mohl(a) opět používat Tailscale a své proxy.</string>
     <string name="network_turn_back_on">Znovu zapnout</string>
@@ -80,7 +80,7 @@
     <string name="network_diagnostics_running">Kontroluji…</string>
     <string name="network_diagnostics_copy">Kopírovat výsledek</string>
     <string name="network_copied">Zkopírováno</string>
-    <string name="network_entry_note">Minis naslouchá na 127.0.0.1 pro vlastní připojení. Ostatní aplikace na tomto zařízení se k tomuto portu dostanou, ale nemohou ho použít bez hesla, které se mění při každém spuštění Minis.</string>
+    <string name="network_entry_note">Minis Ultra naslouchá na 127.0.0.1 pro vlastní připojení. Ostatní aplikace na tomto zařízení se k tomuto portu dostanou, ale nemohou ho použít bez hesla, které se mění při každém spuštění Minis Ultra.</string>
     <string name="network_routing_title">Směrování sítě</string>
     <string name="network_container_dns">DNS kontejneru shellu</string>
     <string name="network_add_providers">Přidat poskytovatele</string>
@@ -96,7 +96,7 @@
     <string name="network_stop_using_proxy">Přestat používat tento proxy</string>
     <string name="network_stop_using_proxy_footer">Vše směrované přes tento proxy se místo toho připojuje přímo. Proxy zůstane v seznamu; chceš-li ho znovu použít, vyber ho jako trasu.</string>
     <string name="network_proxy_not_in_use">Přes tento proxy už nic nejde.</string>
-    <string name="network_tailscale_failing_footer">Vypnutím Tailscale výše se znovu připojíš přímo; když ho necháš zapnutý, Minis to bude dál zkoušet.</string>
+    <string name="network_tailscale_failing_footer">Vypnutím Tailscale výše se znovu připojíš přímo; když ho necháš zapnutý, Minis Ultra to bude dál zkoušet.</string>
     <string name="network_reason_timeout">vypršel časový limit</string>
     <string name="network_reason_dns">název serveru nebyl nalezen</string>
     <string name="network_reason_refused">připojení odmítnuto</string>

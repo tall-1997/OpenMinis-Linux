@@ -2,8 +2,8 @@
 <!-- [FEAT-261121-06] Delete confirmation for protected folders: the dialog,
      its notification, and the switches in Settings. -->
 <resources>
-    <string name="file_guard_title_delete">Minis wants to delete files</string>
-    <string name="file_guard_title_replace">Minis wants to replace files</string>
+    <string name="file_guard_title_delete">Minis Ultra wants to delete files</string>
+    <string name="file_guard_title_replace">Minis Ultra wants to replace files</string>
     <string name="file_guard_row_folder">Folder</string>
     <string name="file_guard_row_files">Files</string>
     <string name="file_guard_row_asked_by">Asked by</string>
@@ -19,11 +19,11 @@
     <string name="file_guard_deny">Don\'t Allow</string>
     <string name="file_guard_stop_command">Stop This Command</string>
     <string name="file_guard_notif_channel">File deletion requests</string>
-    <string name="file_guard_notif_title">Minis is waiting for your answer</string>
-    <string name="file_guard_notif_body_delete">A command wants to delete files in %1$s. Open Minis to allow or refuse.</string>
-    <string name="file_guard_notif_body_replace">A command wants to replace files in %1$s. Open Minis to allow or refuse.</string>
+    <string name="file_guard_notif_title">Minis Ultra is waiting for your answer</string>
+    <string name="file_guard_notif_body_delete">A command wants to delete files in %1$s. Open Minis Ultra to allow or refuse.</string>
+    <string name="file_guard_notif_body_replace">A command wants to replace files in %1$s. Open Minis Ultra to allow or refuse.</string>
     <string name="file_guard_settings_header">Delete Protection</string>
-    <string name="file_guard_settings_footer">Minis asks before the assistant\'s shell commands delete or replace files in these folders. Not covered: files written over in place, the assistant\'s file-writing tools, and files you delete in the app yourself. External folders have their own switch on each folder\'s page.</string>
+    <string name="file_guard_settings_footer">Minis Ultra asks before the assistant\'s shell commands delete or replace files in these folders. Not covered: files written over in place, the assistant\'s file-writing tools, and files you delete in the app yourself. External folders have their own switch on each folder\'s page.</string>
     <string name="file_guard_settings_shared">Shared Folder</string>
     <string name="file_guard_settings_memory">Memory</string>
     <string name="file_guard_settings_skills">Skills</string>

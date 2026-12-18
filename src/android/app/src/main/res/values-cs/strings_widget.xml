@@ -15,7 +15,7 @@
     <string name="widget_usage_desc">Využití tokenů nebo zůstatek poskytovatele</string>
     <string name="widget_usage_all_providers">Všichni poskytovatelé</string>
     <string name="widget_usage_no_balance">Zatím žádná data o zůstatku</string>
-    <string name="widget_usage_no_balance_hint">Vybrat lze jen poskytovatele, jejichž zůstatek už Minis načetl. Otevřete poskytovatele v Minis a jeho zůstatek se načte. Widget se sám nikdy nepřipojuje k internetu.</string>
+    <string name="widget_usage_no_balance_hint">Vybrat lze jen poskytovatele, jejichž zůstatek už Minis Ultra načetl. Otevřete poskytovatele v Minis Ultra a jeho zůstatek se načte. Widget se sám nikdy nepřipojuje k internetu.</string>
     <string name="widget_usage_items">Zobrazené položky</string>
     <!-- [FEAT-WIDGET-V2-ANDROID] Chats widget: content types and scope. -->
     <string name="widget_unfinished">Nedokončené</string>

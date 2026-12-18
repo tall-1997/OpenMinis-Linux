@@ -15,7 +15,7 @@
     <string name="widget_usage_desc">استخدام الرموز أو رصيد أحد المزوّدين</string>
     <string name="widget_usage_all_providers">كل المزوّدين</string>
     <string name="widget_usage_no_balance">لا توجد بيانات رصيد بعد</string>
-    <string name="widget_usage_no_balance_hint">يمكن اختيار المزوّدين الذين حمّل Minis رصيدهم مسبقًا فقط. افتح مزوّدًا في Minis لتحميل رصيده. الأداة لا تتصل بالإنترنت من تلقاء نفسها أبدًا.</string>
+    <string name="widget_usage_no_balance_hint">يمكن اختيار المزوّدين الذين حمّل Minis Ultra رصيدهم مسبقًا فقط. افتح مزوّدًا في Minis Ultra لتحميل رصيده. الأداة لا تتصل بالإنترنت من تلقاء نفسها أبدًا.</string>
     <string name="widget_usage_items">العناصر المعروضة</string>
     <!-- [FEAT-WIDGET-V2-ANDROID] Chats widget: content types and scope. -->
     <string name="widget_unfinished">غير مكتملة</string>

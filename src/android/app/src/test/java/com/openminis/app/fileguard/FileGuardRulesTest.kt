@@ -216,7 +216,7 @@ class FileGuardRulesTest {
         val tally = FileGuardTally()
         repeat(3) { tally.recordRefusal("/var/minis/shared", FileGuardRefusal.DENIED) }
         val note = tally.note()!!
-        assertTrue(note.startsWith("[minis] DELETION REFUSED BY THE USER. Minis showed the user a confirmation dialog for this deletion and the user tapped \"Don't Allow\" (/var/minis/shared: 3 items were kept, nothing was deleted)."))
+        assertTrue(note.startsWith("[minis] DELETION REFUSED BY THE USER. Minis Ultra showed the user a confirmation dialog for this deletion and the user tapped \"Don't Allow\" (/var/minis/shared: 3 items were kept, nothing was deleted)."))
         assertTrue(note.endsWith("Do not retry with another command, tool or path. Tell the user what happened in those terms, say what you wanted to delete and why, and wait for their answer."))
         assertTrue(note.contains("it is NOT a file-permission, read-only or system error"))
     }
@@ -227,7 +227,7 @@ class FileGuardRulesTest {
             FileGuardRefusal.INTERRUPTED to "[minis] DELETION NOT CONFIRMED BY THE USER. The command ended",
             FileGuardRefusal.TIMED_OUT to "[minis] DELETION CANCELLED: NO ANSWER FROM THE USER.",
             FileGuardRefusal.REPEATED_DENIALS to "[minis] DELETION REFUSED BY THE USER. The user has declined several deletions",
-            FileGuardRefusal.FAILED to "[minis] DELETION NOT CONFIRMED BY THE USER. Minis could not show the confirmation dialog",
+            FileGuardRefusal.FAILED to "[minis] DELETION NOT CONFIRMED BY THE USER. Minis Ultra could not show the confirmation dialog",
         )
         for ((refusal, opening) in expected) {
             val tally = FileGuardTally()

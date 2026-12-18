@@ -4,7 +4,7 @@
     <string name="network_title">ネットワーク</string>
     <string name="network_default_route">デフォルトルート</string>
     <string name="network_default_route_footer">「デフォルトに従う」に設定したすべての機能がこのルートを使います。Tailscale がオンのとき、tailnet 内のアドレスはルートに関係なく常に Tailscale 経由で接続します。</string>
-    <string name="network_tailscale_footer">VPN プロファイルなしで Minis の中で動作します。tailnet に届くのは Minis 自身の接続だけで、Minis の実行中に限られます。「サブネットルートを使用」をオンにすると、ほかのデバイスが共有するアドレス（自宅のネットワークなど）も Tailscale 経由になります。</string>
+    <string name="network_tailscale_footer">VPN プロファイルなしで Minis Ultra の中で動作します。tailnet に届くのは Minis Ultra 自身の接続だけで、Minis Ultra の実行中に限られます。「サブネットルートを使用」をオンにすると、ほかのデバイスが共有するアドレス（自宅のネットワークなど）も Tailscale 経由になります。</string>
     <string name="network_status">ステータス</string>
     <string name="network_status_starting">開始中…</string>
     <string name="network_status_connected">接続済み</string>
@@ -58,7 +58,7 @@
     <string name="network_default_route_covers">アプリ自身のリクエストにも適用されます。アップデートの確認、スキルのダウンロード、音声、天気、チャット内の画像などです。プロバイダーのモデル一覧、使用量、サインインは、そのプロバイダーのルートに従います。ミラーの速度テストは、このネットワーク自体を測定するため、常に直接接続します。</string>
     <string name="network_tailscale">Tailscale</string>
     <string name="network_login_opening">サインインページを開いています…</string>
-    <string name="network_login_in_browser">ブラウザでサインインを完了してください。Minis は自動的に戻ります。</string>
+    <string name="network_login_in_browser">ブラウザでサインインを完了してください。Minis Ultra は自動的に戻ります。</string>
     <string name="network_login_no_page">Tailscale がサインインページを返しませんでした。接続を確認して、もう一度お試しください。</string>
     <string name="network_login_no_browser">サインインページを開けるブラウザがありません。リンクをコピーして、ブラウザで開いてください。</string>
     <string name="network_exit_node_dns">出口ノードの DNS</string>
@@ -74,7 +74,7 @@
     <string name="network_proxy_username">ユーザー名</string>
     <string name="network_auth_key">Auth Key</string>
     <string name="network_restore_direct">直接接続に戻す</string>
-    <string name="network_restore_direct_footer">Tailscale とすべてのプロキシルートを、再起動せずに一度にオフにします。Minis のすべての通信は、ここで何も設定していないかのように接続します。設定は保持されます。</string>
+    <string name="network_restore_direct_footer">Tailscale とすべてのプロキシルートを、再起動せずに一度にオフにします。Minis Ultra のすべての通信は、ここで何も設定していないかのように接続します。設定は保持されます。</string>
     <string name="network_paused_title">ネットワーク設定はオフです</string>
     <string name="network_paused_message">すべての接続は直接接続です。Tailscale とプロキシを再び使うには、オンに戻してください。</string>
     <string name="network_turn_back_on">オンに戻す</string>
@@ -83,7 +83,7 @@
     <string name="network_diagnostics_running">確認中…</string>
     <string name="network_diagnostics_copy">結果をコピー</string>
     <string name="network_copied">コピーしました</string>
-    <string name="network_entry_note">Minis は自身の接続のために 127.0.0.1 で待ち受けます。このデバイス上の他のアプリもそのポートにはアクセスできますが、Minis の起動ごとに変わるパスワードがなければ使用できません。</string>
+    <string name="network_entry_note">Minis Ultra は自身の接続のために 127.0.0.1 で待ち受けます。このデバイス上の他のアプリもそのポートにはアクセスできますが、Minis Ultra の起動ごとに変わるパスワードがなければ使用できません。</string>
     <string name="network_add_providers">プロバイダーを追加</string>
     <string name="network_route">ルート</string>
     <string name="network_add">追加</string>
@@ -97,7 +97,7 @@
     <string name="network_stop_using_proxy">このプロキシの使用をやめる</string>
     <string name="network_stop_using_proxy_footer">このプロキシ経由だったすべての通信は、代わりに直接接続します。プロキシは一覧に残ります。再び使うには、ルートとして選び直してください。</string>
     <string name="network_proxy_not_in_use">このプロキシ経由の通信はもうありません。</string>
-    <string name="network_tailscale_failing_footer">直接接続に戻すには、上で Tailscale をオフにしてください。オンのままにすると、Minis は再試行を続けます。</string>
+    <string name="network_tailscale_failing_footer">直接接続に戻すには、上で Tailscale をオフにしてください。オンのままにすると、Minis Ultra は再試行を続けます。</string>
     <string name="network_reason_timeout">タイムアウト</string>
     <string name="network_reason_dns">サーバー名が見つかりません</string>
     <string name="network_reason_refused">接続が拒否されました</string>

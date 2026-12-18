@@ -15,7 +15,7 @@
     <string name="widget_usage_desc">トークン使用量、またはプロバイダーの残高</string>
     <string name="widget_usage_all_providers">すべてのプロバイダー</string>
     <string name="widget_usage_no_balance">残高データはまだありません</string>
-    <string name="widget_usage_no_balance_hint">Minis がすでに残高を読み込んだプロバイダーだけを選べます。Minis でプロバイダーを開くと残高が読み込まれます。ウィジェット自体が通信することはありません。</string>
+    <string name="widget_usage_no_balance_hint">Minis Ultra がすでに残高を読み込んだプロバイダーだけを選べます。Minis Ultra でプロバイダーを開くと残高が読み込まれます。ウィジェット自体が通信することはありません。</string>
     <string name="widget_usage_items">表示する項目</string>
     <!-- [FEAT-WIDGET-V2-ANDROID] Chats widget: content types and scope. -->
     <string name="widget_unfinished">未完了</string>

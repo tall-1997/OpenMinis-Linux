@@ -215,7 +215,7 @@
     <string name="settings_proot_compat_state_on">已开启（自动检测）</string>
     <string name="settings_proot_compat_state_ineffective">已关闭：在本机上无效</string>
     <string name="settings_proot_compat_reset_title">重置兼容模式？</string>
-    <string name="settings_proot_compat_reset_message">沙盒将恢复使用 PRoot 默认的快速路径。如果之后命令再次出现“Function not implemented”错误，Minis 会重新检测并自动切换回来。</string>
+    <string name="settings_proot_compat_reset_message">沙盒将恢复使用 PRoot 默认的快速路径。如果之后命令再次出现“Function not implemented”错误，Minis Ultra 会重新检测并自动切换回来。</string>
     <string name="settings_proot_compat_reset">重置</string>
     <string name="settings_proot_seccomp_status">PRoot seccomp 状态：%1$s</string>
     <string name="settings_skills">技能</string>
@@ -395,7 +395,7 @@
     <string name="settings_env_vars">环境变量</string>
     <string name="settings_env_vars_subtitle">注入到沙箱内的变量</string>
     <string name="settings_section_storage">存储</string>
-    <string name="settings_storage_subtitle">管理 Alpine Linux rootfs 并浏览文件</string>
+    <string name="settings_storage_subtitle">管理 Ubuntu 24.04 rootfs 并浏览文件</string>
     <string name="settings_section_permissions">权限</string>
     <string name="settings_permissions_subtitle">控制 Agent 对隐私敏感功能的访问</string>
     <string name="settings_section_logs">日志</string>
@@ -690,7 +690,7 @@
     <string name="chat_input_placeholder_hint_4">长按回复的任意位置，可全选并复制</string>
     <string name="browser_takeover">接管</string>
     <string name="browser_in_control">由你操作中</string>
-    <string name="browser_minis_paused">Minis 已暂停</string>
+    <string name="browser_minis_paused">Minis Ultra 已暂停</string>
     <string name="browser_hand_back">交还</string>
     <string name="browser_takeover_pending">完成这一步后暂停…</string>
     <string name="browser_settings_done">完成</string>
@@ -883,7 +883,7 @@
     <string name="env_var_import_status_identical">相同</string>
     <string name="env_var_import_status_invalid_key">名称无效</string>
     <string name="env_var_import_status_invalid_value">值无效</string>
-    <string name="env_var_import_status_sanitized">Minis 不支持多行值</string>
+    <string name="env_var_import_status_sanitized">Minis Ultra 不支持多行值</string>
     <string name="env_var_import_status_empty">空值</string>
     <string name="env_var_import_status_duplicate">文件内重复</string>
     <string name="env_var_import_error_too_large">文件超过 1 MB。</string>
@@ -895,7 +895,7 @@
     <string name="env_var_export_count">将导出 %1$d 条。</string>
     <string name="env_var_export_empty">没有可导出的变量。</string>
     <string name="env_var_export_mode_base64">Base64（推荐）</string>
-    <string name="env_var_export_mode_base64_desc">所有值以 base64 编码，导回 Minis 时不丢失任何内容。</string>
+    <string name="env_var_export_mode_base64_desc">所有值以 base64 编码，导回 Minis Ultra 时不丢失任何内容。</string>
     <string name="env_var_export_mode_plain">明文</string>
     <string name="env_var_export_mode_plain_desc">值允许时写成 KEY=value，可直接用于 docker、dotenv 和 source；其余值仍为 base64。</string>
     <string name="env_var_export_mode_template">模板（仅名称）</string>
@@ -944,7 +944,7 @@
     <string name="log_section_storage_footer">日志存储总量: %1$s</string>
     <string name="log_cpu_guard_notice_title">有线程长时间占用高 CPU，查看记录</string>
     <string name="log_cpu_guard_notice_dismiss">忽略</string>
-    <string name="log_cpu_guard_notice_footer">Minis 发现自己的一个后台线程长时间在同一处全速运行。没有停止任何任务。记录里只有线程名和代码位置，不含聊天内容；反馈问题时可以在记录页面分享它。</string>
+    <string name="log_cpu_guard_notice_footer">Minis Ultra 发现自己的一个后台线程长时间在同一处全速运行。没有停止任何任务。记录里只有线程名和代码位置，不含聊天内容；反馈问题时可以在记录页面分享它。</string>
     <string name="log_section_cpu_guard">CPU 记录</string>
     <string name="log_section_cpu_guard_footer">后台线程长时间在同一处占用高 CPU 时写入，保留最近 5 份。</string>
     <string name="log_delete_all_title">删除所有日志</string>
@@ -1246,7 +1246,7 @@
     <string name="rootfs_result_section">结果</string>
     <string name="rootfs_info_section">信息</string>
     <string name="rootfs_about_title">关于 Rootfs</string>
-    <string name="rootfs_about_description">rootfs 包含沙箱使用的 Alpine Linux 文件系统。重置将删除所有数据并恢复出厂状态。</string>
+    <string name="rootfs_about_description">rootfs 包含沙箱使用的 Ubuntu 24.04 文件系统。重置将删除所有数据并恢复出厂状态。</string>
     <string name="rootfs_about_operations">重置：删除全部 | 备份：保存 /root 目录 | 恢复：恢复已保存的数据</string>
     <string name="rootfs_reset_confirm_title">重置 Rootfs？</string>
     <string name="rootfs_reset_confirm_message">这将删除整个 rootfs。所有数据将丢失。</string>
@@ -1923,7 +1923,7 @@
     <string name="memory_toggle_on_notice">本对话已开启记忆：会读取记忆，也可以写入。</string>
     <string name="memory_toggle_off_notice">本对话已关闭记忆：不再读取也不再写入记忆。</string>
     <string name="appearance_section_context">上下文</string>
-    <string name="appearance_auto_compact_footer">对话接近模型的上下文上限时，直接把较早的消息压缩成摘要并发送，不再询问。默认关闭：Minis 会先询问。「%1$s」按钮会打开此项。</string>
+    <string name="appearance_auto_compact_footer">对话接近模型的上下文上限时，直接把较早的消息压缩成摘要并发送，不再询问。默认关闭：Minis Ultra 会先询问。「%1$s」按钮会打开此项。</string>
     <string name="slash_thinking_subtitle">思考 %1$s — 点击切换</string>
     <string name="slash_thinking_unsupported">当前模型不支持</string>
     <string name="slash_clear_subtitle">清空当前会话的所有消息</string>
@@ -2049,7 +2049,7 @@
     <string name="system_permissions_a11y_restricted_header">开关是灰的？（「受限设置」）</string>
     <string name="system_permissions_a11y_restricted_footer">对于通过下载的 APK 文件安装的应用，Android 会锁定无障碍开关。这是系统的安全策略，不是 Minis Ultra 的问题，你的安装包没有损坏。「允许受限设置」只是把开关解锁，本身不授予任何权限，是否开启该服务仍由你决定。</string>
     <string name="system_permissions_a11y_restricted_manual">允许受限设置</string>
-    <string name="system_permissions_a11y_restricted_manual_steps">先到无障碍里打开 Minis。被系统拦下后，看提示里有没有“允许受限制的设置”；没有的话到应用信息页查找，可能在 ⋮ 菜单里，也可能要往下滚动。</string>
+    <string name="system_permissions_a11y_restricted_manual_steps">先到无障碍里打开 Minis Ultra。被系统拦下后，看提示里有没有“允许受限制的设置”；没有的话到应用信息页查找，可能在 ⋮ 菜单里，也可能要往下滚动。</string>
     <string name="system_permissions_a11y_restricted_manual_open">打开应用信息页</string>
     <string name="system_permissions_a11y_restricted_shizuku">通过 Shizuku 允许受限设置</string>
     <string name="system_permissions_a11y_restricted_shizuku_sub">一键解除，无需离开 Minis Ultra</string>
@@ -2741,7 +2741,7 @@
     <string name="user_ask_notify_no_permission">通知权限未开启，目前发不出通知。</string>
     <string name="user_ask_notify_open_settings">去系统设置</string>
     <string name="notif_permission_title">通知已关闭</string>
-    <string name="notif_permission_message">Minis 需要通知权限才能发送通知。请打开设置允许。</string>
+    <string name="notif_permission_message">Minis Ultra 需要通知权限才能发送通知。请打开设置允许。</string>
     <string name="user_ask_notif_high_risk">需要你授权 · 高风险</string>
     <string name="user_ask_notif_open_app">打开 App</string>
     <string name="user_ask_notif_hidden_body">有一个问题等你回答</string>
@@ -2874,10 +2874,10 @@
     <string name="backup_dest_details">服务器详情</string>
     <!-- [FEAT-261115-06] 匿名使用统计：首次启动告知与 设置 → 隐私。 -->
     <string name="stats_notice_title">关于匿名使用统计</string>
-    <string name="stats_notice_body">为持续改进 Minis 的产品体验与稳定性，官方版本会收集少量匿名使用数据，包括：启动次数与大致使用时长、新建与活跃会话的大致数量、对话轮次、闪退次数，以及应用与系统版本、语言和国家或地区。我们不会收集你的对话内容、文件、密钥或 IP 地址。你可以随时在「设置 → 隐私 → 匿名使用统计」中查看、调整或关闭该项功能。</string>
-    <string name="stats_notice_body_consent">为持续改进 Minis 的产品体验与稳定性，我们希望你允许官方版本发送少量匿名使用数据，包括：启动次数与大致使用时长、新建与活跃会话的大致数量、对话轮次、闪退次数，以及应用与系统版本、语言和国家或地区。我们不会收集你的对话内容、文件、密钥或 IP 地址。你可以随时在「设置 → 隐私 → 匿名使用统计」中更改；在你做出选择之前，不会发送任何数据。</string>
-    <string name="stats_banner_body">为持续改进 Minis 的产品体验与稳定性，官方版本会收集少量匿名使用数据，如启动次数、大致使用时长和闪退次数。我们不会收集你的对话内容、文件、密钥或 IP 地址。</string>
-    <string name="stats_banner_body_consent">为持续改进 Minis 的产品体验与稳定性，我们希望你允许官方版本发送少量匿名使用数据，如启动次数、大致使用时长和闪退次数。在你做出选择之前，不会发送任何数据。</string>
+    <string name="stats_notice_body">为持续改进 Minis Ultra 的产品体验与稳定性，官方版本会收集少量匿名使用数据，包括：启动次数与大致使用时长、新建与活跃会话的大致数量、对话轮次、闪退次数，以及应用与系统版本、语言和国家或地区。我们不会收集你的对话内容、文件、密钥或 IP 地址。你可以随时在「设置 → 隐私 → 匿名使用统计」中查看、调整或关闭该项功能。</string>
+    <string name="stats_notice_body_consent">为持续改进 Minis Ultra 的产品体验与稳定性，我们希望你允许官方版本发送少量匿名使用数据，包括：启动次数与大致使用时长、新建与活跃会话的大致数量、对话轮次、闪退次数，以及应用与系统版本、语言和国家或地区。我们不会收集你的对话内容、文件、密钥或 IP 地址。你可以随时在「设置 → 隐私 → 匿名使用统计」中更改；在你做出选择之前，不会发送任何数据。</string>
+    <string name="stats_banner_body">为持续改进 Minis Ultra 的产品体验与稳定性，官方版本会收集少量匿名使用数据，如启动次数、大致使用时长和闪退次数。我们不会收集你的对话内容、文件、密钥或 IP 地址。</string>
+    <string name="stats_banner_body_consent">为持续改进 Minis Ultra 的产品体验与稳定性，我们希望你允许官方版本发送少量匿名使用数据，如启动次数、大致使用时长和闪退次数。在你做出选择之前，不会发送任何数据。</string>
     <string name="stats_notice_got_it">我知道了</string>
     <string name="stats_notice_go_to_turn_off">前往关闭</string>
     <string name="stats_notice_agree">同意并开启</string>
@@ -2941,7 +2941,7 @@
         <item>21–50 次</item>
         <item>51+ 次</item>
     </string-array>
-    <string name="empty_chat_hint_title">Minis 工作目录结构</string>
+    <string name="empty_chat_hint_title">Minis Ultra 工作目录结构</string>
     <string name="empty_chat_hint_per_chat">每个会话独立拥有 **workspace**、**attachments**、**offloads**、**browser** 目录 — 会话结束时清理。</string>
     <string name="empty_chat_hint_shared">所有会话共用 **shared**、**skills**、**memory**、**mounts** — 跨会话持久保留。</string>
     <string name="chat_link_session_missing">该会话已不存在</string>

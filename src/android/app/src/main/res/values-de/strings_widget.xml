@@ -15,7 +15,7 @@
     <string name="widget_usage_desc">Token-Nutzung oder das Guthaben eines Anbieters</string>
     <string name="widget_usage_all_providers">Alle Anbieter</string>
     <string name="widget_usage_no_balance">Noch keine Guthabendaten</string>
-    <string name="widget_usage_no_balance_hint">Es können nur Anbieter gewählt werden, deren Guthaben Minis bereits geladen hat. Öffne einen Anbieter in Minis, um sein Guthaben zu laden. Das Widget geht nie selbst online.</string>
+    <string name="widget_usage_no_balance_hint">Es können nur Anbieter gewählt werden, deren Guthaben Minis Ultra bereits geladen hat. Öffne einen Anbieter in Minis Ultra, um sein Guthaben zu laden. Das Widget geht nie selbst online.</string>
     <string name="widget_usage_items">Anzuzeigende Einträge</string>
     <!-- [FEAT-WIDGET-V2-ANDROID] Chats widget: content types and scope. -->
     <string name="widget_unfinished">Unerledigt</string>

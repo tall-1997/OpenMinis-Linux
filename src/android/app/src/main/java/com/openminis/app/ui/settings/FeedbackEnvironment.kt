@@ -38,7 +38,7 @@ internal data class FeedbackEnvironment(
         |-------|-------|
         | Platform | Android |
         | OS Version | Android $osVersion (API $sdkInt) |
-        | Minis Version | $versionName (build $versionCode) |
+        | Minis Ultra Version | $versionName (build $versionCode) |
         | Device Model | $manufacturer $model |
         | HarmonyOS | $harmony |
         | Sandbox Mode | $sandboxMode |

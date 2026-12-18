@@ -475,7 +475,7 @@ object CustomVoiceProtocols {
     }
 
     /**
-     * `model` and `voice` for a Fish speech request. Minis sends the entry id
+     * `model` and `voice` for a Fish speech request. Minis Ultra sends the entry id
      * as both. A model entry keeps its model and sends `voice: ""` (the model's
      * default voice; a model name in `voice` is a 400). Any other entry id is a
      * Fish voice id (library, cloned or designed - all one id space,

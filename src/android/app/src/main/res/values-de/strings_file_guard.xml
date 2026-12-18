@@ -2,8 +2,8 @@
 <!-- [FEAT-261121-06] Delete confirmation for protected folders: the dialog,
      its notification, and the switches in Settings. -->
 <resources>
-    <string name="file_guard_title_delete">Minis möchte Dateien löschen</string>
-    <string name="file_guard_title_replace">Minis möchte Dateien ersetzen</string>
+    <string name="file_guard_title_delete">Minis Ultra möchte Dateien löschen</string>
+    <string name="file_guard_title_replace">Minis Ultra möchte Dateien ersetzen</string>
     <string name="file_guard_row_folder">Ordner</string>
     <string name="file_guard_row_files">Dateien</string>
     <string name="file_guard_row_asked_by">Angefordert von</string>
@@ -19,11 +19,11 @@
     <string name="file_guard_deny">Nicht erlauben</string>
     <string name="file_guard_stop_command">Diesen Befehl stoppen</string>
     <string name="file_guard_notif_channel">Anfragen zum Löschen von Dateien</string>
-    <string name="file_guard_notif_title">Minis wartet auf deine Antwort</string>
-    <string name="file_guard_notif_body_delete">Ein Befehl möchte Dateien in %1$s löschen. Öffne Minis, um zu erlauben oder abzulehnen.</string>
-    <string name="file_guard_notif_body_replace">Ein Befehl möchte Dateien in %1$s ersetzen. Öffne Minis, um zu erlauben oder abzulehnen.</string>
+    <string name="file_guard_notif_title">Minis Ultra wartet auf deine Antwort</string>
+    <string name="file_guard_notif_body_delete">Ein Befehl möchte Dateien in %1$s löschen. Öffne Minis Ultra, um zu erlauben oder abzulehnen.</string>
+    <string name="file_guard_notif_body_replace">Ein Befehl möchte Dateien in %1$s ersetzen. Öffne Minis Ultra, um zu erlauben oder abzulehnen.</string>
     <string name="file_guard_settings_header">Löschschutz</string>
-    <string name="file_guard_settings_footer">Minis fragt nach, bevor Shell-Befehle des Assistenten Dateien in diesen Ordnern löschen oder ersetzen. Nicht abgedeckt: direkt überschriebene Dateien, die Dateischreib-Tools des Assistenten und Dateien, die du selbst in der App löschst. Externe Ordner haben auf der Seite des jeweiligen Ordners einen eigenen Schalter.</string>
+    <string name="file_guard_settings_footer">Minis Ultra fragt nach, bevor Shell-Befehle des Assistenten Dateien in diesen Ordnern löschen oder ersetzen. Nicht abgedeckt: direkt überschriebene Dateien, die Dateischreib-Tools des Assistenten und Dateien, die du selbst in der App löschst. Externe Ordner haben auf der Seite des jeweiligen Ordners einen eigenen Schalter.</string>
     <string name="file_guard_settings_shared">Geteilter Ordner</string>
     <string name="file_guard_settings_memory">Gedächtnis</string>
     <string name="file_guard_settings_skills">Skills</string>

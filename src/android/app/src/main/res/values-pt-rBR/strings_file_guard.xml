@@ -2,8 +2,8 @@
 <!-- [FEAT-261121-06] Delete confirmation for protected folders: the dialog,
      its notification, and the switches in Settings. -->
 <resources>
-    <string name="file_guard_title_delete">O Minis quer excluir arquivos</string>
-    <string name="file_guard_title_replace">O Minis quer substituir arquivos</string>
+    <string name="file_guard_title_delete">O Minis Ultra quer excluir arquivos</string>
+    <string name="file_guard_title_replace">O Minis Ultra quer substituir arquivos</string>
     <string name="file_guard_row_folder">Pasta</string>
     <string name="file_guard_row_files">Arquivos</string>
     <string name="file_guard_row_asked_by">Solicitado por</string>
@@ -19,11 +19,11 @@
     <string name="file_guard_deny">Não permitir</string>
     <string name="file_guard_stop_command">Parar este comando</string>
     <string name="file_guard_notif_channel">Solicitações de exclusão de arquivos</string>
-    <string name="file_guard_notif_title">O Minis está aguardando sua resposta</string>
-    <string name="file_guard_notif_body_delete">Um comando quer excluir arquivos em %1$s. Abra o Minis para permitir ou recusar.</string>
-    <string name="file_guard_notif_body_replace">Um comando quer substituir arquivos em %1$s. Abra o Minis para permitir ou recusar.</string>
+    <string name="file_guard_notif_title">O Minis Ultra está aguardando sua resposta</string>
+    <string name="file_guard_notif_body_delete">Um comando quer excluir arquivos em %1$s. Abra o Minis Ultra para permitir ou recusar.</string>
+    <string name="file_guard_notif_body_replace">Um comando quer substituir arquivos em %1$s. Abra o Minis Ultra para permitir ou recusar.</string>
     <string name="file_guard_settings_header">Proteção contra exclusão</string>
-    <string name="file_guard_settings_footer">O Minis pergunta antes que os comandos de shell do assistente excluam ou substituam arquivos nestas pastas. Não coberto: arquivos sobrescritos no mesmo local, as ferramentas de gravação de arquivos do assistente e arquivos que você mesmo exclui no app. Pastas externas têm um botão próprio na página de cada pasta.</string>
+    <string name="file_guard_settings_footer">O Minis Ultra pergunta antes que os comandos de shell do assistente excluam ou substituam arquivos nestas pastas. Não coberto: arquivos sobrescritos no mesmo local, as ferramentas de gravação de arquivos do assistente e arquivos que você mesmo exclui no app. Pastas externas têm um botão próprio na página de cada pasta.</string>
     <string name="file_guard_settings_shared">Pasta compartilhada</string>
     <string name="file_guard_settings_memory">Memória</string>
     <string name="file_guard_settings_skills">Habilidades</string>

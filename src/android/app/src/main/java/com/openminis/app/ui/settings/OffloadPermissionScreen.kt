@@ -183,7 +183,7 @@ fun OffloadPermissionScreen(
             PermissionsPage.Section.AGENT_SELF_CONFIG -> {
                 // T-config: master switch for the minis-config CLI surface.
                 // [FEAT-261104-07] At the bottom, as "Agent self-configuration": it
-                // governs what the Agent may change in Minis itself.
+                // governs what the Agent may change in Minis Ultra itself.
                 SettingsSection(
                     header = stringResource(R.string.perm_section_agent_self_config),
                     footer = stringResource(R.string.perm_minis_config_desc),

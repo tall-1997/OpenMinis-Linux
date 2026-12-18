@@ -15,7 +15,7 @@
     <string name="widget_usage_desc">Paggamit ng token, o ang balanse ng isang provider</string>
     <string name="widget_usage_all_providers">Lahat ng Provider</string>
     <string name="widget_usage_no_balance">Wala pang data ng balanse</string>
-    <string name="widget_usage_no_balance_hint">Mga provider lang na na-load na ng Minis ang balanse ang mapipili. Buksan ang isang provider sa Minis para i-load ang balanse nito. Hindi kailanman kumokonekta sa internet ang widget nang mag-isa.</string>
+    <string name="widget_usage_no_balance_hint">Mga provider lang na na-load na ng Minis Ultra ang balanse ang mapipili. Buksan ang isang provider sa Minis Ultra para i-load ang balanse nito. Hindi kailanman kumokonekta sa internet ang widget nang mag-isa.</string>
     <string name="widget_usage_items">Mga Ipapakita</string>
     <!-- [FEAT-WIDGET-V2-ANDROID] Chats widget: content types and scope. -->
     <string name="widget_unfinished">Hindi Tapos</string>

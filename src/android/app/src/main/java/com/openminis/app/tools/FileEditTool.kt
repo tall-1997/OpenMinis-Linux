@@ -51,7 +51,7 @@ object FileEditTool {
                 return ToolExecutionResult(it, false, toolTitle = toolTitle)
             }
 
-            // [FEAT-261103-02] The Minis manual ships with the app and is
+            // [FEAT-261103-02] The Minis Ultra manual ships with the app and is
             // replaced on update: refuse before touching disk, with a hint.
             if (com.openminis.app.sandbox.MinisManual.isManualPath(path)) {
                 return ToolExecutionResult(

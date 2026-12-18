@@ -30,7 +30,8 @@ internal object ShellTempCleaner {
 
     data class Result(val freedBytes: Long, val keptCount: Int, val failedCount: Int)
 
-    fun tmpDir(context: Context): File = File(context.filesDir, "alpine-rootfs/tmp")
+    // [ultra] The guest rootfs is Ubuntu 24.04 (RootfsManager.rootfsDir).
+    fun tmpDir(context: Context): File = File(context.filesDir, "ubuntu-rootfs/tmp")
 
     fun size(dir: File): Long = if (dir.isDirectory) SessionStorage.directorySize(dir) else 0L
 

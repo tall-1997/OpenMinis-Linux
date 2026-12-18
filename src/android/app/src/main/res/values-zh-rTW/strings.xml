@@ -214,7 +214,7 @@
     <string name="settings_proot_compat_state_on">已開啟（自動偵測）</string>
     <string name="settings_proot_compat_state_ineffective">已關閉：在本機上無效</string>
     <string name="settings_proot_compat_reset_title">重設相容模式？</string>
-    <string name="settings_proot_compat_reset_message">沙盒會恢復使用 PRoot 預設的快速路徑。如果之後指令再次出現「Function not implemented」錯誤，Minis 會重新偵測並自動切換回來。</string>
+    <string name="settings_proot_compat_reset_message">沙盒會恢復使用 PRoot 預設的快速路徑。如果之後指令再次出現「Function not implemented」錯誤，Minis Ultra 會重新偵測並自動切換回來。</string>
     <string name="settings_proot_compat_reset">重設</string>
     <string name="settings_proot_seccomp_status">PRoot seccomp 狀態：%1$s</string>
     <string name="settings_skills">技能</string>
@@ -318,7 +318,7 @@
     <string name="soul_section_preview">預覽</string>
     <string name="soul_section_identity">身分</string>
     <string name="soul_section_personality">人格提示</string>
-    <string name="soul_personality_footer">以 SOUL.md 的 Markdown 內文形式編輯。長度上限為 %1$d 個 token，依 App 自己的規則計算：每個中日韓文字或全形標點算 1，其他文字每個單字算 1。超過上限的內容在儲存時會被拒絕，並於組建提示時忽略。</string>
+    <string name="soul_personality_footer">Edited as the Markdown body of SOUL.md. There is no length cap — the model\'s context window is the budget.</string>
     <string name="soul_field_name">名稱</string>
     <string name="soul_field_style">風格</string>
     <string name="soul_field_lang">語言</string>
@@ -370,7 +370,7 @@
     <string name="settings_env_vars">環境變數</string>
     <string name="settings_env_vars_subtitle">注入沙箱的變數</string>
     <string name="settings_section_storage">儲存空間</string>
-    <string name="settings_storage_subtitle">管理 Alpine Linux rootfs 並瀏覽檔案</string>
+    <string name="settings_storage_subtitle">管理 Ubuntu 24.04 rootfs 並瀏覽檔案</string>
     <string name="settings_section_permissions">權限</string>
     <string name="settings_permissions_subtitle">控管 Agent 對隱私相關功能的存取</string>
     <string name="settings_section_logs">記錄</string>
@@ -665,7 +665,7 @@
     <string name="chat_input_placeholder_hint_4">長按回覆的任意位置，可全選並複製</string>
     <string name="browser_takeover">接管</string>
     <string name="browser_in_control">由你操作中</string>
-    <string name="browser_minis_paused">Minis 已暫停</string>
+    <string name="browser_minis_paused">Minis Ultra 已暫停</string>
     <string name="browser_hand_back">交還</string>
     <string name="browser_takeover_pending">完成這一步後暫停…</string>
     <string name="browser_settings_done">完成</string>
@@ -858,7 +858,7 @@
     <string name="env_var_import_status_identical">相同</string>
     <string name="env_var_import_status_invalid_key">名稱無效</string>
     <string name="env_var_import_status_invalid_value">值無效</string>
-    <string name="env_var_import_status_sanitized">Minis 不支援多行值</string>
+    <string name="env_var_import_status_sanitized">Minis Ultra 不支援多行值</string>
     <string name="env_var_import_status_empty">空值</string>
     <string name="env_var_import_status_duplicate">檔案內重複</string>
     <string name="env_var_import_error_too_large">檔案超過 1 MB。</string>
@@ -870,7 +870,7 @@
     <string name="env_var_export_count">將匯出 %1$d 筆。</string>
     <string name="env_var_export_empty">沒有可匯出的變數。</string>
     <string name="env_var_export_mode_base64">Base64（建議）</string>
-    <string name="env_var_export_mode_base64_desc">所有值以 base64 編碼，匯回 Minis 時不會遺失任何內容。</string>
+    <string name="env_var_export_mode_base64_desc">所有值以 base64 編碼，匯回 Minis Ultra 時不會遺失任何內容。</string>
     <string name="env_var_export_mode_plain">明文</string>
     <string name="env_var_export_mode_plain_desc">值允許時寫成 KEY=value，可直接用於 docker、dotenv 和 source；其餘值仍為 base64。</string>
     <string name="env_var_export_mode_template">範本（僅名稱）</string>
@@ -919,7 +919,7 @@
     <string name="log_section_storage_footer">記錄總共佔用：%1$s</string>
     <string name="log_cpu_guard_notice_title">有執行緒長時間佔用高 CPU，查看記錄</string>
     <string name="log_cpu_guard_notice_dismiss">忽略</string>
-    <string name="log_cpu_guard_notice_footer">Minis 發現自己的一個背景執行緒長時間在同一處全速執行。沒有停止任何任務。記錄裡只有執行緒名稱和程式碼位置，不含聊天內容；回報問題時可以在記錄頁面分享它。</string>
+    <string name="log_cpu_guard_notice_footer">Minis Ultra 發現自己的一個背景執行緒長時間在同一處全速執行。沒有停止任何任務。記錄裡只有執行緒名稱和程式碼位置，不含聊天內容；回報問題時可以在記錄頁面分享它。</string>
     <string name="log_section_cpu_guard">CPU 記錄</string>
     <string name="log_section_cpu_guard_footer">背景執行緒長時間在同一處佔用高 CPU 時寫入，保留最近 5 份。</string>
     <string name="log_delete_all_title">刪除所有記錄</string>
@@ -1221,7 +1221,7 @@
     <string name="rootfs_result_section">結果</string>
     <string name="rootfs_info_section">資訊</string>
     <string name="rootfs_about_title">關於 Rootfs</string>
-    <string name="rootfs_about_description">Rootfs 包含沙箱所使用的 Alpine Linux 檔案系統。重設會刪除所有資料並還原為出廠狀態。</string>
+    <string name="rootfs_about_description">Rootfs 包含沙箱所使用的 Ubuntu 24.04 檔案系統。重設會刪除所有資料並還原為出廠狀態。</string>
     <string name="rootfs_about_operations">重設：刪除所有內容 | 備份：儲存 /root 目錄 | 復原：取回已儲存的資料</string>
     <string name="rootfs_reset_confirm_title">要重設 Rootfs 嗎？</string>
     <string name="rootfs_reset_confirm_message">這會刪除整個 rootfs，所有資料都會遺失。</string>
@@ -1897,7 +1897,7 @@
     <string name="memory_toggle_on_notice">本對話已開啟記憶：會讀取記憶，也可以寫入。</string>
     <string name="memory_toggle_off_notice">本對話已關閉記憶：不再讀取也不再寫入記憶。</string>
     <string name="appearance_section_context">上下文</string>
-    <string name="appearance_auto_compact_footer">對話接近模型的上下文上限時，直接把較早的訊息壓縮成摘要並傳送，不再詢問。預設關閉：Minis 會先詢問。「%1$s」按鈕會打開此項。</string>
+    <string name="appearance_auto_compact_footer">對話接近模型的上下文上限時，直接把較早的訊息壓縮成摘要並傳送，不再詢問。預設關閉：Minis Ultra 會先詢問。「%1$s」按鈕會打開此項。</string>
     <string name="slash_thinking_subtitle">思考 %1$s — 點擊切換</string>
     <string name="slash_thinking_unsupported">目前模型不支援</string>
     <string name="slash_clear_subtitle">清除這個工作階段中的所有訊息</string>
@@ -2023,7 +2023,7 @@
     <string name="system_permissions_a11y_restricted_header">開關是灰的？（「受限設定」）</string>
     <string name="system_permissions_a11y_restricted_footer">對於透過下載的 APK 檔案安裝的應用，Android 會鎖定無障礙開關。這是系統的安全性原則，不是 Minis Ultra 的問題，你的安裝檔沒有損毀。「允許受限設定」只是把開關解鎖，本身不授予任何權限，是否開啟該服務仍由你決定。</string>
     <string name="system_permissions_a11y_restricted_manual">允許受限設定</string>
-    <string name="system_permissions_a11y_restricted_manual_steps">先到無障礙裡打開 Minis。被系統擋下後，看提示裡有沒有「允許受限制的設定」；沒有的話到應用程式資訊頁查找，可能在 ⋮ 選單裡，也可能要往下捲動。</string>
+    <string name="system_permissions_a11y_restricted_manual_steps">先到無障礙裡打開 Minis Ultra。被系統擋下後，看提示裡有沒有「允許受限制的設定」；沒有的話到應用程式資訊頁查找，可能在 ⋮ 選單裡，也可能要往下捲動。</string>
     <string name="system_permissions_a11y_restricted_manual_open">打開應用程式資訊頁</string>
     <string name="system_permissions_a11y_restricted_shizuku">透過 Shizuku 允許受限設定</string>
     <string name="system_permissions_a11y_restricted_shizuku_sub">一鍵解除，無需離開 Minis Ultra</string>
@@ -2707,7 +2707,7 @@
     <string name="user_ask_notify_no_permission">通知權限未開啟，目前發不出通知。</string>
     <string name="user_ask_notify_open_settings">前往系統設定</string>
     <string name="notif_permission_title">通知已關閉</string>
-    <string name="notif_permission_message">Minis 需要通知權限才能傳送通知。請開啟設定並允許。</string>
+    <string name="notif_permission_message">Minis Ultra 需要通知權限才能傳送通知。請開啟設定並允許。</string>
     <string name="user_ask_notif_high_risk">需要你授權 · 高風險</string>
     <string name="user_ask_notif_open_app">打開 App</string>
     <string name="user_ask_notif_hidden_body">有一個問題等你回答</string>
@@ -2846,7 +2846,7 @@
     <string name="voice_send_still_transcribing">仍在轉寫，文字出現後再點傳送。</string>
     <string name="voice_asr_timed_out">語音辨識逾時</string>
     <string name="agent_model_group_unavailable">綁定的模型分組不可用——已改用目前對話的模型</string>
-    <string name="empty_chat_hint_title">Minis 工作目錄結構</string>
+    <string name="empty_chat_hint_title">Minis Ultra 工作目錄結構</string>
     <string name="empty_chat_hint_per_chat">每個工作階段獨立擁有 **workspace**、**attachments**、**offloads**、**browser** 目錄 — 工作階段結束時清理。</string>
     <string name="empty_chat_hint_shared">所有工作階段共用 **shared**、**skills**、**memory**、**mounts** — 跨工作階段持久保留。</string>
     <string name="chat_link_session_missing">此對話已不存在</string>

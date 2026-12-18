@@ -266,7 +266,7 @@
     <string name="soul_section_preview">Előnézet</string>
     <string name="soul_section_identity">Identitás</string>
     <string name="soul_section_personality">Személyiségprompt</string>
-    <string name="soul_personality_footer">A SOUL.md Markdown-törzseként szerkeszthető. A korlát %1$d token az alkalmazás saját számítása szerint (minden kínai, japán vagy koreai karakter és teljes szélességű írásjel 1, minden más szó 1). A túl hosszú szöveg nem menthető, és a prompt összeállításakor figyelmen kívül marad.</string>
+    <string name="soul_personality_footer">Edited as the Markdown body of SOUL.md. There is no length cap — the model\'s context window is the budget.</string>
     <string name="soul_field_name">Név</string>
     <string name="soul_field_style">Stílus</string>
     <string name="soul_field_lang">Nyelv</string>
@@ -306,7 +306,7 @@
     <string name="settings_env_vars">Környezeti változók</string>
     <string name="settings_env_vars_subtitle">A sandboxba beillesztett változók</string>
     <string name="settings_section_storage">Tárhely</string>
-    <string name="settings_storage_subtitle">Alpine Linux rootfs kezelése és fájlok böngészése</string>
+    <string name="settings_storage_subtitle">Ubuntu 24.04 rootfs kezelése és fájlok böngészése</string>
     <string name="settings_section_permissions">Engedélyek</string>
     <string name="settings_permissions_subtitle">Az ügynök hozzáférése az adatvédelmi szempontból érzékeny funkciókhoz</string>
     <string name="settings_section_logs">Naplók</string>
@@ -572,7 +572,7 @@
     <string name="chat_input_placeholder_hint_4">Nyomd meg hosszan bárhol egy válaszban, hogy az egészet kijelöld és kimásold</string>
     <string name="browser_takeover">Átvétel</string>
     <string name="browser_in_control">Ön irányít</string>
-    <string name="browser_minis_paused">A Minis szünetel</string>
+    <string name="browser_minis_paused">A Minis Ultra szünetel</string>
     <string name="browser_hand_back">Visszaadás</string>
     <string name="browser_takeover_pending">Szünet e lépés után…</string>
     <string name="browser_settings_done">Kész</string>
@@ -741,7 +741,7 @@
     <string name="log_section_storage_footer">Naplók teljes tárhelye: %1$s</string>
     <string name="log_cpu_guard_notice_title">Egy szál sokáig magas CPU-terhelésen futott. Bejegyzés megtekintése</string>
     <string name="log_cpu_guard_notice_dismiss">Elvetés</string>
-    <string name="log_cpu_guard_notice_footer">A Minis észlelte, hogy az egyik háttérszála sokáig teljes terheléssel futott ugyanazon a helyen. Semmi sem lett leállítva. A bejegyzés csak szálneveket és kódhelyeket tartalmaz, a csevegések tartalmát nem; hibajelentéskor megoszthatja a saját oldaláról.</string>
+    <string name="log_cpu_guard_notice_footer">A Minis Ultra észlelte, hogy az egyik háttérszála sokáig teljes terheléssel futott ugyanazon a helyen. Semmi sem lett leállítva. A bejegyzés csak szálneveket és kódhelyeket tartalmaz, a csevegések tartalmát nem; hibajelentéskor megoszthatja a saját oldaláról.</string>
     <string name="log_section_cpu_guard">CPU-bejegyzések</string>
     <string name="log_section_cpu_guard_footer">Akkor készülnek, ha egy háttérszál sokáig magas CPU-terhelésen fut ugyanazon a helyen. A legutóbbi 5 marad meg.</string>
     <string name="log_delete_all_title">Összes napló törlése</string>
@@ -1024,7 +1024,7 @@
     <string name="rootfs_result_section">Eredmény</string>
     <string name="rootfs_info_section">Információ</string>
     <string name="rootfs_about_title">A rootfs-ről</string>
-    <string name="rootfs_about_description">A rootfs a sandbox által használt Alpine Linux fájlrendszert tartalmazza. Az alaphelyzetbe állítás minden adatot töröl, és visszaállítja a gyári állapotot.</string>
+    <string name="rootfs_about_description">A rootfs a sandbox által használt Ubuntu 24.04 fájlrendszert tartalmazza. Az alaphelyzetbe állítás minden adatot töröl, és visszaállítja a gyári állapotot.</string>
     <string name="rootfs_about_operations">Alaphelyzet: minden törlése | Biztonsági mentés: a /root könyvtár mentése | Visszaállítás: a mentett adatok helyreállítása</string>
     <string name="rootfs_reset_confirm_title">Visszaállítod a rootfs-t?</string>
     <string name="rootfs_reset_confirm_message">Ez a teljes rootfs-t törli. Minden adat elvész.</string>
@@ -1651,7 +1651,7 @@
     <string name="memory_toggle_on_notice">A memória be van kapcsolva ebben a csevegésben: olvasható és írható.</string>
     <string name="memory_toggle_off_notice">A memória ki van kapcsolva ebben a csevegésben: már nem olvasható és nem írható.</string>
     <string name="appearance_section_context">Kontextus</string>
-    <string name="appearance_auto_compact_footer">Amikor egy csevegés a modell kontextuskorlátjához közelít, a régebbi üzenetek összefoglalóvá tömörülnek, és a küldés kérdés nélkül megtörténik. Alapértelmezés szerint ki: a Minis előbb rákérdez. A „%1$s” gomb ezt bekapcsolja.</string>
+    <string name="appearance_auto_compact_footer">Amikor egy csevegés a modell kontextuskorlátjához közelít, a régebbi üzenetek összefoglalóvá tömörülnek, és a küldés kérdés nélkül megtörténik. Alapértelmezés szerint ki: a Minis Ultra előbb rákérdez. A „%1$s” gomb ezt bekapcsolja.</string>
     <string name="slash_thinking_subtitle">Gondolkodás: %1$s – koppints a váltáshoz</string>
     <string name="slash_thinking_unsupported">A jelenlegi modell nem támogatja</string>
     <string name="slash_clear_subtitle">A munkamenet összes üzenetének törlése</string>
@@ -2484,14 +2484,14 @@
     <string name="mcp_dcr_no_pkce">Ez az engedélyezési szerver nem támogatja a kötelező PKCE-t (S256).</string>
     <string name="mcp_dcr_bad_registration_endpoint">A regisztrációs végpont érvénytelen.</string>
     <string name="mcp_dcr_registration_unreadable">A regisztrációs válasz nem olvasható.</string>
-    <string name="a11y_repair_footer_direct">Az Android minden alkalommal eltávolítja a kisegítő lehetőségek jogosultságát, amikor egy alkalmazást kényszerítetten leállítanak, és nem állítja vissza automatikusan. A Minis az általad engedélyezett jogosultsággal vissza tudja állítani.</string>
+    <string name="a11y_repair_footer_direct">Az Android minden alkalommal eltávolítja a kisegítő lehetőségek jogosultságát, amikor egy alkalmazást kényszerítetten leállítanak, és nem állítja vissza automatikusan. A Minis Ultra az általad engedélyezett jogosultsággal vissza tudja állítani.</string>
     <string name="a11y_stuck_dialog_title">A kisegítő szolgáltatás nem fut</string>
     <string name="a11y_stuck_dialog_message">Az Android engedélyezettként tartja nyilván a Minist, de a szolgáltatás nem fut. A Shizuku most újraindíthatja. A többi kisegítő szolgáltatás nem változik.</string>
     <string name="a11y_restart_row">Kisegítő szolgáltatás újraindítása</string>
     <string name="a11y_restart_row_sub">Az Android engedélyezettként tartja nyilván a Minist, de nem futtatja</string>
     <string name="a11y_restart_failed">Az újraindítás nem sikerült – kapcsold ki, majd be a Minist a Beállításokban</string>
-    <string name="a11y_restart_footer">A Shizuku eltávolítja a Minis bejegyzését, majd újra hozzáadja, hogy az Android újra elindítsa a szolgáltatást. A többi kisegítő szolgáltatás nem változik.</string>
-    <string name="a11y_restart_footer_direct">A Minis eltávolítja a saját bejegyzését, majd újra hozzáadja, hogy az Android újra elindítsa a szolgáltatást, az általad engedélyezett jogosultság használatával. A többi kisegítő szolgáltatás nem változik.</string>
+    <string name="a11y_restart_footer">A Shizuku eltávolítja a Minis Ultra bejegyzését, majd újra hozzáadja, hogy az Android újra elindítsa a szolgáltatást. A többi kisegítő szolgáltatás nem változik.</string>
+    <string name="a11y_restart_footer_direct">A Minis Ultra eltávolítja a saját bejegyzését, majd újra hozzáadja, hogy az Android újra elindítsa a szolgáltatást, az általad engedélyezett jogosultság használatával. A többi kisegítő szolgáltatás nem változik.</string>
     <string name="a11y_keep_online_title">Kisegítő szolgáltatás folyamatos működtetése</string>
     <string name="a11y_keep_online_state_on">Be</string>
     <string name="a11y_keep_online_state_off">Ki</string>
@@ -2501,12 +2501,12 @@
     <string name="a11y_keep_online_dialog_title">Folyamatosan működjön a kisegítő szolgáltatás?</string>
     <string name="a11y_keep_online_benefits">Előnyök</string>
     <string name="a11y_keep_online_benefit_shizuku">Nem kell hozzá, hogy a Shizuku folyamatosan fusson: egyszeri engedélyezés után akkor is vissza tudja állítani a kisegítő szolgáltatást, ha a Shizuku újraindul vagy leáll.</string>
-    <string name="a11y_keep_online_benefit_no_tap">Nem kell minden alkalommal a \"Javítás\" gombra koppintani: ha a rendszer törli vagy megakasztja a kisegítő szolgáltatást, a Minis a háttérben újrapróbálkozik, legfeljebb 2 alkalommal.</string>
+    <string name="a11y_keep_online_benefit_no_tap">Nem kell minden alkalommal a \"Javítás\" gombra koppintani: ha a rendszer törli vagy megakasztja a kisegítő szolgáltatást, a Minis Ultra a háttérben újrapróbálkozik, legfeljebb 2 alkalommal.</string>
     <string name="a11y_keep_online_benefit_interruptions">Kevesebb megszakítás: az ütemezett feladatok és az ügynök futásai ritkábban hiúsulnak meg amiatt, hogy a kisegítő szolgáltatás kiesett.</string>
     <string name="a11y_keep_online_benefit_only_minis">Csak a Minist érinti: a TalkBack és a többi kisegítő szolgáltatás érintetlen marad.</string>
     <string name="a11y_keep_online_benefit_turn_off">Bármikor kikapcsolható: a kapcsoló kikapcsolásakor a jogosultság visszavonásra kerül.</string>
     <string name="a11y_keep_online_notes">Tudnivalók</string>
-    <string name="a11y_keep_online_note_permission">Ez megadja a \"biztonságos beállítások módosítása\" jogosultságot, amely rendszerszintű engedély. A Minis kizárólag a saját kisegítő szolgáltatás-bejegyzésének visszaállítására használja.</string>
+    <string name="a11y_keep_online_note_permission">Ez megadja a \"biztonságos beállítások módosítása\" jogosultságot, amely rendszerszintű engedély. A Minis Ultra kizárólag a saját kisegítő szolgáltatás-bejegyzésének visszaállítására használja.</string>
     <string name="a11y_keep_online_note_your_choice">Ha te magad kapcsolod ki, nem kapcsolódik be automatikusan. Ha az alkalmazást kényszerítetten leállítják, az újraindítás után legfeljebb egyszer áll vissza, és értesítést kapsz.</string>
     <string name="a11y_keep_online_note_notified">Minden automatikus visszaállításról értesítést kapsz.</string>
     <string name="a11y_keep_online_allow">Engedélyezés és bekapcsolás</string>
@@ -2514,11 +2514,11 @@
     <string name="a11y_keep_online_unavailable_no_shizuku">Shizuku szükséges, amely nem fut vagy nincs engedélyezve.</string>
     <string name="a11y_keep_online_unavailable_first_use">Akkor érhető el, miután a kisegítő szolgáltatást egyszer engedélyezted.</string>
     <string name="a11y_keep_online_refused">Az Android elutasította az engedélyt. Xiaomi telefonokon kapcsold be az \"USB-hibakeresés (Biztonsági beállítások)\" opciót a Fejlesztői beállításokban, majd próbáld újra. A kézi javítás továbbra is működik.</string>
-    <string name="a11y_keep_online_revoke_pending">Visszavonás függőben: az engedély addig marad, amíg a Shizuku legközelebb csatlakozik és visszavonja, vagy amíg a Minist el nem távolítod. A Minis már nem használja.</string>
+    <string name="a11y_keep_online_revoke_pending">Visszavonás függőben: az engedély addig marad, amíg a Shizuku legközelebb csatlakozik és visszavonja, vagy amíg a Minist el nem távolítod. A Minis Ultra már nem használja.</string>
     <string name="a11y_keep_online_channel">Kisegítő szolgáltatás helyreállítása</string>
-    <string name="a11y_keep_online_restored">A Minis kisegítő szolgáltatása automatikusan helyreállt.</string>
+    <string name="a11y_keep_online_restored">A Minis Ultra kisegítő szolgáltatása automatikusan helyreállt.</string>
     <string name="a11y_keep_online_failed">A kisegítő szolgáltatás helyreállítása nem sikerült</string>
-    <string name="a11y_keep_online_restored_body">A Minis kisegítő szolgáltatását eltávolították vagy leállították, most újra csatlakozik. Koppints a megtekintéshez.</string>
+    <string name="a11y_keep_online_restored_body">A Minis Ultra kisegítő szolgáltatását eltávolították vagy leállították, most újra csatlakozik. Koppints a megtekintéshez.</string>
     <string name="a11y_keep_online_failed_body">Koppints, hogy magad javítsd ki.</string>
     <string name="a11y_keep_online_stopped">Az automatikus helyreállítás leállt</string>
     <string name="a11y_keep_online_action_view">Megtekintés</string>
@@ -2530,7 +2530,7 @@
     <string name="settings_proot_compat_state_on">Be (automatikusan észlelve)</string>
     <string name="settings_proot_compat_state_ineffective">Ki: nem segített ezen az eszközön</string>
     <string name="settings_proot_compat_reset_title">Visszaállítod a kompatibilitási módot?</string>
-    <string name="settings_proot_compat_reset_message">A sandbox visszatér a PRoot alapértelmezett gyorsútvonalához. Ha a parancsok ezután ismét \"Function not implemented\" hibával meghiúsulnak, a Minis még egyszer ellenőriz, és automatikusan visszaváltja.</string>
+    <string name="settings_proot_compat_reset_message">A sandbox visszatér a PRoot alapértelmezett gyorsútvonalához. Ha a parancsok ezután ismét \"Function not implemented\" hibával meghiúsulnak, a Minis Ultra még egyszer ellenőriz, és automatikusan visszaváltja.</string>
     <string name="settings_proot_compat_reset">Visszaállítás</string>
     <string name="settings_proot_seccomp_status">PRoot seccomp: %1$s</string>
     <string name="webpreview_downloading_file">%1$s letöltése… %2$s</string>
@@ -2610,12 +2610,12 @@
     <string name="settings_scheduled_countdown">Ütemezett feladat visszaszámlálása</string>
     <string name="settings_scheduled_countdown_off">Ki</string>
     <string name="settings_scheduled_countdown_always">Teljes várakozás</string>
-    <string name="settings_scheduled_countdown_footer">Amikor egy csevegés a következő ütemezett futására vár, a Minis megjeleníti a visszaszámlálást az értesítésben és az állapotjelzőn, és csak ennyi ideig fut a futás előtt. Kikapcsolva semmit sem mutat a futás indulásáig; a futás mindkét esetben időben felébred.</string>
+    <string name="settings_scheduled_countdown_footer">Amikor egy csevegés a következő ütemezett futására vár, a Minis Ultra megjeleníti a visszaszámlálást az értesítésben és az állapotjelzőn, és csak ennyi ideig fut a futás előtt. Kikapcsolva semmit sem mutat a futás indulásáig; a futás mindkét esetben időben felébred.</string>
     <plurals name="settings_scheduled_countdown_minutes">
         <item quantity="one">%d perccel előtte</item>
         <item quantity="other">%d perccel előtte</item>
     </plurals>
-    <string name="settings_dynamic_island_not_allowed">Az Android 16 telepítve van, de a rendszer nem engedi, hogy a Minis élő frissítéseket jelenítsen meg. Lehet, hogy a Minis élő frissítések kapcsolója ki van kapcsolva, vagy a rendszer nem kínál élő frissítéseket az alkalmazásoknak.</string>
+    <string name="settings_dynamic_island_not_allowed">Az Android 16 telepítve van, de a rendszer nem engedi, hogy a Minis Ultra élő frissítéseket jelenítsen meg. Lehet, hogy a Minis Ultra élő frissítések kapcsolója ki van kapcsolva, vagy a rendszer nem kínál élő frissítéseket az alkalmazásoknak.</string>
     <string name="settings_dynamic_island_open_settings">Élő frissítések beállításainak megnyitása</string>
     <string name="chat_stop_choice_title">Mit állítsunk le?</string>
     <string name="chat_stop_choice_current_tools">Jelenleg fut: %1$s</string>
@@ -2655,7 +2655,7 @@
     <string name="voice_panel_clear_all">Összes törlése</string>
     <string name="system_permissions_a11y_restricted_manual_steps">Először próbáld bekapcsolni a Minist a Kisegítő lehetőségeknél. Ha az Android blokkolja, keresd az \"Korlátozott beállítások engedélyezése\" lehetőséget a felugró ablakban. Egyébként az alkalmazás adatlapján találod: lehet, hogy a ⋮ menüben vagy lejjebb az oldalon.</string>
     <string name="system_permissions_a11y_restricted_manual_open">Megnyitja az alkalmazás adatlapját</string>
-    <string name="system_permissions_a11y_restricted_possible">Ha a Minis kapcsolója szürke, lehet, hogy az Android blokkolja, mert ez a példány letöltött APK-fájlból lett telepítve. Ha bekapcsolható, figyelmen kívül hagyhatod.</string>
+    <string name="system_permissions_a11y_restricted_possible">Ha a Minis Ultra kapcsolója szürke, lehet, hogy az Android blokkolja, mert ez a példány letöltött APK-fájlból lett telepítve. Ha bekapcsolható, figyelmen kívül hagyhatod.</string>
     <string name="system_permissions_a11y_restricted_already">Már engedélyezted? Kapcsold be a Minist a Beállítások → Kisegítő lehetőségek alatt. Ez az értesítés eltűnik, amint a szolgáltatás be van kapcsolva.</string>
     <string name="chat_error_model_refused_category">A modellszolgáltató használati szabályzata letiltotta (kategória: %1$s). Ha ebben a csevegésben folytatod vagy átfogalmazod, valószínűleg ismét letiltja – válts másik modellre, vagy indíts új csevegést.</string>
     <string name="folder_drop_failed">Nem sikerült hozzáadni ezeket a fájlokat egy új csevegéshez</string>
@@ -2680,7 +2680,7 @@
     <string name="mcp_form_auth_manual">OAuth (Client ID + Secret)</string>
     <string name="mcp_signin_reset">Bejelentkezés visszaállítása…</string>
     <string name="mcp_signin_reset_title">Visszaállítod a szolgáltatás bejelentkezését?</string>
-    <string name="mcp_signin_reset_message">Kijelentkeztetünk, és a Minis elfelejti a szolgáltatásnál lévő regisztrációját. A következő bejelentkezéskor újra regisztrál.</string>
+    <string name="mcp_signin_reset_message">Kijelentkeztetünk, és a Minis Ultra elfelejti a szolgáltatásnál lévő regisztrációját. A következő bejelentkezéskor újra regisztrál.</string>
     <string name="mcp_signin_phase_discovering">A bejelentkezési oldal keresése…</string>
     <string name="mcp_signin_phase_registering_again">A szolgáltatás már nem ismerte ezt az alkalmazást. Újbóli regisztráció…</string>
     <string name="mcp_signin_phase_waiting">Várakozás a bejelentkezésedre a böngészőben…</string>

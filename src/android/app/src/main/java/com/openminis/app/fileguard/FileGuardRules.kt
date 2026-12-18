@@ -584,7 +584,7 @@ class FileGuardTally {
         for (t in trashed) {
             val items = if (t.count == 1) "1 item from ${t.folder} was" else "${t.count} items from ${t.folder} were"
             lines.add(
-                "[minis] MOVED TO THE TRASH, NOT DELETED: $items moved to Minis's Trash after the user allowed the " +
+                "[minis] MOVED TO THE TRASH, NOT DELETED: $items moved to Minis Ultra's Trash after the user allowed the " +
                     "deletion (batch ${t.batch}). `trash restore ${t.batch}` puts them back.",
             )
         }
@@ -602,26 +602,26 @@ class FileGuardTally {
             lines.add(
                 when (entry.refusal) {
                     FileGuardRefusal.DENIED ->
-                        "[minis] DELETION REFUSED BY THE USER. Minis showed the user a confirmation dialog for this deletion " +
+                        "[minis] DELETION REFUSED BY THE USER. Minis Ultra showed the user a confirmation dialog for this deletion " +
                             "and the user tapped \"Don't Allow\" $place."
                     FileGuardRefusal.COPY_CANCELLED ->
                         "[minis] MOVE TO THE TRASH CANCELLED BY THE USER. The files are on another volume and were being " +
-                            "copied into Minis's Trash; the user tapped Cancel, so the remaining deletions were not made $place."
+                            "copied into Minis Ultra's Trash; the user tapped Cancel, so the remaining deletions were not made $place."
                     FileGuardRefusal.STOPPED ->
-                        "[minis] COMMAND STOPPED BY THE USER. Minis showed the user a confirmation dialog for this deletion " +
+                        "[minis] COMMAND STOPPED BY THE USER. Minis Ultra showed the user a confirmation dialog for this deletion " +
                             "and the user chose to stop the command $place."
                     FileGuardRefusal.INTERRUPTED ->
                         "[minis] DELETION NOT CONFIRMED BY THE USER. The command ended (it was stopped, timed out, or the app " +
-                            "went to the background) while Minis was still waiting for the user to answer a confirmation dialog " +
+                            "went to the background) while Minis Ultra was still waiting for the user to answer a confirmation dialog " +
                             "for this deletion $place."
                     FileGuardRefusal.TIMED_OUT ->
-                        "[minis] DELETION CANCELLED: NO ANSWER FROM THE USER. Minis showed the user a confirmation dialog for " +
+                        "[minis] DELETION CANCELLED: NO ANSWER FROM THE USER. Minis Ultra showed the user a confirmation dialog for " +
                             "this deletion and nobody answered in time $place."
                     FileGuardRefusal.REPEATED_DENIALS ->
                         "[minis] DELETION REFUSED BY THE USER. The user has declined several deletions in this folder in the " +
                             "last few minutes, so this one was refused without asking again $place."
                     FileGuardRefusal.FAILED ->
-                        "[minis] DELETION NOT CONFIRMED BY THE USER. Minis could not show the confirmation dialog, so the " +
+                        "[minis] DELETION NOT CONFIRMED BY THE USER. Minis Ultra could not show the confirmation dialog, so the " +
                             "deletion was cancelled $place."
                 },
             )

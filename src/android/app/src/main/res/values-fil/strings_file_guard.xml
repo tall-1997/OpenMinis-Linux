@@ -2,8 +2,8 @@
 <!-- [FEAT-261121-06] Delete confirmation for protected folders: the dialog,
      its notification, and the switches in Settings. -->
 <resources>
-    <string name="file_guard_title_delete">Gustong magbura ng mga file ng Minis</string>
-    <string name="file_guard_title_replace">Gustong magpalit ng mga file ng Minis</string>
+    <string name="file_guard_title_delete">Gustong magbura ng mga file ng Minis Ultra</string>
+    <string name="file_guard_title_replace">Gustong magpalit ng mga file ng Minis Ultra</string>
     <string name="file_guard_row_folder">Folder</string>
     <string name="file_guard_row_files">Mga File</string>
     <string name="file_guard_row_asked_by">Hiniling ng</string>
@@ -19,11 +19,11 @@
     <string name="file_guard_deny">Huwag Payagan</string>
     <string name="file_guard_stop_command">Ihinto ang Command na Ito</string>
     <string name="file_guard_notif_channel">Mga kahilingan sa pagbura ng file</string>
-    <string name="file_guard_notif_title">Naghihintay ang Minis ng sagot mo</string>
-    <string name="file_guard_notif_body_delete">May command na gustong magbura ng mga file sa %1$s. Buksan ang Minis para pumayag o tumanggi.</string>
-    <string name="file_guard_notif_body_replace">May command na gustong magpalit ng mga file sa %1$s. Buksan ang Minis para pumayag o tumanggi.</string>
+    <string name="file_guard_notif_title">Naghihintay ang Minis Ultra ng sagot mo</string>
+    <string name="file_guard_notif_body_delete">May command na gustong magbura ng mga file sa %1$s. Buksan ang Minis Ultra para pumayag o tumanggi.</string>
+    <string name="file_guard_notif_body_replace">May command na gustong magpalit ng mga file sa %1$s. Buksan ang Minis Ultra para pumayag o tumanggi.</string>
     <string name="file_guard_settings_header">Proteksyon sa Pagbura</string>
-    <string name="file_guard_settings_footer">Magtatanong ang Minis bago magbura o magpalit ng mga file sa mga folder na ito ang mga shell command ng assistant. Hindi sakop: mga file na ino-overwrite sa mismong lugar, ang mga tool ng assistant sa pagsulat ng file, at mga file na ikaw mismo ang nagbura sa app. May sariling switch ang mga external na folder sa pahina ng bawat folder.</string>
+    <string name="file_guard_settings_footer">Magtatanong ang Minis Ultra bago magbura o magpalit ng mga file sa mga folder na ito ang mga shell command ng assistant. Hindi sakop: mga file na ino-overwrite sa mismong lugar, ang mga tool ng assistant sa pagsulat ng file, at mga file na ikaw mismo ang nagbura sa app. May sariling switch ang mga external na folder sa pahina ng bawat folder.</string>
     <string name="file_guard_settings_shared">Shared na Folder</string>
     <string name="file_guard_settings_memory">Memory</string>
     <string name="file_guard_settings_skills">Mga Skill</string>

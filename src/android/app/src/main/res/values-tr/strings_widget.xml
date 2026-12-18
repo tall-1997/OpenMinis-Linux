@@ -15,7 +15,7 @@
     <string name="widget_usage_desc">Token kullanımı veya bir sağlayıcının bakiyesi</string>
     <string name="widget_usage_all_providers">Tüm Sağlayıcılar</string>
     <string name="widget_usage_no_balance">Henüz bakiye verisi yok</string>
-    <string name="widget_usage_no_balance_hint">Yalnızca Minis\'in bakiyesini daha önce yüklediği sağlayıcılar seçilebilir. Bakiyesini yüklemek için Minis\'te bir sağlayıcıyı açın. Widget kendiliğinden asla internete bağlanmaz.</string>
+    <string name="widget_usage_no_balance_hint">Yalnızca Minis Ultra\'in bakiyesini daha önce yüklediği sağlayıcılar seçilebilir. Bakiyesini yüklemek için Minis Ultra\'te bir sağlayıcıyı açın. Widget kendiliğinden asla internete bağlanmaz.</string>
     <string name="widget_usage_items">Gösterilecek Öğeler</string>
     <!-- [FEAT-WIDGET-V2-ANDROID] Chats widget: content types and scope. -->
     <string name="widget_unfinished">Yarım Kalanlar</string>

@@ -231,7 +231,7 @@ object ProotCompatMode {
         } else {
             "The command was not re-run automatically because it may have side effects; run it again."
         }
-        return "[Minis] This device's kernel compatibility layer$where does not support PRoot's seccomp " +
+        return "[Minis Ultra] This device's kernel compatibility layer$where does not support PRoot's seccomp " +
             "fast path (system calls such as chdir/getcwd returned \"Function not implemented\"). " +
             "Switched the sandbox to compatibility mode (PROOT_NO_SECCOMP=1) for this and later commands; " +
             "commands with many small reads and writes run slower in it. $what " +
@@ -248,7 +248,7 @@ object ProotCompatMode {
         } else {
             "The command was not re-run automatically because it may have side effects; run it again."
         }
-        return "[Minis] PRoot hit an internal error on its seccomp fast path on this device " +
+        return "[Minis Ultra] PRoot hit an internal error on its seccomp fast path on this device " +
             "(assertion in tracee/event.c, seen when reading mounted folders). Switched the sandbox to " +
             "compatibility mode (PROOT_NO_SECCOMP=1) for this and later commands; commands with many " +
             "small reads and writes run slower in it. $what It can be undone in Settings > Agent Runtime."
@@ -257,7 +257,7 @@ object ProotCompatMode {
     /** Note shown when compatibility mode itself did not stop the ENOSYS failures. */
     internal fun ineffectiveNote(harmony: OsCompat.HarmonyInfo?): String {
         val where = if (harmony?.next == true) " on ${harmony.label()}" else ""
-        return "[Minis] Commands fail with \"Function not implemented\" in PRoot compatibility mode too$where. " +
+        return "[Minis Ultra] Commands fail with \"Function not implemented\" in PRoot compatibility mode too$where. " +
             "The host system refuses these calls itself, so the sandbox cannot work around it; " +
             "please report this with Settings > Feedback > Submit GitHub Issues."
     }

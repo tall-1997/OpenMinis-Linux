@@ -27,13 +27,13 @@
     <string name="network_default_route_footer">Digunakan oleh setiap bagian aplikasi yang diatur ke “Ikuti default”. Selama Tailscale aktif, alamat di tailnet Anda selalu melewati Tailscale, apa pun rutenya.</string>
     <string name="network_default_route_covers">Permintaan aplikasi sendiri juga menggunakannya: pemeriksaan pembaruan, unduhan keterampilan, suara, cuaca, dan gambar di chat. Daftar model, penggunaan, dan login penyedia mengikuti rute penyedia tersebut. Uji kecepatan mirror selalu terhubung langsung, untuk mengukur jaringan ini sendiri.</string>
     <string name="network_tailscale">Tailscale</string>
-    <string name="network_tailscale_footer">Berjalan di dalam Minis, tanpa profil VPN: hanya koneksi Minis sendiri yang dapat menjangkau tailnet Anda, dan hanya saat Minis berjalan. “Gunakan Rute Subnet” membuat alamat yang dibagikan perangkat lain (seperti jaringan rumah) melewati Tailscale.</string>
+    <string name="network_tailscale_footer">Berjalan di dalam Minis Ultra, tanpa profil VPN: hanya koneksi Minis Ultra sendiri yang dapat menjangkau tailnet Anda, dan hanya saat Minis Ultra berjalan. “Gunakan Rute Subnet” membuat alamat yang dibagikan perangkat lain (seperti jaringan rumah) melewati Tailscale.</string>
     <string name="network_status_connected">Terhubung</string>
     <string name="network_status_not_logged_in">Belum Masuk</string>
     <string name="network_login_browser">Masuk dengan browser</string>
     <string name="network_copy_login_link">Salin tautan masuk</string>
     <string name="network_login_opening">Membuka halaman login…</string>
-    <string name="network_login_in_browser">Selesaikan login di browser. Minis kembali dengan sendirinya.</string>
+    <string name="network_login_in_browser">Selesaikan login di browser. Minis Ultra kembali dengan sendirinya.</string>
     <string name="network_login_no_page">Tailscale tidak mengembalikan halaman login. Periksa koneksi dan coba lagi.</string>
     <string name="network_login_no_browser">Tidak ada browser yang dapat membuka halaman login. Salin tautan dan buka di browser.</string>
     <string name="network_login_auth_key">Masuk dengan auth key</string>
@@ -71,7 +71,7 @@
     <string name="network_log_in">Masuk</string>
     <string name="network_provider_route_footer">Cara permintaan penyedia ini terhubung. Atur Tailscale dan proxy di Pengaturan &gt; Jaringan.</string>
     <string name="network_restore_direct">Pulihkan Koneksi Langsung</string>
-    <string name="network_restore_direct_footer">Mematikan Tailscale dan semua rute proxy sekaligus, tanpa memulai ulang: seluruh Minis terhubung seolah-olah tidak ada yang diatur di sini. Pengaturan Anda tetap tersimpan.</string>
+    <string name="network_restore_direct_footer">Mematikan Tailscale dan semua rute proxy sekaligus, tanpa memulai ulang: seluruh Minis Ultra terhubung seolah-olah tidak ada yang diatur di sini. Pengaturan Anda tetap tersimpan.</string>
     <string name="network_paused_title">Pengaturan jaringan nonaktif</string>
     <string name="network_paused_message">Setiap koneksi bersifat langsung. Aktifkan kembali untuk menggunakan Tailscale dan proxy Anda lagi.</string>
     <string name="network_turn_back_on">Aktifkan Kembali</string>
@@ -80,7 +80,7 @@
     <string name="network_diagnostics_running">Memeriksa…</string>
     <string name="network_diagnostics_copy">Salin Hasil</string>
     <string name="network_copied">Disalin</string>
-    <string name="network_entry_note">Minis mendengarkan di 127.0.0.1 untuk koneksinya sendiri. Aplikasi lain di perangkat ini dapat menjangkau port tersebut tetapi tidak dapat menggunakannya tanpa kata sandi yang berubah setiap kali Minis dimulai.</string>
+    <string name="network_entry_note">Minis Ultra mendengarkan di 127.0.0.1 untuk koneksinya sendiri. Aplikasi lain di perangkat ini dapat menjangkau port tersebut tetapi tidak dapat menggunakannya tanpa kata sandi yang berubah setiap kali Minis Ultra dimulai.</string>
     <string name="network_routing_title">Perutean jaringan</string>
     <string name="network_container_dns">DNS Kontainer Shell</string>
     <string name="network_add_providers">Tambahkan penyedia</string>
@@ -96,7 +96,7 @@
     <string name="network_stop_using_proxy">Berhenti menggunakan proxy ini</string>
     <string name="network_stop_using_proxy_footer">Semua yang dirutekan melalui proxy ini terhubung langsung. Proxy tetap ada dalam daftar; pilih lagi sebagai rute untuk menggunakannya.</string>
     <string name="network_proxy_not_in_use">Tidak ada lagi yang dirutekan melalui proxy ini.</string>
-    <string name="network_tailscale_failing_footer">Matikan Tailscale di atas untuk terhubung langsung lagi, atau biarkan aktif dan Minis akan terus mencoba.</string>
+    <string name="network_tailscale_failing_footer">Matikan Tailscale di atas untuk terhubung langsung lagi, atau biarkan aktif dan Minis Ultra akan terus mencoba.</string>
     <string name="network_reason_timeout">waktu habis</string>
     <string name="network_reason_dns">nama server tidak ditemukan</string>
     <string name="network_reason_refused">koneksi ditolak</string>

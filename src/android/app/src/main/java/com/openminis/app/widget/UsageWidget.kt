@@ -18,7 +18,7 @@ import java.time.Instant
 import java.time.ZoneId
 
 /**
- * [FEAT-WIDGET-V1.5-ANDROID] The "Usage & Balance" widget: Minis's own token
+ * [FEAT-WIDGET-V1.5-ANDROID] The "Usage & Balance" widget: Minis Ultra's own token
  * count for a period, or one provider's balance as the provider last
  * reported it. Several can sit on one home screen, each with its own choice.
  *

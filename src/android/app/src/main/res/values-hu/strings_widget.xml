@@ -15,7 +15,7 @@
     <string name="widget_usage_desc">Tokenhasználat vagy egy szolgáltató egyenlege</string>
     <string name="widget_usage_all_providers">Minden szolgáltató</string>
     <string name="widget_usage_no_balance">Még nincs egyenlegadat</string>
-    <string name="widget_usage_no_balance_hint">Csak olyan szolgáltató választható, amelynek egyenlegét a Minis már betöltötte. Nyiss meg egy szolgáltatót a Minisben az egyenleg betöltéséhez. A widget magától soha nem csatlakozik az internethez.</string>
+    <string name="widget_usage_no_balance_hint">Csak olyan szolgáltató választható, amelynek egyenlegét a Minis Ultra már betöltötte. Nyiss meg egy szolgáltatót a Minisben az egyenleg betöltéséhez. A widget magától soha nem csatlakozik az internethez.</string>
     <string name="widget_usage_items">Megjelenítendő elemek</string>
     <!-- [FEAT-WIDGET-V2-ANDROID] Chats widget: content types and scope. -->
     <string name="widget_unfinished">Befejezetlen</string>

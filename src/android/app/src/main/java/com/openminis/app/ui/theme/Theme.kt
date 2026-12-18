@@ -181,11 +181,11 @@ fun MinisTheme(
 
 /**
  * [UI-261108-01] The composition's Configuration with the night mode of the
- * theme Minis actually uses. Compose's isSystemInDarkTheme() reads
+ * theme Minis Ultra actually uses. Compose's isSystemInDarkTheme() reads
  * LocalConfiguration's uiMode, and Material3's ModalBottomSheet uses it to set
  * its own dialog window's status and navigation bar icons. With the phone in
- * dark mode and Minis set to Light, every sheet turned the status bar icons
- * white over a light page (and the reverse with Minis set to Dark), although
+ * dark mode and Minis Ultra set to Light, every sheet turned the status bar icons
+ * white over a light page (and the reverse with Minis Ultra set to Dark), although
  * the sheet does not cover the status bar. Resources (stringResource,
  * colorResource) read the Context, not this, so only theme decisions follow.
  */

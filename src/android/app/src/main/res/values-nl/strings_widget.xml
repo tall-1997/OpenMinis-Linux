@@ -15,7 +15,7 @@
     <string name="widget_usage_desc">Tokengebruik of het saldo van een provider</string>
     <string name="widget_usage_all_providers">Alle providers</string>
     <string name="widget_usage_no_balance">Nog geen saldogegevens</string>
-    <string name="widget_usage_no_balance_hint">Alleen providers waarvan Minis het saldo al heeft geladen kunnen worden gekozen. Open een provider in Minis om het saldo te laden. De widget gaat nooit zelf online.</string>
+    <string name="widget_usage_no_balance_hint">Alleen providers waarvan Minis Ultra het saldo al heeft geladen kunnen worden gekozen. Open een provider in Minis Ultra om het saldo te laden. De widget gaat nooit zelf online.</string>
     <string name="widget_usage_items">Te tonen onderdelen</string>
     <!-- [FEAT-WIDGET-V2-ANDROID] Chats widget: content types and scope. -->
     <string name="widget_unfinished">Onafgerond</string>

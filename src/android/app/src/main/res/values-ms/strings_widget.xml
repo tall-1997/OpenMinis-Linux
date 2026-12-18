@@ -15,7 +15,7 @@
     <string name="widget_usage_desc">Penggunaan token, atau baki sesuatu pembekal</string>
     <string name="widget_usage_all_providers">Semua Pembekal</string>
     <string name="widget_usage_no_balance">Belum ada data baki</string>
-    <string name="widget_usage_no_balance_hint">Hanya pembekal yang bakinya telah dimuatkan oleh Minis boleh dipilih. Buka pembekal dalam Minis untuk memuatkan bakinya. Widget tidak pernah menyambung ke internet dengan sendirinya.</string>
+    <string name="widget_usage_no_balance_hint">Hanya pembekal yang bakinya telah dimuatkan oleh Minis Ultra boleh dipilih. Buka pembekal dalam Minis Ultra untuk memuatkan bakinya. Widget tidak pernah menyambung ke internet dengan sendirinya.</string>
     <string name="widget_usage_items">Item untuk Dipaparkan</string>
     <!-- [FEAT-WIDGET-V2-ANDROID] Chats widget: content types and scope. -->
     <string name="widget_unfinished">Belum Selesai</string>

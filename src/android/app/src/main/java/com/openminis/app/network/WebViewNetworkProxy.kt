@@ -26,8 +26,14 @@ import java.util.concurrent.Executor
 object WebViewNetworkProxy {
 
     private const val TAG = "Network"
-    /** realm the entry's HTTP front sends in its challenge (nethub/httpentry.go). */
-    private const val REALM = "Minis Ultra"
+    /**
+     * Realm the entry's HTTP front sends in its challenge
+     * (deps/rclone-mobile/nethub/httpentry.go: `Basic realm="Minis"`).
+     * This is a protocol value compared verbatim in [answerAuth] — do NOT
+     * brand it; the Go side would keep sending "Minis" and the 407 challenge
+     * could never be answered.
+     */
+    private const val REALM = "Minis"
 
     private val direct = Executor { it.run() }
 

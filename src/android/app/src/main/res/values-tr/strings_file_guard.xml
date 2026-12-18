@@ -2,8 +2,8 @@
 <!-- [FEAT-261121-06] Delete confirmation for protected folders: the dialog,
      its notification, and the switches in Settings. -->
 <resources>
-    <string name="file_guard_title_delete">Minis dosyaları silmek istiyor</string>
-    <string name="file_guard_title_replace">Minis dosyaları değiştirmek istiyor</string>
+    <string name="file_guard_title_delete">Minis Ultra dosyaları silmek istiyor</string>
+    <string name="file_guard_title_replace">Minis Ultra dosyaları değiştirmek istiyor</string>
     <string name="file_guard_row_folder">Klasör</string>
     <string name="file_guard_row_files">Dosyalar</string>
     <string name="file_guard_row_asked_by">İsteyen</string>
@@ -19,11 +19,11 @@
     <string name="file_guard_deny">İzin Verme</string>
     <string name="file_guard_stop_command">Bu Komutu Durdur</string>
     <string name="file_guard_notif_channel">Dosya silme istekleri</string>
-    <string name="file_guard_notif_title">Minis yanıtınızı bekliyor</string>
-    <string name="file_guard_notif_body_delete">Bir komut %1$s içindeki dosyaları silmek istiyor. İzin vermek veya reddetmek için Minis’i açın.</string>
-    <string name="file_guard_notif_body_replace">Bir komut %1$s içindeki dosyaları değiştirmek istiyor. İzin vermek veya reddetmek için Minis’i açın.</string>
+    <string name="file_guard_notif_title">Minis Ultra yanıtınızı bekliyor</string>
+    <string name="file_guard_notif_body_delete">Bir komut %1$s içindeki dosyaları silmek istiyor. İzin vermek veya reddetmek için Minis Ultra’i açın.</string>
+    <string name="file_guard_notif_body_replace">Bir komut %1$s içindeki dosyaları değiştirmek istiyor. İzin vermek veya reddetmek için Minis Ultra’i açın.</string>
     <string name="file_guard_settings_header">Silme Koruması</string>
-    <string name="file_guard_settings_footer">Minis, asistanın kabuk komutları bu klasörlerdeki dosyaları silmeden veya değiştirmeden önce sorar. Kapsam dışı: yerinde üzerine yazılan dosyalar, asistanın dosya yazma araçları ve uygulamada kendinizin sildiği dosyalar. Harici klasörlerin, her klasörün sayfasında kendi anahtarı vardır.</string>
+    <string name="file_guard_settings_footer">Minis Ultra, asistanın kabuk komutları bu klasörlerdeki dosyaları silmeden veya değiştirmeden önce sorar. Kapsam dışı: yerinde üzerine yazılan dosyalar, asistanın dosya yazma araçları ve uygulamada kendinizin sildiği dosyalar. Harici klasörlerin, her klasörün sayfasında kendi anahtarı vardır.</string>
     <string name="file_guard_settings_shared">Paylaşılan Klasör</string>
     <string name="file_guard_settings_memory">Hafıza</string>
     <string name="file_guard_settings_skills">Beceriler</string>

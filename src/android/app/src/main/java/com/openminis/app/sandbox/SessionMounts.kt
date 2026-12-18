@@ -34,7 +34,7 @@ object SessionMounts {
 
     /**
      * Subdirs under `minis-global/`, shared by every session. `docs` is the
-     * read-only Minis manual ([MinisManual]), app content rather than user data.
+     * read-only Minis Ultra manual ([MinisManual]), app content rather than user data.
      */
     val GLOBAL_SUBDIRS = listOf("memory", "skills", "shared", "mcp-servers", MinisManual.GLOBAL_SUBDIR)
 

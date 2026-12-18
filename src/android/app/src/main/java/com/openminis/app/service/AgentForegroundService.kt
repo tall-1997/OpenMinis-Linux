@@ -293,7 +293,7 @@ class AgentForegroundService : Service() {
     /** [FIX-261114-36] A notification that needs nothing but the channel. */
     private fun minimalNotification(): Notification =
         androidx.core.app.NotificationCompat.Builder(this, CHANNEL_ID)
-            .setContentTitle("Minis")
+            .setContentTitle("Minis Ultra")
             .setSmallIcon(android.R.drawable.stat_sys_warning)
             .setOngoing(false)
             .build()

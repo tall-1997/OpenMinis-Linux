@@ -15,7 +15,7 @@
     <string name="widget_usage_desc">การใช้โทเค็น หรือยอดคงเหลือของผู้ให้บริการ</string>
     <string name="widget_usage_all_providers">ผู้ให้บริการทั้งหมด</string>
     <string name="widget_usage_no_balance">ยังไม่มีข้อมูลยอดคงเหลือ</string>
-    <string name="widget_usage_no_balance_hint">เลือกได้เฉพาะผู้ให้บริการที่ Minis โหลดยอดคงเหลือไว้แล้ว เปิดผู้ให้บริการใน Minis เพื่อโหลดยอดคงเหลือ วิดเจ็ตจะไม่เชื่อมต่ออินเทอร์เน็ตเอง</string>
+    <string name="widget_usage_no_balance_hint">เลือกได้เฉพาะผู้ให้บริการที่ Minis Ultra โหลดยอดคงเหลือไว้แล้ว เปิดผู้ให้บริการใน Minis Ultra เพื่อโหลดยอดคงเหลือ วิดเจ็ตจะไม่เชื่อมต่ออินเทอร์เน็ตเอง</string>
     <string name="widget_usage_items">รายการที่จะแสดง</string>
     <!-- [FEAT-WIDGET-V2-ANDROID] Chats widget: content types and scope. -->
     <string name="widget_unfinished">ยังไม่เสร็จ</string>

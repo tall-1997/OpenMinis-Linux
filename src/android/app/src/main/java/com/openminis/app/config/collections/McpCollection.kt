@@ -28,7 +28,7 @@ import java.util.UUID
  * and Windows `mcp` topic:
  *
  *  - `get mcp` lists every server (an empty array when none - the agent used
- *    to read "no mcp topic" as "Minis has no MCP"), `get mcp.<id>` one entry,
+ *    to read "no mcp topic" as "Minis Ultra has no MCP"), `get mcp.<id>` one entry,
  *    `get mcp.<id>.<field>` one field. An unknown id is `not_found`.
  *  - `add mcp '<json>'`, `set mcp.<id>.<field> <v>`, `set mcp.remove '"<id>"'`
  *    go through the confirmation sheet and the revertable audit log.
@@ -345,7 +345,7 @@ class McpCollection(
 
         const val SUMMARY_DESCRIPTION =
             "MCP (Model Context Protocol) servers, Settings > MCP Integrations; stored in " +
-                "/var/minis/mcp-servers/servers.json. Minis supports MCP natively: an empty list only means none is " +
+                "/var/minis/mcp-servers/servers.json. Minis Ultra supports MCP natively: an empty list only means none is " +
                 "configured yet. `get mcp` lists them as {id, transport (http|stdio), enabled, target, note?, " +
                 "startupTimeoutSeconds?, hasOAuth, headerKeys, envKeys} (supports --filter / --page); " +
                 "`get mcp.<id>` returns one entry, `get mcp.<id>.<field>` one field. " +

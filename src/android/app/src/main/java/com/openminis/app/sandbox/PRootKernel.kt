@@ -389,7 +389,7 @@ object PRootKernel {
         // [T-mcp-integration-android] mcp-servers is global (like memory/skills):
         // binding it here makes the in-PRoot minis-mcp-cli read/write the SAME
         // servers.json the Android Settings UI does (host: minis-global/mcp-servers).
-        // [FEAT-261103-02] docs (the Minis manual) rides the same list.
+        // [FEAT-261103-02] docs (the Minis Ultra manual) rides the same list.
         SessionMounts.GLOBAL_SUBDIRS.forEach { subdir ->
             val hostDir = File(globalBase, subdir).also { it.mkdirs() }
             bindMounts["/var/minis/$subdir"] = hostDir.absolutePath
@@ -986,7 +986,7 @@ object PRootKernel {
 
     /**
      * Install /usr/local/bin/ wrapper scripts that work around Android-specific
-     * sandbox limitations. These take precedence over /bin/busybox in PATH.
+     * sandbox limitations. These take precedence over the guest's own binaries in PATH.
      *
      * top: Android's hidepid=2 + SELinux blocks reads of /proc/<other_pid>/stat
      * for non-system UIDs, so plain `top` fails with "can't open 'stat': Permission
@@ -1052,7 +1052,7 @@ object PRootKernel {
             |    visible=${'$'}(echo "${'$'}pids" | tr ',' '\n' | wc -l)
             |    printf 'top — up %dd %02d:%02d  visible processes: %d (own session only)\n' "${'$'}days" "${'$'}hours" "${'$'}mins" "${'$'}visible"
             |    printf '%s\n' '  PID USER     STAT  RSS  PPID COMMAND'
-            |    /bin/busybox ps -o pid,user,stat,rss,ppid,comm 2>/dev/null \
+            |    ps -o pid,user,stat,rss,ppid,comm 2>/dev/null \
             |        | awk -v pids=",${'$'}pids," 'NR==1 {next} {if (index(pids,","${'$'}1",")) print "  " ${'$'}0}'
             |}
             |
@@ -1203,7 +1203,7 @@ object PRootKernel {
                 |        esac
                 |    done
                 |fi
-                |exec /bin/busybox $name "${'$'}@"
+                |exec /usr/bin/$name "${'$'}@"
                 |""".trimMargin(),
             )
             wrapper.setExecutable(true, false)

@@ -181,9 +181,23 @@ object PersonaPromptLogic {
         return PersonaImportConflict(PersonaImportConflictKind.NONE)
     }
 
+    /** SOUL frontmatter keys; a leading `---` block without any is Markdown content. */
+    private val SOUL_FRONTMATTER_KEY = Regex(
+        """(?m)^\s*(name|emoji|icon|style|lang|user_name|user_name_at|user_call|user_call_at|user_icon|user_icon_at)\s*:""",
+    )
+
     fun extractImportedBody(raw: String): String {
         val text = raw.removePrefix("\uFEFF")
-        return SoulMDParser.parse(text).body
+        val body = SoulMDParser.parse(text).body
+        if (body == text) return text
+        // A Markdown file may open with a `---` thematic break. Only strip the
+        // leading block when it actually carries SOUL fields as frontmatter.
+        val first = text.lineSequence().firstOrNull()?.trim().orEmpty()
+        if (first != "---") return text
+        val close = text.indexOf("\n---", 3)
+        if (close < 0) return text
+        val head = text.substring(3, close)
+        return if (SOUL_FRONTMATTER_KEY.containsMatchIn(head)) body else text
     }
 
     fun normalizeIndex(index: PersonaPromptIndex): PersonaPromptIndex {
@@ -621,7 +635,10 @@ object PersonaPromptLibrary {
         body: String,
         overwrite: Boolean,
     ): PersonaImportResult {
-        val cleanBody = PersonaPromptLogic.extractImportedBody(body)
+        // [persona-import] `body` is already the extracted persona body from
+        // previewImport(); re-parsing it here would eat a Markdown file whose
+        // body itself starts with `---`.
+        val cleanBody = body
         if (cleanBody.isBlank()) {
             return PersonaImportResult.Failure(PersonaImportError.EMPTY)
         }

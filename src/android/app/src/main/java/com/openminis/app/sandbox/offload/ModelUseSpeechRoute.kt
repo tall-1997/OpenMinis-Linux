@@ -72,5 +72,5 @@ internal object ModelUseSpeechRoute {
 
     fun noAdapterMessage(displayName: String): String =
         "'$displayName' is a speech recognition model, but its provider has no speech recognition " +
-            "endpoint Minis can call. Pick another model with `minis-model-use list --modality audio`."
+            "endpoint Minis Ultra can call. Pick another model with `minis-model-use list --modality audio`."
 }

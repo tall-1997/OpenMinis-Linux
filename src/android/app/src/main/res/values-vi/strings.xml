@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Minis</string>
+    <string name="app_name">Minis Ultra</string>
     <string name="new_chat">Cuộc trò chuyện mới</string>
     <string name="settings">Cài đặt</string>
     <string name="providers">Nhà cung cấp</string>
@@ -57,7 +57,7 @@
     <string name="check_update_later">Để sau</string>
     <string name="check_update_open_release">Mở trang phát hành</string>
     <string name="check_update_verify_failed">Tệp tải xuống không vượt qua bước xác minh. Vui lòng thử lại.</string>
-    <string name="check_update_package_invalid">Gói đã tải xuống không phải là phiên bản Minis mới hơn nên chưa được cài đặt.</string>
+    <string name="check_update_package_invalid">Gói đã tải xuống không phải là phiên bản Minis Ultra mới hơn nên chưa được cài đặt.</string>
     <string name="check_update_checking">Đang kiểm tra…</string>
     <string name="check_update_up_to_date">Bạn đang dùng phiên bản mới nhất.</string>
     <string name="check_update_no_release">Chưa có bản phát hành nào.</string>
@@ -109,7 +109,7 @@
 
     <!-- T67: Voice permission settings-gate dialog (shown when RECORD_AUDIO is permanently denied) -->
     <string name="mic_permission_title">Cần quyền dùng micrô</string>
-    <string name="mic_permission_message">Nhập bằng giọng nói cần quyền dùng micrô. Nhấn Mở Cài đặt để cấp quyền này cho Minis.</string>
+    <string name="mic_permission_message">Nhập bằng giọng nói cần quyền dùng micrô. Nhấn Mở Cài đặt để cấp quyền này cho Minis Ultra.</string>
     <string name="mic_permission_open_settings">Mở Cài đặt</string>
     <string name="mic_permission_cancel">Hủy</string>
 
@@ -123,7 +123,7 @@
     <string name="bg_overlay_nudge_channel_name">Quyền hiển thị lớp phủ chạy nền</string>
     <string name="bg_overlay_nudge_channel_description">Nhắc bạn cấp quyền lớp phủ hệ thống để lớp phủ tác vụ chạy nền có thể xuất hiện.</string>
     <string name="bg_overlay_nudge_title">Bật lớp phủ chạy nền</string>
-    <string name="bg_overlay_nudge_body">Hãy cấp quyền "Hiển thị trên các ứng dụng khác" để Minis hiển thị công cụ đang chạy khi bạn chuyển sang ứng dụng khác. Nhấn để mở màn hình cấp quyền.</string>
+    <string name="bg_overlay_nudge_body">Hãy cấp quyền "Hiển thị trên các ứng dụng khác" để Minis Ultra hiển thị công cụ đang chạy khi bạn chuyển sang ứng dụng khác. Nhấn để mở màn hình cấp quyền.</string>
     <!-- T-android-overlay-reply-status-34599 — manual-dismiss button on the floating overlay -->
     <string name="overlay_dismiss">Đóng</string>
     <!-- Floating capsule task indicator: %1$d is the 1-based task number, %2$d the total.
@@ -149,8 +149,8 @@
     <!-- [T-android-a11y-force-stop-recovery] Accessibility grant repair. Shown
          when a force-stop has stripped the service out of Settings.Secure. -->
     <string name="a11y_repair_dialog_title">Trợ năng đã bị tắt</string>
-    <string name="a11y_repair_dialog_message_shizuku">Minis đã mất quyền trợ năng — điều này xảy ra sau khi ứng dụng bị buộc dừng. Shizuku đang khả dụng nên có thể khôi phục quyền ngay bây giờ mà không cần mở Cài đặt.</string>
-    <string name="a11y_repair_dialog_message_manual">Minis đã mất quyền trợ năng — điều này xảy ra sau khi ứng dụng bị buộc dừng. Hãy bật lại Minis trong Cài đặt → Trợ năng để tiếp tục.</string>
+    <string name="a11y_repair_dialog_message_shizuku">Minis Ultra đã mất quyền trợ năng — điều này xảy ra sau khi ứng dụng bị buộc dừng. Shizuku đang khả dụng nên có thể khôi phục quyền ngay bây giờ mà không cần mở Cài đặt.</string>
+    <string name="a11y_repair_dialog_message_manual">Minis Ultra đã mất quyền trợ năng — điều này xảy ra sau khi ứng dụng bị buộc dừng. Hãy bật lại Minis Ultra trong Cài đặt → Trợ năng để tiếp tục.</string>
     <string name="a11y_repair_action_repair">Sửa ngay</string>
     <string name="a11y_repair_action_open_settings">Mở Cài đặt</string>
     <string name="a11y_repair_cancel">Để sau</string>
@@ -162,14 +162,14 @@
     <string name="a11y_repair_failed">Sửa không thành công — hãy thử bật trong Cài đặt</string>
     <string name="a11y_repair_footer_shizuku">Android gỡ quyền trợ năng mỗi khi một ứng dụng bị buộc dừng và không tự động khôi phục. Shizuku có thể ghi lại quyền này trực tiếp.</string>
     <string name="a11y_repair_footer_manual">Android gỡ quyền trợ năng mỗi khi một ứng dụng bị buộc dừng và không tự động khôi phục. Hãy cài đặt và ủy quyền cho Shizuku để lần sau sửa chỉ bằng một lần nhấn.</string>
-    <string name="a11y_repair_footer_direct">Android gỡ quyền trợ năng mỗi khi một ứng dụng bị buộc dừng và không tự động khôi phục. Minis có thể khôi phục bằng quyền mà bạn đã cho phép.</string>
+    <string name="a11y_repair_footer_direct">Android gỡ quyền trợ năng mỗi khi một ứng dụng bị buộc dừng và không tự động khôi phục. Minis Ultra có thể khôi phục bằng quyền mà bạn đã cho phép.</string>
     <string name="a11y_stuck_dialog_title">Trợ năng không chạy</string>
-    <string name="a11y_stuck_dialog_message">Android ghi nhận Minis là đã bật nhưng không chạy dịch vụ. Shizuku có thể khởi động lại dịch vụ ngay bây giờ. Các dịch vụ trợ năng khác không bị thay đổi.</string>
+    <string name="a11y_stuck_dialog_message">Android ghi nhận Minis Ultra là đã bật nhưng không chạy dịch vụ. Shizuku có thể khởi động lại dịch vụ ngay bây giờ. Các dịch vụ trợ năng khác không bị thay đổi.</string>
     <string name="a11y_restart_row">Khởi động lại dịch vụ trợ năng</string>
-    <string name="a11y_restart_row_sub">Android ghi nhận Minis là đã bật nhưng không chạy dịch vụ</string>
-    <string name="a11y_restart_failed">Khởi động lại không thành công — hãy tắt rồi bật lại Minis trong Cài đặt</string>
-    <string name="a11y_restart_footer">Shizuku gỡ mục Minis rồi thêm lại để Android khởi động lại dịch vụ. Các dịch vụ trợ năng khác không bị thay đổi.</string>
-    <string name="a11y_restart_footer_direct">Minis gỡ mục của mình rồi thêm lại để Android khởi động lại dịch vụ, bằng quyền mà bạn đã cho phép. Các dịch vụ trợ năng khác không bị thay đổi.</string>
+    <string name="a11y_restart_row_sub">Android ghi nhận Minis Ultra là đã bật nhưng không chạy dịch vụ</string>
+    <string name="a11y_restart_failed">Khởi động lại không thành công — hãy tắt rồi bật lại Minis Ultra trong Cài đặt</string>
+    <string name="a11y_restart_footer">Shizuku gỡ mục Minis Ultra rồi thêm lại để Android khởi động lại dịch vụ. Các dịch vụ trợ năng khác không bị thay đổi.</string>
+    <string name="a11y_restart_footer_direct">Minis Ultra gỡ mục của mình rồi thêm lại để Android khởi động lại dịch vụ, bằng quyền mà bạn đã cho phép. Các dịch vụ trợ năng khác không bị thay đổi.</string>
     <string name="a11y_keep_online_title">Giữ trợ năng luôn hoạt động</string>
     <string name="a11y_keep_online_state_on">Bật</string>
     <string name="a11y_keep_online_state_off">Tắt</string>
@@ -179,12 +179,12 @@
     <string name="a11y_keep_online_dialog_title">Giữ trợ năng luôn hoạt động?</string>
     <string name="a11y_keep_online_benefits">Lợi ích</string>
     <string name="a11y_keep_online_benefit_shizuku">Không cần Shizuku luôn chạy: sau một lần cấp quyền, tính năng này có thể khôi phục trợ năng ngay cả khi Shizuku khởi động lại hoặc dừng.</string>
-    <string name="a11y_keep_online_benefit_no_tap">Không phải nhấn \"Sửa\" mỗi lần: nếu hệ thống xóa hoặc làm treo trợ năng, Minis sẽ thử lại trong nền, tối đa 2 lần.</string>
+    <string name="a11y_keep_online_benefit_no_tap">Không phải nhấn \"Sửa\" mỗi lần: nếu hệ thống xóa hoặc làm treo trợ năng, Minis Ultra sẽ thử lại trong nền, tối đa 2 lần.</string>
     <string name="a11y_keep_online_benefit_interruptions">Ít bị gián đoạn hơn: các tác vụ đã lên lịch và các lượt chạy của tác nhân ít thất bại hơn do trợ năng bị ngắt.</string>
-    <string name="a11y_keep_online_benefit_only_minis">Chỉ thay đổi Minis: TalkBack và các dịch vụ trợ năng khác được giữ nguyên.</string>
+    <string name="a11y_keep_online_benefit_only_minis">Chỉ thay đổi Minis Ultra: TalkBack và các dịch vụ trợ năng khác được giữ nguyên.</string>
     <string name="a11y_keep_online_benefit_turn_off">Tắt bất cứ lúc nào: tắt công tắc sẽ thu hồi quyền.</string>
     <string name="a11y_keep_online_notes">Điều cần biết</string>
-    <string name="a11y_keep_online_note_permission">Thao tác này cấp quyền \"sửa đổi cài đặt bảo mật\", một quyền cấp hệ thống. Minis chỉ dùng quyền này để khôi phục mục trợ năng của chính mình.</string>
+    <string name="a11y_keep_online_note_permission">Thao tác này cấp quyền \"sửa đổi cài đặt bảo mật\", một quyền cấp hệ thống. Minis Ultra chỉ dùng quyền này để khôi phục mục trợ năng của chính mình.</string>
     <string name="a11y_keep_online_note_your_choice">Khi bạn đã tự tắt, tính năng sẽ không tự động bật lại. Nếu ứng dụng bị buộc dừng, trợ năng được khôi phục tối đa một lần sau khi khởi động lại và bạn sẽ nhận được thông báo.</string>
     <string name="a11y_keep_online_note_notified">Bạn sẽ nhận được thông báo mỗi lần trợ năng được tự động khôi phục.</string>
     <string name="a11y_keep_online_allow">Cho phép và bật</string>
@@ -192,16 +192,16 @@
     <string name="a11y_keep_online_unavailable_no_shizuku">Cần Shizuku, nhưng Shizuku chưa chạy hoặc chưa được ủy quyền.</string>
     <string name="a11y_keep_online_unavailable_first_use">Dùng được sau khi dịch vụ trợ năng đã được bật một lần.</string>
     <string name="a11y_keep_online_refused">Android đã từ chối cấp quyền. Trên điện thoại Xiaomi, hãy bật \"Gỡ lỗi USB (Cài đặt bảo mật)\" trong Tùy chọn nhà phát triển rồi thử lại. Bạn vẫn có thể sửa thủ công.</string>
-    <string name="a11y_keep_online_revoke_pending">Đang chờ thu hồi: quyền vẫn được giữ cho đến lần Shizuku kết nối tiếp theo, khi đó quyền sẽ bị thu hồi, hoặc cho đến khi Minis bị gỡ cài đặt. Minis đã ngừng sử dụng quyền này.</string>
+    <string name="a11y_keep_online_revoke_pending">Đang chờ thu hồi: quyền vẫn được giữ cho đến lần Shizuku kết nối tiếp theo, khi đó quyền sẽ bị thu hồi, hoặc cho đến khi Minis Ultra bị gỡ cài đặt. Minis Ultra đã ngừng sử dụng quyền này.</string>
     <string name="a11y_keep_online_channel">Khôi phục trợ năng</string>
-    <string name="a11y_keep_online_restored">Trợ năng của Minis đã được tự động khôi phục.</string>
+    <string name="a11y_keep_online_restored">Trợ năng của Minis Ultra đã được tự động khôi phục.</string>
     <string name="a11y_keep_online_failed">Khôi phục trợ năng không thành công</string>
-    <string name="a11y_keep_online_restored_body">Dịch vụ trợ năng của Minis đã bị gỡ hoặc bị dừng và hiện đã kết nối lại. Nhấn để xem.</string>
+    <string name="a11y_keep_online_restored_body">Dịch vụ trợ năng của Minis Ultra đã bị gỡ hoặc bị dừng và hiện đã kết nối lại. Nhấn để xem.</string>
     <string name="a11y_keep_online_failed_body">Nhấn để tự sửa.</string>
     <string name="a11y_keep_online_stopped">Đã dừng tự động khôi phục</string>
     <string name="a11y_keep_online_action_view">Xem</string>
     <string name="a11y_keep_online_action_stop">Dừng tự động khôi phục</string>
-    <string name="bg_service_notification_title">Tác nhân Minis đang hoạt động</string>
+    <string name="bg_service_notification_title">Tác nhân Minis Ultra đang hoạt động</string>
     <string name="bg_service_notification_text">%1$s | %2$s | %3$s</string>
     <string name="bg_service_notification_text_running">%1$s | %2$s</string>
     <!-- Shown on the ongoing notification / Live Update chip once the agent
@@ -217,11 +217,11 @@
     <string name="battery_opt_section_footer">Khi được miễn trừ, Android sẽ không đưa ứng dụng vào chế độ ngủ giữa chừng tác vụ. Trạng thái được kiểm tra lại mỗi lần bạn quay lại màn hình này.</string>
     <string name="battery_opt_row_title">Cho phép chạy nền</string>
     <string name="battery_opt_already_exempt">Đã cho phép</string>
-    <string name="battery_opt_request_subtitle">Nhấn để cho phép Minis chạy không bị gián đoạn</string>
+    <string name="battery_opt_request_subtitle">Nhấn để cho phép Minis Ultra chạy không bị gián đoạn</string>
     <string name="rom_autostart_section_title">Quyền tự khởi động</string>
-    <string name="rom_autostart_section_footer">Một số giao diện Android (%1$s) yêu cầu thêm quyền tự khởi động ngoài các cài đặt hệ thống tiêu chuẩn. Nếu không có quyền này, Minis có thể bị tắt chỉ vài phút sau khi chuyển sang chạy nền.</string>
+    <string name="rom_autostart_section_footer">Một số giao diện Android (%1$s) yêu cầu thêm quyền tự khởi động ngoài các cài đặt hệ thống tiêu chuẩn. Nếu không có quyền này, Minis Ultra có thể bị tắt chỉ vài phút sau khi chuyển sang chạy nền.</string>
     <string name="rom_autostart_row_title">Mở cài đặt tự khởi động</string>
-    <string name="rom_autostart_row_subtitle">Bật Minis trên %1$s</string>
+    <string name="rom_autostart_row_subtitle">Bật Minis Ultra trên %1$s</string>
 
     <!-- T68: Browser settings — UA list "Not set" placeholder for empty Custom UA -->
     <string name="browser_settings_ua_not_set">Chưa đặt</string>
@@ -246,11 +246,11 @@
     <string name="settings_proot_compat_state_on">Bật (tự động phát hiện)</string>
     <string name="settings_proot_compat_state_ineffective">Tắt: không có tác dụng trên thiết bị này</string>
     <string name="settings_proot_compat_reset_title">Đặt lại chế độ tương thích?</string>
-    <string name="settings_proot_compat_reset_message">Sandbox sẽ quay lại đường dẫn nhanh mặc định của PRoot. Nếu sau đó các lệnh lại bị lỗi "Function not implemented", Minis sẽ kiểm tra thêm một lần nữa và tự động chuyển lại.</string>
+    <string name="settings_proot_compat_reset_message">Sandbox sẽ quay lại đường dẫn nhanh mặc định của PRoot. Nếu sau đó các lệnh lại bị lỗi "Function not implemented", Minis Ultra sẽ kiểm tra thêm một lần nữa và tự động chuyển lại.</string>
     <string name="settings_proot_compat_reset">Đặt lại</string>
     <string name="settings_proot_seccomp_status">PRoot seccomp: %1$s</string>
     <string name="settings_skills">Kỹ năng</string>
-    <string name="settings_skills_subtitle">Quản lý kỹ năng và chỉ dẫn của tác nhân Minis</string>
+    <string name="settings_skills_subtitle">Quản lý kỹ năng và chỉ dẫn của tác nhân Minis Ultra</string>
     <string name="settings_memory">Bộ nhớ</string>
     <string name="settings_memory_subtitle">Kiến thức lâu dài xuyên suốt các phiên</string>
     <!-- [T-mcp-integration-android] MCP Integrations settings entry + management screen -->
@@ -359,7 +359,7 @@
     <string name="soul_section_preview">Xem trước</string>
     <string name="soul_section_identity">Danh tính</string>
     <string name="soul_section_personality">Lời nhắc tính cách</string>
-    <string name="soul_personality_footer">Được chỉnh sửa dưới dạng phần nội dung Markdown của SOUL.md. Giới hạn độ dài: %1$d token theo cách đếm riêng của ứng dụng (mỗi ký tự tiếng Trung, tiếng Nhật hoặc tiếng Hàn hay dấu câu toàn chiều rộng tính là 1; mỗi từ khác tính là 1). Nội dung vượt giới hạn sẽ bị từ chối khi lưu và bị bỏ qua khi tạo lời nhắc.</string>
+    <string name="soul_personality_footer">Edited as the Markdown body of SOUL.md. There is no length cap — the model\'s context window is the budget.</string>
     <string name="soul_field_name">Tên</string>
     <string name="soul_field_style">Phong cách</string>
     <string name="soul_field_lang">Ngôn ngữ</string>
@@ -412,13 +412,13 @@
     <string name="settings_env_vars">Biến môi trường</string>
     <string name="settings_env_vars_subtitle">Các biến được chèn vào sandbox</string>
     <string name="settings_section_storage">Bộ nhớ lưu trữ</string>
-    <string name="settings_storage_subtitle">Quản lý Rootfs Alpine Linux và duyệt tệp</string>
+    <string name="settings_storage_subtitle">Quản lý Rootfs Ubuntu 24.04 và duyệt tệp</string>
     <string name="settings_section_permissions">Quyền</string>
     <string name="settings_permissions_subtitle">Kiểm soát quyền truy cập của tác nhân vào các tính năng nhạy cảm về quyền riêng tư</string>
     <string name="settings_section_logs">Nhật ký</string>
     <string name="settings_logs_subtitle">Xem và xuất nhật ký ứng dụng</string>
     <string name="settings_section_about">Giới thiệu</string>
-    <string name="settings_about_minis">Giới thiệu về Minis</string>
+    <string name="settings_about_minis">Giới thiệu về Minis Ultra</string>
     <string name="settings_about_subtitle">Phiên bản và thông tin dự án</string>
     <string name="settings_privacy_policy">Chính sách quyền riêng tư</string>
     <string name="settings_feedback">Phản hồi</string>
@@ -426,7 +426,7 @@
     <string name="settings_feedback_telegram">Phản hồi (Telegram)</string>
     <string name="settings_feedback_email">Phản hồi (Email)</string>
     <string name="about_title">Giới thiệu</string>
-    <string name="about_minis_tagline">Minis là một tác nhân AI hoạt động ngay trên thiết bị của bạn. Khóa và tệp của bạn được giữ tại đây; các cuộc trò chuyện của bạn chỉ được gửi đến nhà cung cấp AI mà bạn chọn.</string>
+    <string name="about_minis_tagline">Minis Ultra là một tác nhân AI hoạt động ngay trên thiết bị của bạn. Khóa và tệp của bạn được giữ tại đây; các cuộc trò chuyện của bạn chỉ được gửi đến nhà cung cấp AI mà bạn chọn.</string>
     <string name="about_links">Liên kết</string>
     <string name="about_github_repository">Kho lưu trữ GitHub</string>
     <string name="about_version_format">Phiên bản %1$s (bản dựng %2$s)</string>
@@ -452,7 +452,7 @@
     <string name="time_yesterday">Hôm qua</string>
     <string name="time_today">Hôm nay</string>
     <string name="offload_perm_dialog_title">Yêu cầu cấp quyền</string>
-    <string name="offload_perm_dialog_intro">Tác nhân Minis muốn sử dụng:</string>
+    <string name="offload_perm_dialog_intro">Tác nhân Minis Ultra muốn sử dụng:</string>
     <string name="offload_perm_dialog_tool_label">Công cụ: %1$s</string>
     <!-- T338: session-scoped tri-action labels for the ASK_ONCE dialog.
          None of these persist a PermissionLevel — the user goes to
@@ -519,8 +519,8 @@
     <string name="common_close">Đóng</string>
     <string name="common_skip">Bỏ qua</string>
     <string name="common_next">Tiếp</string>
-    <string name="onboarding_welcome_title">Chào mừng đến với Minis</string>
-    <string name="onboarding_welcome_subtitle">Tác nhân Minis của bạn, có quyền truy cập Terminal, trình duyệt và các tính năng gốc của thiết bị.</string>
+    <string name="onboarding_welcome_title">Chào mừng đến với Minis Ultra</string>
+    <string name="onboarding_welcome_subtitle">Tác nhân Minis Ultra của bạn, có quyền truy cập Terminal, trình duyệt và các tính năng gốc của thiết bị.</string>
     <string name="onboarding_get_started">Bắt đầu</string>
     <string name="onboarding_provider_title">Thêm nhà cung cấp</string>
     <string name="onboarding_provider_subtitle">Nhập API Key cho ít nhất một nhà cung cấp để bắt đầu.</string>
@@ -712,13 +712,13 @@
     <string name="browser_nav_forward">Tiến</string>
     <string name="browser_stop">Dừng</string>
     <string name="browser_reload">Tải lại</string>
-    <string name="browser_minis_browsing">Minis đang duyệt web</string>
-    <!-- Streaming indicator shown while the assistant is composing a reply. %1$s is the Soul-customized assistant name (default "Minis"). -->
+    <string name="browser_minis_browsing">Minis Ultra đang duyệt web</string>
+    <!-- Streaming indicator shown while the assistant is composing a reply. %1$s is the Soul-customized assistant name (default "Minis Ultra"). -->
     <string name="chat_typing_indicator">%1$s đang suy nghĩ</string>
     <string name="chat_first_token_wait">Đã kết nối · đang chờ token đầu tiên · %1$d giây</string>
     <string name="read_aloud_unavailable">Đọc to không thành công: không có công cụ giọng nói nào dùng được. Hãy kiểm tra cài đặt Đầu ra giọng nói hoặc cài đặt một công cụ chuyển văn bản thành giọng nói của hệ thống.</string>
     <string name="chat_error_stream_dropped_partial">Kết nối bị ngắt — câu trả lời này có thể chưa đầy đủ. Nhấn Thử lại để tiếp tục.</string>
-    <!-- Composer placeholder. %1$s is the Soul-customized assistant name (default "Minis"). The parenthetical is an inline hint reminding the user that typing '@' opens the file-mention picker. T-android-placeholder-single-line collapses the prior two-row (title + hint) layout into a single line, matching iOS 19e1d61f. -->
+    <!-- Composer placeholder. %1$s is the Soul-customized assistant name (default "Minis Ultra"). The parenthetical is an inline hint reminding the user that typing '@' opens the file-mention picker. T-android-placeholder-single-line collapses the prior two-row (title + hint) layout into a single line, matching iOS 19e1d61f. -->
     <string name="chat_input_placeholder">Nhắn cho %1$s (@ để nhắc đến tệp)</string>
     <string name="chat_input_placeholder_hint_1">Thử dùng @ để nhắc đến tệp cho %1$s đọc</string>
     <string name="chat_input_placeholder_hint_2">Nhập / để dùng SKILL và lệnh nhanh</string>
@@ -726,7 +726,7 @@
     <string name="chat_input_placeholder_hint_4">Nhấn giữ bất kỳ đâu trong câu trả lời để chọn và sao chép toàn bộ</string>
     <string name="browser_takeover">Tiếp quản</string>
     <string name="browser_in_control">Bạn đang điều khiển</string>
-    <string name="browser_minis_paused">Minis đang tạm dừng</string>
+    <string name="browser_minis_paused">Minis Ultra đang tạm dừng</string>
     <string name="browser_hand_back">Trao lại</string>
     <string name="browser_takeover_pending">Sẽ tạm dừng sau bước này…</string>
     <string name="browser_settings_done">Xong</string>
@@ -759,7 +759,7 @@
     <string name="browser_history_results">Kết quả</string>
     <string name="browser_history_clear_dialog_title">Xóa lịch sử duyệt web?</string>
     <string name="browser_history_clear_dialog_message">Thao tác này sẽ xóa toàn bộ lịch sử duyệt web. Không thể hoàn tác thao tác này.</string>
-    <string name="terminal_title">Minis Shell</string>
+    <string name="terminal_title">Minis Ultra Shell</string>
     <string name="terminal_clear">Xóa</string>
     <string name="terminal_show_keyboard">Hiện</string>
     <string name="terminal_hide_keyboard">Ẩn</string>
@@ -776,7 +776,7 @@
     <!-- [T-android-thinking-rules-phase2] Provider-detail Thinking Rules section -->
     <string name="thinking_rules_section">Quy tắc suy nghĩ</string>
     <string name="thinking_rules_footer">Các quy tắc được xét từ trên xuống dưới. Quy tắc đầu tiên khớp với mô hình sẽ quyết định tham số suy nghĩ nào được gửi. Quy tắc mặc định được tích hợp sẵn và không thể xóa — hãy thêm một quy tắc phía trên để ghi đè.</string>
-    <string name="thinking_rules_official_protocol_notice">Nhà cung cấp này dùng giao thức chính thức nên tham số suy nghĩ của nó do Minis quản lý. Quy tắc tùy chỉnh áp dụng cho các nhà cung cấp tương thích OpenAI trên API Chat Completions.</string>
+    <string name="thinking_rules_official_protocol_notice">Nhà cung cấp này dùng giao thức chính thức nên tham số suy nghĩ của nó do Minis Ultra quản lý. Quy tắc tùy chỉnh áp dụng cho các nhà cung cấp tương thích OpenAI trên API Chat Completions.</string>
     <string name="thinking_rules_default_rules_count">Quy tắc mặc định (%1$d)</string>
     <string name="thinking_rules_add_rule">Thêm quy tắc</string>
     <string name="thinking_rules_move_up">Chuyển lên</string>
@@ -924,7 +924,7 @@
     <string name="env_var_import_status_identical">Giống hệt</string>
     <string name="env_var_import_status_invalid_key">Tên không hợp lệ</string>
     <string name="env_var_import_status_invalid_value">Giá trị không hợp lệ</string>
-    <string name="env_var_import_status_sanitized">Minis không hỗ trợ giá trị nhiều dòng</string>
+    <string name="env_var_import_status_sanitized">Minis Ultra không hỗ trợ giá trị nhiều dòng</string>
     <string name="env_var_import_status_empty">Trống</string>
     <string name="env_var_import_status_duplicate">Trùng lặp trong tệp</string>
     <string name="env_var_import_error_too_large">Tệp lớn hơn 1 MB.</string>
@@ -936,7 +936,7 @@
     <string name="env_var_export_count">Sẽ xuất %1$d biến.</string>
     <string name="env_var_export_empty">Không có biến nào để xuất.</string>
     <string name="env_var_export_mode_base64">Base64 (khuyên dùng)</string>
-    <string name="env_var_export_mode_base64_desc">Mọi giá trị đều được mã hóa base64. Không mất dữ liệu khi nhập lại vào Minis.</string>
+    <string name="env_var_export_mode_base64_desc">Mọi giá trị đều được mã hóa base64. Không mất dữ liệu khi nhập lại vào Minis Ultra.</string>
     <string name="env_var_export_mode_plain">Văn bản thuần</string>
     <string name="env_var_export_mode_plain_desc">KEY=value khi giá trị cho phép, dùng cho docker, dotenv và source. Các giá trị khác vẫn ở dạng base64.</string>
     <string name="env_var_export_mode_template">Mẫu (chỉ có tên)</string>
@@ -985,7 +985,7 @@
     <string name="log_section_storage_footer">Tổng dung lượng nhật ký: %1$s</string>
     <string name="log_cpu_guard_notice_title">Một luồng đã chiếm CPU cao kéo dài. Xem bản ghi</string>
     <string name="log_cpu_guard_notice_dismiss">Bỏ qua</string>
-    <string name="log_cpu_guard_notice_footer">Minis nhận thấy một luồng nền của ứng dụng chạy hết tốc lực tại một chỗ trong thời gian dài. Không có gì bị dừng. Bản ghi chỉ chứa tên luồng và vị trí mã, không có nội dung cuộc trò chuyện; bạn có thể chia sẻ bản ghi từ trang của nó khi báo cáo sự cố.</string>
+    <string name="log_cpu_guard_notice_footer">Minis Ultra nhận thấy một luồng nền của ứng dụng chạy hết tốc lực tại một chỗ trong thời gian dài. Không có gì bị dừng. Bản ghi chỉ chứa tên luồng và vị trí mã, không có nội dung cuộc trò chuyện; bạn có thể chia sẻ bản ghi từ trang của nó khi báo cáo sự cố.</string>
     <string name="log_section_cpu_guard">Bản ghi CPU</string>
     <string name="log_section_cpu_guard_footer">Được ghi khi một luồng nền chiếm CPU cao tại một chỗ trong thời gian dài. Chỉ giữ 5 bản ghi gần nhất.</string>
     <string name="log_delete_all_title">Xóa tất cả nhật ký</string>
@@ -1056,7 +1056,7 @@
     <string name="shizuku_title">Shizuku</string>
     <string name="shizuku_settings_subtitle">Điều khiển Android đặc quyền qua Shizuku hoặc AXManager</string>
     <string name="shizuku_status_header">Trạng thái</string>
-    <string name="shizuku_status_footer">Shizuku cung cấp các API hệ thống đặc quyền cho ứng dụng người dùng mà không cần root, bằng cách chạy một dịch vụ nhỏ được khởi động qua ADB không dây hoặc root. Hỗ trợ ba trình cung cấp tương thích — Shizuku (RikkaApps), AXManager (Axeron) và Sui (mô-đun Magisk/KernelSU cho thiết bị đã root); cài một trong số đó là đủ. Sau khi được ủy quyền, Minis có thể dùng CLI android-shizuku-cli để quản lý gói, quyền, cài đặt, thao tác nhập và activity.</string>
+    <string name="shizuku_status_footer">Shizuku cung cấp các API hệ thống đặc quyền cho ứng dụng người dùng mà không cần root, bằng cách chạy một dịch vụ nhỏ được khởi động qua ADB không dây hoặc root. Hỗ trợ ba trình cung cấp tương thích — Shizuku (RikkaApps), AXManager (Axeron) và Sui (mô-đun Magisk/KernelSU cho thiết bị đã root); cài một trong số đó là đủ. Sau khi được ủy quyền, Minis Ultra có thể dùng CLI android-shizuku-cli để quản lý gói, quyền, cài đặt, thao tác nhập và activity.</string>
     <string name="shizuku_actions_header">Bước tiếp theo</string>
     <string name="shizuku_capabilities_header">Khả năng</string>
     <string name="shizuku_capabilities_footer">Chạy `android-shizuku-cli --help` trong Shell để xem cách dùng đầy đủ. Dùng được dù binder đến từ Shizuku, AXManager hay Sui — bộ lệnh hoàn toàn giống nhau.</string>
@@ -1085,16 +1085,16 @@
     <string name="shizuku_cap_service">service</string>
     <string name="shizuku_cap_service_desc">Gọi và kiểm tra các dịch vụ hệ thống</string>
     <string name="shizuku_install_footer">Cài một trong ba: Shizuku (RikkaApps), AXManager (Axeron) hoặc Sui (RikkaApps) — cả ba đều triển khai cùng một giao thức và hoàn toàn thay thế được cho nhau. Shizuku và AXManager là ứng dụng thông thường, được kích hoạt qua ADB không dây. Sui dành cho thiết bị đã root: nó được cài dưới dạng mô-đun Magisk/KernelSU, không cần ứng dụng và vẫn hoạt động sau khi khởi động lại. Trên KernelSU hoặc APatch, Sui còn cần một bản triển khai Zygisk (Zygisk Next / ReZygisk / NeoZygisk) — nếu không có, Sui sẽ không tải được. Hãy cài một trong số đó rồi quay lại đây.</string>
-    <string name="shizuku_start_footer">Mở ứng dụng quản lý và khởi động dịch vụ qua ADB không dây (không cần máy tính) hoặc root. Khi dịch vụ hiển thị đang chạy, hãy quay lại đây.\n\nBạn dùng AXManager? Hãy bật thêm Settings → "AX-Permission Intercept" trong AXManager — chỉ công tắc đó mới khiến AXManager đẩy binder tương thích Shizuku sang Minis.</string>
-    <string name="shizuku_grant_footer">Dịch vụ đang chạy. Nhấn Ủy quyền cho Minis để cấp quyền truy cập. Một hộp thoại hệ thống từ ứng dụng quản lý sẽ yêu cầu bạn xác nhận.</string>
-    <string name="shizuku_grant_footer_sui">Sui đang chạy. Nhấn Ủy quyền cho Minis để cấp quyền truy cập — Sui sẽ tự hiển thị hộp thoại xác nhận. Không có ứng dụng quản lý riêng nào cần mở.</string>
+    <string name="shizuku_start_footer">Mở ứng dụng quản lý và khởi động dịch vụ qua ADB không dây (không cần máy tính) hoặc root. Khi dịch vụ hiển thị đang chạy, hãy quay lại đây.\n\nBạn dùng AXManager? Hãy bật thêm Settings → "AX-Permission Intercept" trong AXManager — chỉ công tắc đó mới khiến AXManager đẩy binder tương thích Shizuku sang Minis Ultra.</string>
+    <string name="shizuku_grant_footer">Dịch vụ đang chạy. Nhấn Ủy quyền cho Minis Ultra để cấp quyền truy cập. Một hộp thoại hệ thống từ ứng dụng quản lý sẽ yêu cầu bạn xác nhận.</string>
+    <string name="shizuku_grant_footer_sui">Sui đang chạy. Nhấn Ủy quyền cho Minis Ultra để cấp quyền truy cập — Sui sẽ tự hiển thị hộp thoại xác nhận. Không có ứng dụng quản lý riêng nào cần mở.</string>
 
     <string name="shizuku_state_not_installed">Chưa cài ứng dụng quản lý</string>
     <string name="shizuku_state_not_installed_subtitle">Cài Shizuku, AXManager hoặc Sui — cái nào cũng được.</string>
     <string name="shizuku_state_not_running">Dịch vụ chưa chạy</string>
     <string name="shizuku_state_not_running_subtitle">Mở ứng dụng quản lý và nhấn Start.</string>
     <string name="shizuku_state_need_permission">Cần ủy quyền</string>
-    <string name="shizuku_state_need_permission_subtitle">Dịch vụ đang chạy nhưng Minis chưa được ủy quyền.</string>
+    <string name="shizuku_state_need_permission_subtitle">Dịch vụ đang chạy nhưng Minis Ultra chưa được ủy quyền.</string>
     <string name="shizuku_state_ready">Sẵn sàng</string>
     <string name="shizuku_ready_subtitle">version=%1$d, uid=%2$d</string>
     <string name="shizuku_ready_subtitle_sui">Sui (root) · version=%1$d, uid=%2$d</string>
@@ -1114,7 +1114,7 @@
     <string name="shizuku_open_btn_subtitle">Mở ứng dụng quản lý đã cài để khởi động hoặc quản lý dịch vụ</string>
     <string name="shizuku_recheck_btn">Kiểm tra lại</string>
     <string name="shizuku_recheck_subtitle">Kiểm tra lại trạng thái sau khi khởi động dịch vụ</string>
-    <string name="shizuku_grant_btn">Ủy quyền cho Minis</string>
+    <string name="shizuku_grant_btn">Ủy quyền cho Minis Ultra</string>
     <string name="shizuku_grant_subtitle">Hiện hộp thoại cấp quyền</string>
 
     <!-- [T-android-privileged-backend] Privileged backend (Shizuku / AXManager) -->
@@ -1126,11 +1126,11 @@
     <string name="skill_title">Kỹ năng</string>
     <string name="skill_add">Thêm kỹ năng</string>
     <string name="skill_section_installed">Đã cài đặt</string>
-    <string name="skill_section_footer">Kỹ năng mở rộng tác nhân Minis bằng các chỉ dẫn và quy trình chuyên biệt. Khi được bật, chúng được nạp vào lời nhắc hệ thống.</string>
+    <string name="skill_section_footer">Kỹ năng mở rộng tác nhân Minis Ultra bằng các chỉ dẫn và quy trình chuyên biệt. Khi được bật, chúng được nạp vào lời nhắc hệ thống.</string>
     <string name="skill_empty_title">Chưa cài kỹ năng nào</string>
-    <string name="skill_empty_action">Nhấn + để nhập tệp SKILL.md, .zip hoặc .skill, hoặc duyệt Minis Skills.</string>
+    <string name="skill_empty_action">Nhấn + để nhập tệp SKILL.md, .zip hoặc .skill, hoặc duyệt Minis Ultra Skills.</string>
     <string name="skill_import_modal_title">Nhập kỹ năng</string>
-    <string name="skill_minis_skills_modal">Minis Skills</string>
+    <string name="skill_minis_skills_modal">Minis Ultra Skills</string>
     <string name="skill_delete_confirm_title">Xóa %1$s?</string>
     <string name="skill_delete_confirm_text">Thao tác này sẽ xóa vĩnh viễn kỹ năng và các tệp của kỹ năng.</string>
     <string name="skill_import_sheet_title">Nhập kỹ năng</string>
@@ -1183,7 +1183,7 @@
     <string name="skill_detail_source_file">Nhập từ tệp</string>
     <string name="skill_detail_source_bundled">Tích hợp sẵn</string>
     <string name="skill_detail_source_session">Tạo trong phiên</string>
-    <string name="skills_browser_title">Minis Skills</string>
+    <string name="skills_browser_title">Minis Ultra Skills</string>
     <string name="skills_browser_import_button">Nhập mục này</string>
     <string name="skills_browser_hud_importing">Đang nhập…</string>
     <string name="skills_browser_error_not_folder">Hãy chọn một thư mục kỹ năng trước</string>
@@ -1199,8 +1199,8 @@
     <string name="storage_overview_sessions">Tệp của phiên</string>
     <string name="storage_section_sessions">Phiên</string>
     <string name="storage_no_sessions">Không có phiên nào</string>
-    <string name="storage_section_minis_files">Tệp Minis</string>
-    <string name="storage_no_minis_files">Không có tệp Minis nào</string>
+    <string name="storage_section_minis_files">Tệp Minis Ultra</string>
+    <string name="storage_no_minis_files">Không có tệp Minis Ultra nào</string>
     <string name="storage_section_media">Tệp phương tiện</string>
     <string name="storage_no_media_files">Không có tệp phương tiện nào</string>
     <string name="storage_clear_session_footer">Xóa mọi tệp do phiên này tạo ra. Bản thân cuộc trò chuyện vẫn được giữ lại.</string>
@@ -1254,7 +1254,7 @@
     <string name="usage_label_cache_hit_rate">Tỷ lệ trúng bộ nhớ đệm</string>
     <string name="usage_detail_input">Đầu vào</string>
     <string name="newer_db_title">Dữ liệu của bạn đến từ phiên bản mới hơn</string>
-    <string name="newer_db_body">Bản Minis này cũ hơn bản đã tạo ra dữ liệu của bạn nên không thể mở dữ liệu một cách an toàn.\n\nKhông có gì bị xóa — các cuộc trò chuyện của bạn vẫn còn nguyên trên thiết bị này. Hãy cài lại phiên bản Minis mới hơn và mọi thứ sẽ có ở đó.</string>
+    <string name="newer_db_body">Bản Minis Ultra này cũ hơn bản đã tạo ra dữ liệu của bạn nên không thể mở dữ liệu một cách an toàn.\n\nKhông có gì bị xóa — các cuộc trò chuyện của bạn vẫn còn nguyên trên thiết bị này. Hãy cài lại phiên bản Minis Ultra mới hơn và mọi thứ sẽ có ở đó.</string>
     <string name="newer_db_versions">Phiên bản này hỗ trợ định dạng dữ liệu %1$d</string>
     <string name="newer_db_exit">Đóng</string>
     <string name="usage_attr_unknown_session">Không rõ mô hình — bản ghi phiên đã bị xóa</string>
@@ -1301,7 +1301,7 @@
     <string name="rootfs_result_section">Kết quả</string>
     <string name="rootfs_info_section">Thông tin</string>
     <string name="rootfs_about_title">Giới thiệu về Rootfs</string>
-    <string name="rootfs_about_description">Rootfs chứa hệ thống tệp Alpine Linux mà hộp cát sử dụng. Đặt lại sẽ xóa toàn bộ dữ liệu và đưa về trạng thái ban đầu.</string>
+    <string name="rootfs_about_description">Rootfs chứa hệ thống tệp Ubuntu 24.04 mà hộp cát sử dụng. Đặt lại sẽ xóa toàn bộ dữ liệu và đưa về trạng thái ban đầu.</string>
     <string name="rootfs_about_operations">Đặt lại: Xóa mọi thứ | Sao lưu: Lưu thư mục /root | Khôi phục: Lấy lại dữ liệu đã lưu</string>
     <string name="rootfs_reset_confirm_title">Đặt lại Rootfs?</string>
     <string name="rootfs_reset_confirm_message">Thao tác này sẽ xóa toàn bộ rootfs. Mọi dữ liệu sẽ bị mất.</string>
@@ -1315,7 +1315,7 @@
     <string name="provider_list_no_providers_configured">Chưa cấu hình nhà cung cấp nào</string>
     <string name="provider_list_add_a_provider_to_get_started">Thêm một nhà cung cấp để bắt đầu.</string>
     <string name="provider_list_import_provider">Nhập nhà cung cấp</string>
-    <!-- [T-android-json-open-provider-import-prompt] Shown when a JSON opened/shared into Minis looks like a Provider export. -->
+    <!-- [T-android-json-open-provider-import-prompt] Shown when a JSON opened/shared into Minis Ultra looks like a Provider export. -->
     <string name="share_provider_json_title">Đã phát hiện cấu hình nhà cung cấp</string>
     <string name="share_expired_toast">Nội dung chia sẻ đã hết hạn. Vui lòng chia sẻ lại.</string>
     <string name="share_added_new_chat">Đã thêm vào cuộc trò chuyện mới</string>
@@ -1326,7 +1326,7 @@
     <string name="share_provider_json_attach">Thêm làm tệp đính kèm trò chuyện</string>
     <string name="share_provider_json_imported">Đã nhập nhà cung cấp \"%1$s\"</string>
     <string name="share_provider_json_import_failed">Tệp cấu hình nhà cung cấp không hợp lệ</string>
-    <string name="share_open_app_failed">Đã lưu nội dung. Không thể tự động mở Minis — vui lòng mở ứng dụng để tiếp tục.</string>
+    <string name="share_open_app_failed">Đã lưu nội dung. Không thể tự động mở Minis Ultra — vui lòng mở ứng dụng để tiếp tục.</string>
     <string name="provider_list_api_key">API Key</string>
     <string name="provider_list_disabled">Đã tắt</string>
     <string name="provider_detail_export">Xuất</string>
@@ -1354,7 +1354,7 @@
     <string name="provider_refresh_auth_failed_body">Không thể làm mới danh sách mô hình vì nhà cung cấp này đã từ chối thông tin đăng nhập đã lưu. Hãy đăng nhập lại rồi làm mới.</string>
     <string name="provider_refresh_result_ok">Tìm thấy %1$d mô hình (%2$d mới)</string>
     <string name="provider_refresh_result_kept">Không thể làm mới: %1$s. Danh sách hiện tại được giữ nguyên.</string>
-    <string name="provider_refresh_result_builtin">Không lấy được danh sách của nhà cung cấp (%1$s). Đã thêm %2$d mô hình tích hợp sẵn trong Minis.</string>
+    <string name="provider_refresh_result_builtin">Không lấy được danh sách của nhà cung cấp (%1$s). Đã thêm %2$d mô hình tích hợp sẵn trong Minis Ultra.</string>
     <string name="provider_refresh_result_fallback">Danh sách của nhà cung cấp không khả dụng (%1$s); đã dùng danh mục công khai: %2$d mô hình.</string>
     <plurals name="provider_refresh_result_removed">
         <item quantity="other">Đã gỡ %1$d mô hình mà nhà cung cấp không còn liệt kê.</item>
@@ -1373,7 +1373,7 @@
     <string name="provider_oauth_sign_in_expired_detail">Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại để tiếp tục dùng nhà cung cấp này.</string>
     <string name="provider_oauth_sign_in_again">Đăng nhập lại</string>
     <string name="oauth_status_signing_in">Đang đăng nhập…</string>
-    <string name="oauth_waiting_for_authorization">Đang chờ ủy quyền… Hãy hoàn tất trong trình duyệt rồi quay lại Minis.</string>
+    <string name="oauth_waiting_for_authorization">Đang chờ ủy quyền… Hãy hoàn tất trong trình duyệt rồi quay lại Minis Ultra.</string>
     <string name="oauth_completing_sign_in">Đang hoàn tất đăng nhập…</string>
     <string name="oauth_sign_in_failed">Đăng nhập không thành công: %1$s</string>
     <string name="oauth_callback_access_denied">Yêu cầu ủy quyền đã bị từ chối trên trang đăng nhập.</string>
@@ -1560,8 +1560,8 @@
     <string name="notif_config_confirm_channel_name">Phê duyệt cấu hình</string>
     <string name="notif_config_confirm_channel_description">Thông báo khi có thay đổi cấu hình đang chờ bạn phê duyệt lúc ứng dụng đang chạy nền.</string>
     <string name="notif_config_confirm_title">⚙️ Thay đổi cấu hình đang chờ phê duyệt</string>
-    <string name="notif_config_confirm_body_single">Có một thay đổi cần bạn xem xét — mở Minis để phê duyệt hoặc từ chối.</string>
-    <string name="notif_config_confirm_body_multi">Có %d thay đổi cần bạn xem xét — mở Minis để phê duyệt hoặc từ chối.</string>
+    <string name="notif_config_confirm_body_single">Có một thay đổi cần bạn xem xét — mở Minis Ultra để phê duyệt hoặc từ chối.</string>
+    <string name="notif_config_confirm_body_multi">Có %d thay đổi cần bạn xem xét — mở Minis Ultra để phê duyệt hoặc từ chối.</string>
     <string name="notif_task_failed_body">Tác vụ kết thúc với lỗi. Nhấn để mở cuộc trò chuyện.</string>
 
     <!-- T-selection-add-to-input — long-press text selection menu action -->
@@ -1595,7 +1595,7 @@
 
     <!-- T-bg-overlay phase 2 — floating tool-status overlay toggle. -->
     <string name="settings_bg_overlay">Lớp phủ tác vụ nền</string>
-    <string name="settings_bg_overlay_footer">Hiển thị một viên nang nổi nhỏ cho biết công cụ hiện tại khi Minis đang chạy nền. Cần quyền hiển thị trên các ứng dụng khác. Nhấn vào viên nang để đưa Minis lên trước; kéo để di chuyển.</string>
+    <string name="settings_bg_overlay_footer">Hiển thị một viên nang nổi nhỏ cho biết công cụ hiện tại khi Minis Ultra đang chạy nền. Cần quyền hiển thị trên các ứng dụng khác. Nhấn vào viên nang để đưa Minis Ultra lên trước; kéo để di chuyển.</string>
     <string name="settings_bg_overlay_permission_needed">Cho phép hiển thị trên các ứng dụng khác để bật</string>
     <!-- [T-android-dynamic-island] Android 16 Live Updates / dynamic-island toggle. -->
     <string name="settings_dynamic_island">Dynamic Island (Thông tin cập nhật trực tiếp)</string>
@@ -1603,17 +1603,17 @@
     <string name="settings_scheduled_countdown">Đếm ngược tác vụ đã lên lịch</string>
     <string name="settings_scheduled_countdown_off">Tắt</string>
     <string name="settings_scheduled_countdown_always">Suốt thời gian chờ</string>
-    <string name="settings_scheduled_countdown_footer">Khi một cuộc trò chuyện đang chờ lần chạy đã lên lịch tiếp theo, Minis hiển thị đồng hồ đếm ngược trong thông báo và khối trạng thái, đồng thời chỉ tiếp tục chạy trong khoảng thời gian này trước lần chạy. Tắt sẽ không hiển thị gì cho đến khi lần chạy bắt đầu; dù chọn thế nào, lần chạy vẫn được đánh thức đúng giờ.</string>
+    <string name="settings_scheduled_countdown_footer">Khi một cuộc trò chuyện đang chờ lần chạy đã lên lịch tiếp theo, Minis Ultra hiển thị đồng hồ đếm ngược trong thông báo và khối trạng thái, đồng thời chỉ tiếp tục chạy trong khoảng thời gian này trước lần chạy. Tắt sẽ không hiển thị gì cho đến khi lần chạy bắt đầu; dù chọn thế nào, lần chạy vẫn được đánh thức đúng giờ.</string>
     <plurals name="settings_scheduled_countdown_minutes">
         <item quantity="other">Trước %d phút</item>
     </plurals>
     <string name="settings_dynamic_island_unsupported">Phiên bản hệ thống hiện tại của bạn chưa hỗ trợ Thông tin cập nhật trực tiếp (cần Android 16 trở lên và đã bật tính năng này).</string>
-    <string name="settings_dynamic_island_not_allowed">Đã cài Android 16, nhưng hệ thống không cho phép Minis hiển thị Thông tin cập nhật trực tiếp. Có thể công tắc Thông tin cập nhật trực tiếp dành cho Minis đang tắt, hoặc hệ thống này không cung cấp tính năng đó cho ứng dụng.</string>
+    <string name="settings_dynamic_island_not_allowed">Đã cài Android 16, nhưng hệ thống không cho phép Minis Ultra hiển thị Thông tin cập nhật trực tiếp. Có thể công tắc Thông tin cập nhật trực tiếp dành cho Minis Ultra đang tắt, hoặc hệ thống này không cung cấp tính năng đó cho ứng dụng.</string>
     <string name="settings_dynamic_island_open_settings">Mở cài đặt Thông tin cập nhật trực tiếp</string>
 
     <!-- T182 agent loop section i18n -->
-    <string name="agent_loop_section_title">Mô hình Minis có thể gọi khi chạy</string>
-    <string name="agent_loop_section_footer">Trong một tác vụ của Minis, tác nhân gọi các mô hình này cho những việc phụ như tạo hình ảnh hoặc tóm tắt văn bản — những việc mà mô hình của chính nó không làm được. Cũng có thể gọi từ Terminal qua minis-model-use. Agent chỉ nhìn thấy các mô hình này.</string>
+    <string name="agent_loop_section_title">Mô hình Minis Ultra có thể gọi khi chạy</string>
+    <string name="agent_loop_section_footer">Trong một tác vụ của Minis Ultra, tác nhân gọi các mô hình này cho những việc phụ như tạo hình ảnh hoặc tóm tắt văn bản — những việc mà mô hình của chính nó không làm được. Cũng có thể gọi từ Terminal qua minis-model-use. Agent chỉ nhìn thấy các mô hình này.</string>
     <string name="agent_loop_section_empty_hint">Chưa thêm mô hình hoặc nhóm nào</string>
     <string name="agent_loop_section_add_models">Thêm mô hình</string>
     <string name="agent_loop_section_add_groups">Thêm nhóm</string>
@@ -1712,7 +1712,7 @@
     <string name="settings_shared_folders">Thư mục dùng chung</string>
     <string name="settings_shared_folders_subtitle">Duyệt thư mục dùng chung, kỹ năng và bộ nhớ trong /var/minis</string>
     <string name="shared_folders_title">Thư mục dùng chung</string>
-    <string name="shared_folders_info_banner">Các thư mục này hiển thị bên trong sandbox Linux. Kỹ năng và Bộ nhớ do các công cụ của Minis Agent quản lý — đừng chỉnh sửa thủ công.</string>
+    <string name="shared_folders_info_banner">Các thư mục này hiển thị bên trong sandbox Linux. Kỹ năng và Bộ nhớ do các công cụ của Minis Ultra Agent quản lý — đừng chỉnh sửa thủ công.</string>
     <string name="shared_folder_name_shared">Dùng chung</string>
     <string name="shared_folder_name_skills">Kỹ năng</string>
     <string name="shared_folder_name_memory">Bộ nhớ</string>
@@ -1818,7 +1818,7 @@
     <string name="backup_result_delivered">Đã lưu trên thiết bị này và sao chép đến %1$d/%2$d đích lưu.</string>
     <string name="backup_local_removed">Đã xóa bản sao cục bộ — giải phóng %1$s trên thiết bị này</string>
     <string name="backup_local_kept">Đã giữ bản sao cục bộ — chưa xác minh được mọi đích lưu</string>
-    <string name="backup_result_local_pending">Chưa được lưu ra ngoài ứng dụng này. Hãy lưu vào thiết bị hoặc chia sẻ — bản sao lưu chỉ nằm trong ứng dụng sẽ bị mất nếu Minis bị gỡ.</string>
+    <string name="backup_result_local_pending">Chưa được lưu ra ngoài ứng dụng này. Hãy lưu vào thiết bị hoặc chia sẻ — bản sao lưu chỉ nằm trong ứng dụng sẽ bị mất nếu Minis Ultra bị gỡ.</string>
     <string name="backup_no_destination_hint">Chưa đặt đích lưu. Bản sao lưu sẽ nằm trong ứng dụng cho đến khi bạn lưu hoặc chia sẻ nó.</string>
     <string name="backup_save_to_device">Lưu vào thiết bị…</string>
     <string name="backup_share_package">Chia sẻ…</string>
@@ -1830,12 +1830,12 @@
     <string name="backup_notif_channel">Sao lưu</string>
     <string name="oauth_wait_notif_channel">Đăng nhập</string>
     <string name="oauth_wait_notif_title">Đang chờ đăng nhập…</string>
-    <string name="oauth_wait_notif_text">Hãy hoàn tất đăng nhập trong trình duyệt rồi quay lại Minis.</string>
+    <string name="oauth_wait_notif_text">Hãy hoàn tất đăng nhập trong trình duyệt rồi quay lại Minis Ultra.</string>
     <string name="backup_notif_running_title">Đang sao lưu…</string>
     <string name="backup_notif_running_text">Đang chuẩn bị…</string>
     <string name="backup_notif_done_title">Sao lưu hoàn tất</string>
     <string name="backup_notif_done_text">Bản sao lưu của bạn đã được gửi đến đích lưu.</string>
-    <string name="backup_notif_local_pending">Chỉ được giữ trong Minis. Hãy mở ứng dụng để lưu vào thiết bị hoặc chia sẻ.</string>
+    <string name="backup_notif_local_pending">Chỉ được giữ trong Minis Ultra. Hãy mở ứng dụng để lưu vào thiết bị hoặc chia sẻ.</string>
     <string name="backup_notif_issues_title">Sao lưu hoàn tất nhưng có sự cố</string>
     <string name="backup_notif_failed_title">Sao lưu không thành công</string>
     <string name="backup_notif_stopped_title">Đã dừng sao lưu</string>
@@ -2039,7 +2039,7 @@
     <string name="memory_toggle_on_notice">Đã bật bộ nhớ cho cuộc trò chuyện này: bộ nhớ được đọc và có thể được ghi.</string>
     <string name="memory_toggle_off_notice">Đã tắt bộ nhớ cho cuộc trò chuyện này: bộ nhớ không còn được đọc hay ghi.</string>
     <string name="appearance_section_context">Ngữ cảnh</string>
-    <string name="appearance_auto_compact_footer">Khi cuộc trò chuyện gần chạm giới hạn ngữ cảnh của mô hình, nén các tin nhắn cũ thành bản tóm tắt và gửi mà không hỏi. Mặc định tắt: Minis sẽ hỏi trước. Nút \"%1$s\" sẽ bật tùy chọn này.</string>
+    <string name="appearance_auto_compact_footer">Khi cuộc trò chuyện gần chạm giới hạn ngữ cảnh của mô hình, nén các tin nhắn cũ thành bản tóm tắt và gửi mà không hỏi. Mặc định tắt: Minis Ultra sẽ hỏi trước. Nút \"%1$s\" sẽ bật tùy chọn này.</string>
     <string name="slash_thinking_subtitle">Suy nghĩ %1$s — nhấn để chuyển đổi</string>
     <string name="slash_thinking_unsupported">Mô hình hiện tại không hỗ trợ</string>
     <string name="slash_clear_subtitle">Xóa tất cả tin nhắn trong phiên này</string>
@@ -2087,9 +2087,9 @@
     <!-- [T-android-voice-panel] Inline voice input panel (mirrors iOS InlineVoiceInputView) -->
     <string name="voice_panel_collapse">Thu gọn bảng giọng nói</string>
     <string name="voice_panel_no_engine_title">Không có tính năng nhận dạng giọng nói</string>
-    <string name="voice_panel_no_engine_body">Nhập bằng giọng nói cần một công cụ nhận dạng. Hãy bật dịch vụ giọng nói của thiết bị hoặc cấu hình nhà cung cấp chuyển giọng nói thành văn bản trong Minis.</string>
+    <string name="voice_panel_no_engine_body">Nhập bằng giọng nói cần một công cụ nhận dạng. Hãy bật dịch vụ giọng nói của thiết bị hoặc cấu hình nhà cung cấp chuyển giọng nói thành văn bản trong Minis Ultra.</string>
     <string name="voice_panel_no_engine_open_system">Cài đặt thiết bị</string>
-    <string name="voice_panel_no_engine_open_providers">Nhà cung cấp trong Minis</string>
+    <string name="voice_panel_no_engine_open_providers">Nhà cung cấp trong Minis Ultra</string>
     <string name="voice_panel_expand">Mở rộng bảng giọng nói</string>
     <string name="voice_panel_language">Ngôn ngữ nhận dạng</string>
     <string name="voice_panel_tap_to_speak">Nhấn để nói</string>
@@ -2161,34 +2161,34 @@
     <string name="system_permissions_title">Quyền hệ thống</string>
     <string name="system_permissions_subtitle">Các quyền cấp hệ điều hành được cấp trong Cài đặt hệ thống</string>
     <string name="system_permissions_section_a11y">Trợ năng</string>
-    <string name="system_permissions_a11y_row">Dịch vụ trợ năng Minis</string>
+    <string name="system_permissions_a11y_row">Dịch vụ trợ năng Minis Ultra</string>
     <string name="system_permissions_a11y_enabled">Đã bật — android-a11y-cli đã sẵn sàng</string>
     <string name="system_permissions_a11y_disabled">Đã tắt — nhấn để bật trong Cài đặt hệ thống</string>
-    <string name="system_permissions_a11y_footer">Cần cho android-a11y-cli để đọc cây giao diện, thực hiện cử chỉ và theo dõi sự kiện. Nếu không có quyền này, tác nhân không thể điều khiển các ứng dụng khác. Hãy bật công tắc bên dưới Minis ở màn hình tiếp theo.</string>
+    <string name="system_permissions_a11y_footer">Cần cho android-a11y-cli để đọc cây giao diện, thực hiện cử chỉ và theo dõi sự kiện. Nếu không có quyền này, tác nhân không thể điều khiển các ứng dụng khác. Hãy bật công tắc bên dưới Minis Ultra ở màn hình tiếp theo.</string>
     <string name="system_permissions_a11y_oem_header">Dịch vụ liên tục bị dừng?</string>
     <string name="system_permissions_a11y_oem_footer">%1$s có thể hiển thị \"dịch vụ này đã gặp lỗi\" và dừng dịch vụ trợ năng trong nền. Hãy thêm vào danh sách cho phép tự khởi động và gỡ hạn chế pin để dịch vụ luôn được kết nối.</string>
     <string name="system_permissions_a11y_oem_autostart">Thêm vào danh sách cho phép tự khởi động</string>
-    <string name="system_permissions_a11y_oem_autostart_sub">Mở trình quản lý tự khởi động và bật Minis</string>
+    <string name="system_permissions_a11y_oem_autostart_sub">Mở trình quản lý tự khởi động và bật Minis Ultra</string>
     <string name="system_permissions_a11y_oem_battery">Gỡ hạn chế chạy nền / pin</string>
     <string name="system_permissions_a11y_oem_battery_sub">Đặt mức sử dụng pin thành \"Không hạn chế\"</string>
     <string name="system_permissions_a11y_restricted_header">Công tắc bị làm mờ? (\"Cài đặt bị hạn chế\")</string>
-    <string name="system_permissions_a11y_restricted_footer">Android chặn công tắc trợ năng đối với các ứng dụng được cài từ tệp APK đã tải xuống. Đây là chính sách bảo mật của hệ điều hành, không phải lỗi của Minis — bản cài đặt của bạn không có vấn đề gì. Việc cho phép cài đặt bị hạn chế chỉ kích hoạt lại công tắc; tự nó không cấp quyền gì, và bạn vẫn là người quyết định có bật dịch vụ hay không.</string>
+    <string name="system_permissions_a11y_restricted_footer">Android chặn công tắc trợ năng đối với các ứng dụng được cài từ tệp APK đã tải xuống. Đây là chính sách bảo mật của hệ điều hành, không phải lỗi của Minis Ultra — bản cài đặt của bạn không có vấn đề gì. Việc cho phép cài đặt bị hạn chế chỉ kích hoạt lại công tắc; tự nó không cấp quyền gì, và bạn vẫn là người quyết định có bật dịch vụ hay không.</string>
     <string name="system_permissions_a11y_restricted_manual">Cho phép cài đặt bị hạn chế</string>
-    <string name="system_permissions_a11y_restricted_manual_steps">Trước tiên hãy thử bật Minis trong mục Trợ năng. Nếu Android chặn, hãy tìm \"Cho phép cài đặt bị hạn chế\" trên lời nhắc đó. Nếu không, hãy tìm mục này trên trang thông tin của ứng dụng: nó có thể nằm trong menu ⋮ hoặc ở phía dưới trang.</string>
+    <string name="system_permissions_a11y_restricted_manual_steps">Trước tiên hãy thử bật Minis Ultra trong mục Trợ năng. Nếu Android chặn, hãy tìm \"Cho phép cài đặt bị hạn chế\" trên lời nhắc đó. Nếu không, hãy tìm mục này trên trang thông tin của ứng dụng: nó có thể nằm trong menu ⋮ hoặc ở phía dưới trang.</string>
     <string name="system_permissions_a11y_restricted_manual_open">Mở trang thông tin của ứng dụng này</string>
     <string name="system_permissions_a11y_restricted_shizuku">Cho phép cài đặt bị hạn chế qua Shizuku</string>
-    <string name="system_permissions_a11y_restricted_shizuku_sub">Một lần nhấn — xóa cờ mà không cần rời Minis</string>
+    <string name="system_permissions_a11y_restricted_shizuku_sub">Một lần nhấn — xóa cờ mà không cần rời Minis Ultra</string>
     <string name="system_permissions_a11y_restricted_working">Đang cho phép…</string>
     <string name="system_permissions_a11y_restricted_failed">Không thành công — hãy làm theo các bước thủ công bên dưới</string>
-    <string name="system_permissions_a11y_restricted_possible">Nếu công tắc Minis bị làm mờ, có thể Android đang chặn vì bản này được cài từ tệp APK đã tải xuống. Nếu vẫn bật được công tắc, bạn có thể bỏ qua thông báo này.</string>
-    <string name="system_permissions_a11y_restricted_already">Đã cho phép rồi? Hãy bật Minis trong Cài đặt → Trợ năng. Thông báo này sẽ biến mất khi dịch vụ được bật.</string>
-    <string name="a11y_service_label">Trợ năng Minis</string>
-    <string name="a11y_service_description">Cho phép Minis đọc cấu trúc giao diện trên màn hình, thực hiện thao tác nhấn và cử chỉ, đồng thời nhận sự kiện hệ thống thay cho các tác nhân gọi android-a11y-cli.</string>
-    <string name="a11y_service_summary">Nền tảng tự động hóa tầng giao diện cho Minis</string>
+    <string name="system_permissions_a11y_restricted_possible">Nếu công tắc Minis Ultra bị làm mờ, có thể Android đang chặn vì bản này được cài từ tệp APK đã tải xuống. Nếu vẫn bật được công tắc, bạn có thể bỏ qua thông báo này.</string>
+    <string name="system_permissions_a11y_restricted_already">Đã cho phép rồi? Hãy bật Minis Ultra trong Cài đặt → Trợ năng. Thông báo này sẽ biến mất khi dịch vụ được bật.</string>
+    <string name="a11y_service_label">Trợ năng Minis Ultra</string>
+    <string name="a11y_service_description">Cho phép Minis Ultra đọc cấu trúc giao diện trên màn hình, thực hiện thao tác nhấn và cử chỉ, đồng thời nhận sự kiện hệ thống thay cho các tác nhân gọi android-a11y-cli.</string>
+    <string name="a11y_service_summary">Nền tảng tự động hóa tầng giao diện cho Minis Ultra</string>
     <string name="back">Quay lại</string>
 
     <!-- Welcome / onboarding (T332) -->
-    <string name="sessionlist_welcome_title">Chào mừng đến với Minis</string>
+    <string name="sessionlist_welcome_title">Chào mừng đến với Minis Ultra</string>
     <string name="sessionlist_welcome_subtitle">Tác nhân trên thiết bị đầu tiên của bạn sắp sẵn sàng.</string>
     <string name="sessionlist_welcome_step1_title">Thêm nhà cung cấp</string>
     <string name="sessionlist_welcome_step1_subtitle">Cấu hình API Key hoặc đăng nhập bằng OAuth</string>
@@ -2202,7 +2202,7 @@
     <string name="sessionlist_welcome_step_done">Xong</string>
 
     <!-- T-pwa-1: WebApp shortcut foundation (renamed from PWA) -->
-    <string name="webapp_activity_label">Minis WebApp</string>
+    <string name="webapp_activity_label">Minis Ultra WebApp</string>
     <string name="webapp_source_missing">Tệp nguồn không còn tồn tại.</string>
     <string name="webapp_external_nav_blocked">Đã chặn điều hướng ra bên ngoài.</string>
     <string name="webapp_pin_unsupported">Trình khởi chạy này không hỗ trợ ghim lối tắt.</string>
@@ -2219,7 +2219,7 @@
     <string name="attachment_file_missing">Tệp này không còn tồn tại.</string>
     <string name="attachment_image_original_missing">Bản gốc không còn nữa. Đây là bản thu nhỏ đã gửi cho mô hình.</string>
     <string name="webapp_source_missing_body">Tệp của lối tắt này đã bị di chuyển hoặc xóa.</string>
-    <string name="webapp_open_in_minis">Mở trong Minis</string>
+    <string name="webapp_open_in_minis">Mở trong Minis Ultra</string>
     <!-- T-pwa-preview-polish: floating toolbar -->
     <string name="webapp_action_close">Đóng</string>
     <string name="webapp_action_fullscreen">Vào chế độ toàn màn hình</string>
@@ -2257,12 +2257,12 @@
     <string name="update_error_open_releases">Mở GitHub Releases</string>
     <!-- T-android-crash-freq-share -->
     <string name="crash_freq_dialog_title">Phát hiện nhiều lần gặp sự cố</string>
-    <string name="crash_freq_dialog_message">Minis đã gặp sự cố nhiều lần trong một giờ qua. Chia sẻ nhật ký sự cố để giúp khắc phục vấn đề?</string>
+    <string name="crash_freq_dialog_message">Minis Ultra đã gặp sự cố nhiều lần trong một giờ qua. Chia sẻ nhật ký sự cố để giúp khắc phục vấn đề?</string>
     <string name="crash_freq_dialog_share">Chia sẻ nhật ký</string>
     <string name="crash_freq_dialog_dismiss">Để sau</string>
-    <string name="crash_safe_mode_restart_needed">Minis cần khởi động lại để hoàn tất việc khôi phục. Vui lòng nhấn lại vào biểu tượng ứng dụng.</string>
-    <string name="crash_freq_email_subject">Báo cáo sự cố Minis %1$s</string>
-    <string name="crash_freq_email_body">Tệp zip nhật ký sự cố được đính kèm. Bên trong có mẫu thiết bị, phiên bản Minis và dấu thời gian.</string>
+    <string name="crash_safe_mode_restart_needed">Minis Ultra cần khởi động lại để hoàn tất việc khôi phục. Vui lòng nhấn lại vào biểu tượng ứng dụng.</string>
+    <string name="crash_freq_email_subject">Báo cáo sự cố Minis Ultra %1$s</string>
+    <string name="crash_freq_email_body">Tệp zip nhật ký sự cố được đính kèm. Bên trong có mẫu thiết bị, phiên bản Minis Ultra và dấu thời gian.</string>
     <string name="crash_freq_share_chooser">Gửi nhật ký sự cố</string>
     <string name="crash_freq_pick_files_title">Phát hiện nhiều sự cố gần đây — chia sẻ các nhật ký bên dưới với nhà phát triển?</string>
     <string name="crash_freq_pick_continue">Tiếp tục</string>
@@ -2386,7 +2386,7 @@
     <string name="voice_bare_link">liên kết</string>
     <!-- [T-android-voice-correction] Consent + correction UI -->
     <string name="voice_correction_consent_title">Cải thiện việc sửa lỗi giọng nói?</string>
-    <string name="voice_correction_consent_body">Minis có thể lưu các chỗ bạn sửa trong bản chép lời (cặp bản gốc → bản đã sửa) và các chỉnh sửa của AI mà bạn chấp nhận vào cơ sở dữ liệu cục bộ trên thiết bị để việc sửa lỗi giọng nói sau này thông minh hơn. Không có gì được tải lên. Bạn có thể thay đổi lựa chọn này hoặc xóa dữ liệu bất cứ lúc nào trong Cài đặt.</string>
+    <string name="voice_correction_consent_body">Minis Ultra có thể lưu các chỗ bạn sửa trong bản chép lời (cặp bản gốc → bản đã sửa) và các chỉnh sửa của AI mà bạn chấp nhận vào cơ sở dữ liệu cục bộ trên thiết bị để việc sửa lỗi giọng nói sau này thông minh hơn. Không có gì được tải lên. Bạn có thể thay đổi lựa chọn này hoặc xóa dữ liệu bất cứ lúc nào trong Cài đặt.</string>
     <string name="voice_correction_consent_enable">Bật</string>
     <string name="voice_correction_consent_not_now">Để sau</string>
     <string name="voice_correction_button_a11y">Sửa bản chép lời bằng AI</string>
@@ -2416,7 +2416,7 @@
     <string name="voice_provider_system">Hệ thống</string>
     <string name="add_provider_subtitle_kimi">Kimi Coding Plan — đăng nhập bằng tài khoản Kimi của bạn</string>
     <string name="kimi_login_title">Đăng nhập bằng Kimi Code</string>
-    <string name="kimi_login_instructions">Mở trang xác minh và nhập mã này để cấp quyền cho Minis:</string>
+    <string name="kimi_login_instructions">Mở trang xác minh và nhập mã này để cấp quyền cho Minis Ultra:</string>
     <string name="kimi_login_copy_code">Sao chép mã</string>
     <string name="kimi_login_open_verification">Mở trang xác minh</string>
     <string name="kimi_login_waiting">Đang chờ cấp quyền…</string>
@@ -2443,7 +2443,7 @@
     <string name="selection_copy_as_markdown">Sao chép dạng Markdown</string>
     <string name="selection_copy_as_rich_text">Sao chép dạng văn bản định dạng</string>
     <string name="selection_copy_as_plain_text">Sao chép dạng văn bản thuần</string>
-    <string name="chat_input_placeholder_hint_5">Minis có thể đặt phím Return để gửi hoặc xuống dòng</string>
+    <string name="chat_input_placeholder_hint_5">Minis Ultra có thể đặt phím Return để gửi hoặc xuống dòng</string>
     <!-- [T-android-context-usage-hint] Composer line after a reply: "Context 70% used · 124k / 200k".
          %1$s is the percentage, %2$s the used/window pair; both are highlighted by the renderer.
          Translations may reorder the two placeholders. -->
@@ -2635,12 +2635,12 @@
     <string name="copilot_login_title">Đăng nhập bằng GitHub</string>
     <string name="copilot_login_instructions">Mở trang xác minh và nhập mã này để liên kết tài khoản GitHub của bạn:</string>
     <string name="copilot_disclaimer_title">Thông báo về quyền truy cập không chính thức</string>
-    <string name="copilot_disclaimer_p1">Phương thức đăng nhập này không được ủy quyền chính thức. Minis không liên kết với GitHub, không được GitHub chứng thực hay hỗ trợ, và tích hợp này chưa được GitHub xem xét hay phê duyệt.</string>
-    <string name="copilot_disclaimer_p2">Việc ủy quyền được thực hiện bằng danh tính ứng dụng khách cấp cho một công cụ phát triển của bên thứ ba chứ không phải cho Minis, và dựa trên các giao diện dịch vụ không được công bố cho mục đích này.</string>
+    <string name="copilot_disclaimer_p1">Phương thức đăng nhập này không được ủy quyền chính thức. Minis Ultra không liên kết với GitHub, không được GitHub chứng thực hay hỗ trợ, và tích hợp này chưa được GitHub xem xét hay phê duyệt.</string>
+    <string name="copilot_disclaimer_p2">Việc ủy quyền được thực hiện bằng danh tính ứng dụng khách cấp cho một công cụ phát triển của bên thứ ba chứ không phải cho Minis Ultra, và dựa trên các giao diện dịch vụ không được công bố cho mục đích này.</string>
     <string name="copilot_disclaimer_p3">Quyền truy cập có thể bị thu hồi mà không báo trước. Nhà cung cấp có thể thay đổi hoặc ngừng các giao diện này bất cứ lúc nào, khiến yêu cầu không thành công hoặc tính năng này ngừng hoạt động hoàn toàn.</string>
-    <string name="copilot_disclaimer_p4">Việc sử dụng có thể vi phạm điều khoản dịch vụ của nhà cung cấp và có thể dẫn đến việc bị giới hạn tốc độ, tạm ngưng hoặc chấm dứt vĩnh viễn quyền sử dụng Copilot hay tài khoản GitHub của bạn. Mọi hậu quả như vậy áp dụng cho tài khoản của bạn và Minis không thể đảo ngược.</string>
+    <string name="copilot_disclaimer_p4">Việc sử dụng có thể vi phạm điều khoản dịch vụ của nhà cung cấp và có thể dẫn đến việc bị giới hạn tốc độ, tạm ngưng hoặc chấm dứt vĩnh viễn quyền sử dụng Copilot hay tài khoản GitHub của bạn. Mọi hậu quả như vậy áp dụng cho tài khoản của bạn và Minis Ultra không thể đảo ngược.</string>
     <string name="copilot_disclaimer_p5">Chúng tôi đặc biệt khuyến cáo không dùng tài khoản tổ chức, doanh nghiệp hoặc tài khoản sản xuất. Vui lòng đăng nhập bằng một tài khoản cá nhân mà bạn sẵn sàng chấp nhận mất.</string>
-    <string name="copilot_disclaimer_p6">Token truy cập của bạn được giữ trong bộ lưu trữ mã hóa của thiết bị này và chỉ được truyền đến nhà cung cấp. Minis không thu thập token và không chuyển nó qua bất kỳ máy chủ nào do chúng tôi vận hành. Bản sao lưu do bạn tự xuất có thể chứa token này.</string>
+    <string name="copilot_disclaimer_p6">Token truy cập của bạn được giữ trong bộ lưu trữ mã hóa của thiết bị này và chỉ được truyền đến nhà cung cấp. Minis Ultra không thu thập token và không chuyển nó qua bất kỳ máy chủ nào do chúng tôi vận hành. Bản sao lưu do bạn tự xuất có thể chứa token này.</string>
     <string name="copilot_disclaimer_p7">Tính năng này được cung cấp “nguyên trạng”, không có bất kỳ bảo đảm nào. Khi tiếp tục, bạn xác nhận rằng mình đã đọc thông báo này và hoàn toàn tự quyết định chấp nhận các rủi ro này.</string>
     <string name="copilot_disclaimer_accept">Tôi đã đọc và chấp nhận các điều khoản này</string>
     <string name="copilot_disclaimer_cancel">Hủy</string>
@@ -2747,12 +2747,12 @@
     <string name="quota_unsupported_unknown_endpoint">Không thể tra cứu số dư cho điểm cuối này.</string>
     <string name="quota_unsupported_type">Chưa hỗ trợ tra cứu số dư cho nhà cung cấp này.</string>
     <string name="quota_unsupported_passive">Nhà cung cấp này chỉ báo hạn mức kèm theo câu trả lời; việc hiển thị chưa được hỗ trợ.</string>
-    <string name="quota_unsupported_probe_failed">Điểm cuối này không phản hồi yêu cầu tra cứu số dư. Minis sẽ kiểm tra lại vào ngày mai, hoặc nhấn làm mới để kiểm tra ngay.</string>
+    <string name="quota_unsupported_probe_failed">Điểm cuối này không phản hồi yêu cầu tra cứu số dư. Minis Ultra sẽ kiểm tra lại vào ngày mai, hoặc nhấn làm mới để kiểm tra ngay.</string>
     <string name="quota_error_unauthorized">API Key đã bị từ chối. Hãy cập nhật khóa để xem số dư.</string>
     <string name="quota_error_forbidden">Khóa này không được phép đọc số dư.</string>
     <string name="quota_error_not_found">Điểm cuối này không hỗ trợ tra cứu số dư.</string>
-    <string name="quota_error_rate_limited">Nhà cung cấp đang giới hạn tốc độ tra cứu số dư. Minis sẽ thử lại sau.</string>
-    <string name="quota_error_server">Máy chủ của nhà cung cấp trả về lỗi. Minis sẽ thử lại sau.</string>
+    <string name="quota_error_rate_limited">Nhà cung cấp đang giới hạn tốc độ tra cứu số dư. Minis Ultra sẽ thử lại sau.</string>
+    <string name="quota_error_server">Máy chủ của nhà cung cấp trả về lỗi. Minis Ultra sẽ thử lại sau.</string>
     <string name="quota_error_network">Không thể kết nối với nhà cung cấp.</string>
     <string name="quota_error_bad_response">Nhà cung cấp trả về phản hồi không mong đợi.</string>
     <string name="quota_error_missing_credential">Hãy thêm API Key để xem số dư.</string>
@@ -2794,7 +2794,7 @@
     <string name="quota_source_derived">Ước tính</string>
     <string name="quota_balance_short">Số dư %1$s</string>
     <string name="quota_account_short">Tài khoản %1$s</string>
-    <string name="quota_sheet_footer">Số liệu do nhà cung cấp đưa ra. Số token do Minis tự đếm không được tính vào.</string>
+    <string name="quota_sheet_footer">Số liệu do nhà cung cấp đưa ra. Số token do Minis Ultra tự đếm không được tính vào.</string>
     <string name="quota_done">Xong</string>
     <string name="quota_account_header">Tài khoản</string>
     <string name="quota_last_checked">Lần kiểm tra gần nhất</string>
@@ -2869,7 +2869,7 @@
     <string name="user_ask_seconds_left">Còn %1$d giây</string>
     <string name="user_ask_selected">Đã chọn: %1$s</string>
     <string name="user_ask_answered_with">Đã trả lời: %1$s</string>
-    <string name="user_ask_left_to_minis">Để Minis quyết định</string>
+    <string name="user_ask_left_to_minis">Để Minis Ultra quyết định</string>
     <string name="user_ask_allowed_once">Đã cho phép một lần</string>
     <string name="user_ask_cancelled">Đã hủy</string>
     <string name="user_ask_timed_out">Đã hết thời gian</string>
@@ -2898,12 +2898,12 @@
     <string name="user_ask_notify_no_permission">Quyền thông báo đang tắt nên không thể đăng gì.</string>
     <string name="user_ask_notify_open_settings">Mở Cài đặt hệ thống</string>
     <string name="notif_permission_title">Thông báo đang tắt</string>
-    <string name="notif_permission_message">Minis cần quyền thông báo để gửi thông báo. Hãy mở Cài đặt để cho phép.</string>
+    <string name="notif_permission_message">Minis Ultra cần quyền thông báo để gửi thông báo. Hãy mở Cài đặt để cho phép.</string>
     <string name="user_ask_notif_high_risk">Cần bạn phê duyệt · Rủi ro cao</string>
     <string name="user_ask_notif_open_app">Mở ứng dụng</string>
     <string name="user_ask_notif_hidden_body">Có một câu hỏi đang chờ bạn trả lời</string>
     <string name="user_ask_notif_channel_name">Câu hỏi dành cho bạn</string>
-    <string name="user_ask_notif_channel_description">Các câu hỏi trợ lý đặt ra khi Minis chạy nền, có thể trả lời ngay từ thông báo</string>
+    <string name="user_ask_notif_channel_description">Các câu hỏi trợ lý đặt ra khi Minis Ultra chạy nền, có thể trả lời ngay từ thông báo</string>
     <!-- [ISS-036, T-provider-live-check] A running task checks its provider before every request -->
     <string name="provider_live_check_removed">Nhà cung cấp đã bị gỡ</string>
     <string name="provider_live_check_disabled">Nhà cung cấp đã bị tắt</string>
@@ -2952,7 +2952,7 @@
     <string name="mcp_form_auth_none">Không có</string>
     <string name="mcp_form_auth_browser">Đăng nhập bằng trình duyệt</string>
     <string name="mcp_form_auth_manual">OAuth (Client ID + Secret)</string>
-    <string name="mcp_signin_intro">Minis sẽ tự động tìm trang đăng nhập của dịch vụ này. Không cần Client ID.</string>
+    <string name="mcp_signin_intro">Minis Ultra sẽ tự động tìm trang đăng nhập của dịch vụ này. Không cần Client ID.</string>
     <string name="mcp_signin_signed_in">Đã đăng nhập</string>
     <string name="mcp_signin_expired">Phiên đăng nhập đã hết hạn</string>
     <string name="mcp_signin_not_signed_in">Chưa đăng nhập</string>
@@ -2960,7 +2960,7 @@
     <string name="mcp_signin_sign_in_again">Đăng nhập lại</string>
     <string name="mcp_signin_reset">Đặt lại đăng nhập…</string>
     <string name="mcp_signin_reset_title">Đặt lại đăng nhập cho dịch vụ này?</string>
-    <string name="mcp_signin_reset_message">Bạn sẽ bị đăng xuất và Minis sẽ quên thông tin đăng ký với dịch vụ. Lần đăng nhập tiếp theo sẽ đăng ký lại.</string>
+    <string name="mcp_signin_reset_message">Bạn sẽ bị đăng xuất và Minis Ultra sẽ quên thông tin đăng ký với dịch vụ. Lần đăng nhập tiếp theo sẽ đăng ký lại.</string>
     <string name="mcp_signin_reset_confirm">Đặt lại</string>
     <string name="mcp_signin_phase_discovering">Đang tìm trang đăng nhập…</string>
     <string name="mcp_signin_phase_registering_again">Dịch vụ không còn nhận ra ứng dụng này. Đang đăng ký lại…</string>
@@ -3031,10 +3031,10 @@
     <!-- [FEAT-261115-06] Usage statistics: the first-launch notice and Settings > Privacy.
          Shown only in builds configured for statistics. Wording: privacy draft, sections 3 and 4. -->
     <string name="stats_notice_title">Về thống kê sử dụng ẩn danh</string>
-    <string name="stats_notice_body">Để không ngừng cải thiện trải nghiệm và độ ổn định của Minis, các bản dựng chính thức thu thập một lượng nhỏ dữ liệu sử dụng ẩn danh: số lần khởi chạy và thời gian sử dụng ước chừng, số lượng ước chừng các cuộc trò chuyện mới và đang hoạt động, số lượt trò chuyện, số lần gặp sự cố, cùng phiên bản ứng dụng và hệ điều hành, ngôn ngữ và quốc gia hoặc khu vực. Chúng tôi không bao giờ thu thập cuộc trò chuyện, tệp, khóa hay địa chỉ IP của bạn. Bạn có thể xem, điều chỉnh hoặc tắt tính năng này bất cứ lúc nào trong Cài đặt → Quyền riêng tư → Thống kê sử dụng ẩn danh.</string>
-    <string name="stats_notice_body_consent">Để không ngừng cải thiện trải nghiệm và độ ổn định của Minis, chúng tôi mong muốn các bản dựng chính thức gửi một lượng nhỏ dữ liệu sử dụng ẩn danh: số lần khởi chạy và thời gian sử dụng ước chừng, số lượng ước chừng các cuộc trò chuyện mới và đang hoạt động, số lượt trò chuyện, số lần gặp sự cố, cùng phiên bản ứng dụng và hệ điều hành, ngôn ngữ và quốc gia hoặc khu vực. Chúng tôi không bao giờ thu thập cuộc trò chuyện, tệp, khóa hay địa chỉ IP của bạn. Bạn có thể thay đổi lựa chọn này bất cứ lúc nào trong Cài đặt → Quyền riêng tư → Thống kê sử dụng ẩn danh. Không có gì được gửi đi trước khi bạn lựa chọn.</string>
-    <string name="stats_banner_body">Để không ngừng cải thiện trải nghiệm và độ ổn định của Minis, các bản dựng chính thức thu thập một lượng nhỏ dữ liệu sử dụng ẩn danh, chẳng hạn như số lần khởi chạy, thời gian sử dụng ước chừng và số lần gặp sự cố. Chúng tôi không bao giờ thu thập cuộc trò chuyện, tệp, khóa hay địa chỉ IP của bạn.</string>
-    <string name="stats_banner_body_consent">Để không ngừng cải thiện trải nghiệm và độ ổn định của Minis, chúng tôi mong muốn các bản dựng chính thức gửi một lượng nhỏ dữ liệu sử dụng ẩn danh, chẳng hạn như số lần khởi chạy, thời gian sử dụng ước chừng và số lần gặp sự cố. Không có gì được gửi đi trước khi bạn lựa chọn.</string>
+    <string name="stats_notice_body">Để không ngừng cải thiện trải nghiệm và độ ổn định của Minis Ultra, các bản dựng chính thức thu thập một lượng nhỏ dữ liệu sử dụng ẩn danh: số lần khởi chạy và thời gian sử dụng ước chừng, số lượng ước chừng các cuộc trò chuyện mới và đang hoạt động, số lượt trò chuyện, số lần gặp sự cố, cùng phiên bản ứng dụng và hệ điều hành, ngôn ngữ và quốc gia hoặc khu vực. Chúng tôi không bao giờ thu thập cuộc trò chuyện, tệp, khóa hay địa chỉ IP của bạn. Bạn có thể xem, điều chỉnh hoặc tắt tính năng này bất cứ lúc nào trong Cài đặt → Quyền riêng tư → Thống kê sử dụng ẩn danh.</string>
+    <string name="stats_notice_body_consent">Để không ngừng cải thiện trải nghiệm và độ ổn định của Minis Ultra, chúng tôi mong muốn các bản dựng chính thức gửi một lượng nhỏ dữ liệu sử dụng ẩn danh: số lần khởi chạy và thời gian sử dụng ước chừng, số lượng ước chừng các cuộc trò chuyện mới và đang hoạt động, số lượt trò chuyện, số lần gặp sự cố, cùng phiên bản ứng dụng và hệ điều hành, ngôn ngữ và quốc gia hoặc khu vực. Chúng tôi không bao giờ thu thập cuộc trò chuyện, tệp, khóa hay địa chỉ IP của bạn. Bạn có thể thay đổi lựa chọn này bất cứ lúc nào trong Cài đặt → Quyền riêng tư → Thống kê sử dụng ẩn danh. Không có gì được gửi đi trước khi bạn lựa chọn.</string>
+    <string name="stats_banner_body">Để không ngừng cải thiện trải nghiệm và độ ổn định của Minis Ultra, các bản dựng chính thức thu thập một lượng nhỏ dữ liệu sử dụng ẩn danh, chẳng hạn như số lần khởi chạy, thời gian sử dụng ước chừng và số lần gặp sự cố. Chúng tôi không bao giờ thu thập cuộc trò chuyện, tệp, khóa hay địa chỉ IP của bạn.</string>
+    <string name="stats_banner_body_consent">Để không ngừng cải thiện trải nghiệm và độ ổn định của Minis Ultra, chúng tôi mong muốn các bản dựng chính thức gửi một lượng nhỏ dữ liệu sử dụng ẩn danh, chẳng hạn như số lần khởi chạy, thời gian sử dụng ước chừng và số lần gặp sự cố. Không có gì được gửi đi trước khi bạn lựa chọn.</string>
     <string name="stats_notice_got_it">Đã hiểu</string>
     <string name="stats_notice_go_to_turn_off">Đi tới phần tắt</string>
     <string name="stats_notice_agree">Đồng ý và bật</string>

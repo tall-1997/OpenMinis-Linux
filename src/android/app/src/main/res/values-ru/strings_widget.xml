@@ -15,7 +15,7 @@
     <string name="widget_usage_desc">Расход токенов или баланс провайдера</string>
     <string name="widget_usage_all_providers">Все провайдеры</string>
     <string name="widget_usage_no_balance">Данных о балансе пока нет</string>
-    <string name="widget_usage_no_balance_hint">Выбрать можно только провайдеров, баланс которых Minis уже загрузил. Откройте провайдера в Minis, чтобы загрузить его баланс. Виджет сам никогда не выходит в сеть.</string>
+    <string name="widget_usage_no_balance_hint">Выбрать можно только провайдеров, баланс которых Minis Ultra уже загрузил. Откройте провайдера в Minis Ultra, чтобы загрузить его баланс. Виджет сам никогда не выходит в сеть.</string>
     <string name="widget_usage_items">Показывать</string>
     <!-- [FEAT-WIDGET-V2-ANDROID] Chats widget: content types and scope. -->
     <string name="widget_unfinished">Незавершённые</string>

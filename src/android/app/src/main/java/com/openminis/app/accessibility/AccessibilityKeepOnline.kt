@@ -25,7 +25,7 @@ import kotlinx.coroutines.withContext
 
 /**
  * The "Keep accessibility online" switch, off by default. Turning it on grants
- * Minis WRITE_SECURE_SETTINGS once through Shizuku, so Minis can restore its own
+ * Minis Ultra WRITE_SECURE_SETTINGS once through Shizuku, so Minis Ultra can restore its own
  * accessibility entry later even when Shizuku is gone. Turning it off takes the
  * grant back.
  *
@@ -240,7 +240,7 @@ object AccessibilityKeepOnline {
         return if (at == 0L) null else LastRepair(p.getBoolean(KEY_LAST_RUN_OK, false), at)
     }
 
-    /** One line for a bug report. Facts about Minis only: no other service is named. */
+    /** One line for a bug report. Facts about Minis Ultra only: no other service is named. */
     fun diagnostics(context: Context): String = diagnosticsLine(
         state = AccessibilityStateMonitor.state.value,
         switchOn = _on.value,

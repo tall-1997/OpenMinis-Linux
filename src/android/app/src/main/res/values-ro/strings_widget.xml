@@ -15,7 +15,7 @@
     <string name="widget_usage_desc">Utilizarea tokenurilor sau soldul unui furnizor</string>
     <string name="widget_usage_all_providers">Toți furnizorii</string>
     <string name="widget_usage_no_balance">Încă nu există date despre sold</string>
-    <string name="widget_usage_no_balance_hint">Pot fi aleși doar furnizorii al căror sold a fost deja încărcat de Minis. Deschide un furnizor în Minis pentru a-i încărca soldul. Widgetul nu se conectează niciodată singur.</string>
+    <string name="widget_usage_no_balance_hint">Pot fi aleși doar furnizorii al căror sold a fost deja încărcat de Minis Ultra. Deschide un furnizor în Minis Ultra pentru a-i încărca soldul. Widgetul nu se conectează niciodată singur.</string>
     <string name="widget_usage_items">Elemente de afișat</string>
     <!-- [FEAT-WIDGET-V2-ANDROID] Chats widget: content types and scope. -->
     <string name="widget_unfinished">Neterminate</string>

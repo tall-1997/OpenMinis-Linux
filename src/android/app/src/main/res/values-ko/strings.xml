@@ -254,7 +254,7 @@
     <string name="soul_section_preview">미리보기</string>
     <string name="soul_section_identity">정체성</string>
     <string name="soul_section_personality">성격 프롬프트</string>
-    <string name="soul_personality_footer">SOUL.md의 Markdown 본문으로 편집합니다. 길이 제한은 앱 자체 기준 %1$d토큰입니다(한중일 문자나 전각 문장부호는 하나당 1, 그 밖의 텍스트는 단어 하나당 1). 제한을 넘는 본문은 저장할 수 없고 프롬프트를 만들 때 무시됩니다.</string>
+    <string name="soul_personality_footer">Edited as the Markdown body of SOUL.md. There is no length cap — the model\'s context window is the budget.</string>
     <string name="soul_field_name">이름</string>
     <string name="soul_field_style">스타일</string>
     <string name="soul_field_lang">언어</string>
@@ -294,7 +294,7 @@
     <string name="settings_env_vars">환경 변수</string>
     <string name="settings_env_vars_subtitle">샌드박스에 주입되는 변수</string>
     <string name="settings_section_storage">저장 공간</string>
-    <string name="settings_storage_subtitle">Alpine Linux rootfs를 관리하고 파일을 탐색</string>
+    <string name="settings_storage_subtitle">Ubuntu 24.04 rootfs를 관리하고 파일을 탐색</string>
     <string name="settings_section_permissions">권한</string>
     <string name="settings_permissions_subtitle">프라이버시 관련 기능에 대한 Agent의 접근을 제어</string>
     <string name="settings_section_logs">로그</string>
@@ -552,7 +552,7 @@
     <string name="chat_input_placeholder_hint_4">답변을 길게 누르면 전체를 선택해 복사할 수 있습니다</string>
     <string name="browser_takeover">제어 인계</string>
     <string name="browser_in_control">직접 제어 중</string>
-    <string name="browser_minis_paused">Minis 일시 정지됨</string>
+    <string name="browser_minis_paused">Minis Ultra 일시 정지됨</string>
     <string name="browser_hand_back">제어 반환</string>
     <string name="browser_takeover_pending">이 단계 후 일시 정지…</string>
     <string name="browser_settings_done">완료</string>
@@ -978,7 +978,7 @@
     <string name="rootfs_result_section">결과</string>
     <string name="rootfs_info_section">정보</string>
     <string name="rootfs_about_title">Rootfs에 대하여</string>
-    <string name="rootfs_about_description">rootfs 에는 샌드박스가 사용하는 Alpine Linux 파일시스템이 포함됩니다. 재설정하면 모든 데이터가 삭제되고 초기 상태로 복원됩니다.</string>
+    <string name="rootfs_about_description">rootfs 에는 샌드박스가 사용하는 Ubuntu 24.04 파일시스템이 포함됩니다. 재설정하면 모든 데이터가 삭제되고 초기 상태로 복원됩니다.</string>
     <string name="rootfs_about_operations">재설정: 모두 삭제 | 백업: /root 저장 | 복원: 저장된 데이터 복원</string>
     <string name="rootfs_reset_confirm_title">Rootfs를 초기화하시겠습니까?</string>
     <string name="rootfs_reset_confirm_message">rootfs 전체가 삭제됩니다. 모든 데이터가 손실됩니다.</string>
@@ -2030,7 +2030,7 @@
     <string name="a11y_restart_row">접근성 서비스 다시 시작</string>
     <string name="a11y_restart_row_sub">Android에는 Minis가 켜져 있는 것으로 표시되지만 실행되고 있지 않습니다</string>
     <string name="a11y_restart_failed">다시 시작하지 못했습니다. 설정에서 Minis를 껐다가 다시 켜세요</string>
-    <string name="a11y_restart_footer">Shizuku가 Minis 항목을 제거했다가 다시 추가하여 Android가 서비스를 다시 시작하게 합니다. 다른 접근성 서비스는 변경되지 않습니다.</string>
+    <string name="a11y_restart_footer">Shizuku가 Minis Ultra 항목을 제거했다가 다시 추가하여 Android가 서비스를 다시 시작하게 합니다. 다른 접근성 서비스는 변경되지 않습니다.</string>
     <string name="a11y_restart_footer_direct">Minis가 허용하신 권한으로 자신의 항목을 제거했다가 다시 추가하여 Android가 서비스를 다시 시작하게 합니다. 다른 접근성 서비스는 변경되지 않습니다.</string>
     <string name="a11y_keep_online_title">접근성 유지</string>
     <string name="a11y_keep_online_state_on">켜짐</string>
@@ -2285,7 +2285,7 @@
     <string name="voice_panel_clear_all">모두 지우기</string>
     <string name="system_permissions_a11y_restricted_manual_steps">먼저 접근성에서 Minis를 켜 보세요. Android가 차단하면 해당 안내창에서 \"제한된 설정 허용\"을 찾으세요. 없다면 이 앱의 정보 페이지에서 찾을 수 있으며, ⋮ 메뉴 아래나 페이지 하단에 있을 수 있습니다.</string>
     <string name="system_permissions_a11y_restricted_manual_open">이 앱의 정보 페이지를 엽니다</string>
-    <string name="system_permissions_a11y_restricted_possible">Minis 토글이 회색으로 비활성화되어 있다면, 이 사본이 다운로드한 APK 파일로 설치되어 Android가 차단하고 있을 수 있습니다. 켤 수 있다면 무시해도 됩니다.</string>
+    <string name="system_permissions_a11y_restricted_possible">Minis Ultra 토글이 회색으로 비활성화되어 있다면, 이 사본이 다운로드한 APK 파일로 설치되어 Android가 차단하고 있을 수 있습니다. 켤 수 있다면 무시해도 됩니다.</string>
     <string name="system_permissions_a11y_restricted_already">이미 허용하셨나요? 설정 → 접근성에서 Minis를 켜세요. 서비스가 켜지면 이 안내는 사라집니다.</string>
     <string name="sessionlist_welcome_restore_backup">백업이 있나요? 백업에서 복원하기</string>
     <string name="image_input_rejected_hint">요청에 이미지 %1$d개가 포함되었는데 이 모델은 이미지 입력을 지원하지 않을 수 있습니다. 비전을 지원하는 모델을 사용하거나 모델 세부 정보에서 “이미지 입력”을 끄세요.</string>
@@ -2556,7 +2556,7 @@
     <string name="quota_source_derived">추정치</string>
     <string name="quota_balance_short">잔액 %1$s</string>
     <string name="quota_account_short">계정 %1$s</string>
-    <string name="quota_sheet_footer">수치는 제공자가 보고한 값입니다. Minis 자체 토큰 집계는 포함되지 않습니다.</string>
+    <string name="quota_sheet_footer">수치는 제공자가 보고한 값입니다. Minis Ultra 자체 토큰 집계는 포함되지 않습니다.</string>
     <string name="quota_account_header">계정</string>
     <string name="quota_last_checked">마지막 확인</string>
     <string name="quota_scope_assumed">제공자가 적용 범위를 밝히지 않아 계정 공유로 처리했습니다.</string>

@@ -12,7 +12,7 @@ import kotlinx.coroutines.flow.flow
  * It replaces `sample(periodMs)` on the chat screen's two streaming
  * collectors. `sample` is driven by a fixed-period ticker that keeps firing
  * whether or not a value arrived: with a chat merely open - nothing
- * streaming, and with Minis in the background too, since a LaunchedEffect
+ * streaming, and with Minis Ultra in the background too, since a LaunchedEffect
  * outlives a stopped activity - the 80 ms and 120 ms tickers woke the main
  * thread about 21 times a second for nothing. Measured on a Pixel 4a (debug
  * build): 10 % of a core with an idle chat on screen and 12 % with it in the

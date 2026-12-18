@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="filebrowser_delete_mount_point_refused">„%1$s” este un dosar pe care Minis îl montează aici, așa că nu poate fi șters din browserul de fișiere. Nu s-a șters nimic. Pentru a elimina un dosar extern, folosește Setări › Montează dosare externe.</string>
+    <string name="filebrowser_delete_mount_point_refused">„%1$s” este un dosar pe care Minis Ultra îl montează aici, așa că nu poate fi șters din browserul de fișiere. Nu s-a șters nimic. Pentru a elimina un dosar extern, folosește Setări › Montează dosare externe.</string>
 </resources>

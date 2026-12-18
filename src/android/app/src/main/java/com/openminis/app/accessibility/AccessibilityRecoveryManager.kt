@@ -156,7 +156,7 @@ object AccessibilityRecoveryManager {
     private const val KEY_USER_DISABLED = "user_disabled"
 
     /**
-     * True when the user switched the service off themselves. Minis then stops
+     * True when the user switched the service off themselves. Minis Ultra then stops
      * offering to repair it: the service stays off until they turn it back on,
      * and [MinisAccessibilityService.onServiceConnected] clears this when they
      * do, by whichever route.
@@ -626,7 +626,7 @@ object AccessibilityRecoveryManager {
     fun failureMessage(check: GrantCheck, restricted: Boolean): String = when {
         check == GrantCheck.STUCK ->
             "The accessibility service is enabled, but Android is not running it. " +
-                "Turn Minis off and on again under Settings → Accessibility. With " +
+                "Turn Minis Ultra off and on again under Settings → Accessibility. With " +
                 "Shizuku, Settings → Permissions → System Permissions can restart it. " +
                 "Some phones also need autostart allowed and no battery restriction."
         check == GrantCheck.REPAIR_PENDING ->
@@ -637,19 +637,19 @@ object AccessibilityRecoveryManager {
                 "(\"Restricted setting\" — applies to apps installed from a " +
                 "downloaded APK). Allow it from Android's prompt, or find \"Allow " +
                 "restricted settings\" on the app info page (it may be under the ⋮ " +
-                "menu), then enable Minis under Settings → Accessibility. " +
+                "menu), then enable Minis Ultra under Settings → Accessibility. " +
                 "Settings → Permissions → System Permissions has a one-tap fix " +
                 "when Shizuku is available."
         check == GrantCheck.NEVER_ENABLED ->
-            "The accessibility service has not been enabled yet. Enable Minis " +
+            "The accessibility service has not been enabled yet. Enable Minis Ultra " +
                 "under Settings → Accessibility."
         check == GrantCheck.USER_DISABLED ->
-            "Accessibility for Minis was turned off in system Settings. Minis " +
+            "Accessibility for Minis Ultra was turned off in system Settings. Minis Ultra " +
                 "leaves that choice alone; turn it back on under Settings → " +
                 "Accessibility to use this command."
         else ->
             "Accessibility permission was revoked (this happens after a force-stop). " +
-                "Re-enable Minis under Settings → Accessibility, or use Settings → " +
+                "Re-enable Minis Ultra under Settings → Accessibility, or use Settings → " +
                 "Permissions → Integrations to repair it with Shizuku."
     }
 

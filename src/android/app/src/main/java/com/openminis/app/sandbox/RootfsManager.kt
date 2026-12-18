@@ -317,7 +317,8 @@ class RootfsManager private constructor(private val context: Context) {
      * Read system DNS servers and search domains from ConnectivityManager,
      * then write resolv.conf into the guest rootfs.
      * Mirrors iOS ISHKernel.configureDns / refreshDns.
-     * Falls back to 8.8.8.8 / 8.8.4.4 if no system DNS available.
+     * Falls back to [DNS_FALLBACK_SERVERS] (223.5.5.5, 8.8.8.8) when no system
+     * DNS is available; see [autoResolvConf].
      *
      * [FIX-261029-05] GH #497: [linkProperties] is the default network's, as
      * NetworkMonitor's default-network callback delivers them; without it the
@@ -365,7 +366,7 @@ class RootfsManager private constructor(private val context: Context) {
                 Log.w(TAG, "[DNS] Failed to read system DNS: ${e.message}")
             }
         }
-        if (servers.isEmpty()) Log.i(TAG, "[DNS] no system DNS — using fallback: 8.8.8.8, 8.8.4.4")
+        if (servers.isEmpty()) Log.i(TAG, "[DNS] no system DNS — using fallback: 223.5.5.5, 8.8.8.8")
 
         writeResolvConf(autoResolvConf(domains, servers))
     }

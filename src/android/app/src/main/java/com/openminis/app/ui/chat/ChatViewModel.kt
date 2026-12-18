@@ -17169,13 +17169,13 @@ class ChatViewModel(
      *  vanished bash is never re-installed. Wrapping in a subshell makes
      *  `exit 119` leave only the subshell, so `$?` = 119 reaches the marker.
      *
-     *  [FIX-261121-05] The temp script is removed with `/bin/busybox rm`, not a
+     *  [FIX-261121-05] The temp script is removed with `/usr/bin/rm`, not a
      *  `rm` looked up in PATH. On a test Pixel 4a /usr/local/sbin (first in
      *  PATH) held a wrapper script named `rm` that exits 0 and deletes nothing,
      *  so every bash-wrapped command left its script in /tmp. A user's own
-     *  wrapper or alias can shadow `rm` the same way. /bin/busybox is always
-     *  there: /bin/sh, which runs this very line, is a symlink to it in the
-     *  Alpine rootfs. Same as iOS TemporaryFilesCleanup.shellCommand. */
+     *  wrapper or alias can shadow `rm` the same way. [ultra] The guest is
+     *  Ubuntu 24.04: coreutils live at /usr/bin/rm (merged-/usr), so the
+     *  absolute path is still immune to PATH shadowing. */
     private fun wrapForBash(script: String): String {
         // [T-heredoc-trailing-newline] A heredoc that ends the decoded file with
         // no trailing newline fails with "unexpected end of file". Guarantee one.
@@ -17184,7 +17184,7 @@ class ChatViewModel(
             normalized.toByteArray(Charsets.UTF_8), android.util.Base64.NO_WRAP)
         return "( command -v bash >/dev/null 2>&1 || exit $BASH_MISSING_SENTINEL; " +
             "printf %s '$b64' | base64 -d > /tmp/.minis-exec-\$\$.sh && " +
-            "bash /tmp/.minis-exec-\$\$.sh; rc=\$?; /bin/busybox rm -f /tmp/.minis-exec-\$\$.sh; exit \$rc )"
+            "bash /tmp/.minis-exec-\$\$.sh; rc=\$?; /usr/bin/rm -f /tmp/.minis-exec-\$\$.sh; exit \$rc )"
     }
 
     private suspend fun executeShellCommand(

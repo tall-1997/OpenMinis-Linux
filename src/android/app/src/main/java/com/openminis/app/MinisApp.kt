@@ -799,7 +799,7 @@ class MinisApp : Application(), ImageLoaderFactory {
         // [FEAT-261104-05] Custom-voice error messages read string resources.
         com.openminis.app.provider.voice.CustomVoiceProtocols.install(this)
 
-        // [FEAT-261103-02] Install the bundled Minis manual at /var/minis/docs
+        // [FEAT-261103-02] Install the bundled Minis Ultra manual at /var/minis/docs
         // when its stamp changed (first launch, app update). Off the main
         // thread: an update unpacks a few hundred KB.
         kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO).launch {
@@ -882,7 +882,7 @@ class MinisApp : Application(), ImageLoaderFactory {
         )
         NativeOffloadServer.register("minis-browser-use", BrowserUseOffloadHandler(this))
         // [FEAT-261121-07] trash - list, restore and (with the user's yes)
-        // empty Minis's Trash. Same name, subcommands and JSON as on iOS.
+        // empty Minis Ultra's Trash. Same name, subcommands and JSON as on iOS.
         NativeOffloadServer.register(
             "trash",
             com.openminis.app.sandbox.offload.TrashOffloadHandler(

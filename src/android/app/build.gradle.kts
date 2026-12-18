@@ -73,6 +73,10 @@ android {
     // Android 16 behavior changes; the Live Updates path is runtime-gated on
     // Build.VERSION.SDK_INT >= 36 (see DynamicIslandSupport / AgentForegroundService).
     compileSdk = 36
+    // [ultra] Pin the NDK the workflow installs for native-deps (r29). Without
+    // this AGP 8.7 falls back to its default NDK 27 and the r29-built proot /
+    // rclone / libunwind artifacts would not match the app toolchain.
+    ndkVersion = "29.0.14206865"
 
     defaultConfig {
         // [ultra] Own applicationId: the Minis Ultra line installs as its own

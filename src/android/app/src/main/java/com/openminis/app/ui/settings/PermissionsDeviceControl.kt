@@ -384,7 +384,7 @@ internal fun AccessibilityDeviceCard(
             SettingsRow(
                 title = stringResource(R.string.system_permissions_a11y_restricted_manual),
                 subtitle = stringResource(R.string.system_permissions_a11y_restricted_manual_open),
-                // Lands on Minis' own App info page, where "Allow restricted
+                // Lands on Minis Ultra' own App info page, where "Allow restricted
                 // settings" is on most devices.
                 onClick = { openAppDetailsSettings(context) },
             )
@@ -512,7 +512,7 @@ internal fun openAccessibilitySettings(context: Context) {
 }
 
 /**
- * [T-android-restricted-settings] Open Minis' own App info page - "Allow
+ * [T-android-restricted-settings] Open Minis Ultra' own App info page - "Allow
  * restricted settings" lives in that page's overflow menu, and there is no
  * public intent that opens the menu item directly.
  */

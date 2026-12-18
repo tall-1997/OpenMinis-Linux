@@ -156,7 +156,7 @@ class TerminalNativeView @JvmOverloads constructor(
 
     /**
      * [PERF-261210-03] The cursor blinks only while the window is visible.
-     * The view stays attached when Minis goes to the background, and the
+     * The view stays attached when Minis Ultra goes to the background, and the
      * blink (with the redraw poll that used to sit next to it) kept the main
      * thread at about 5 % of a core there (Pixel 4a, debug build).
      */
@@ -181,7 +181,7 @@ class TerminalNativeView @JvmOverloads constructor(
      * [PERF-261210-03] Redraw when the emulator's version changes, instead of
      * asking for it every 16 ms. The poll ran for as long as the view was
      * attached: 9 % of a core with an idle terminal on screen and still 5 %
-     * with Minis in the background. The version is Compose snapshot state, so
+     * with Minis Ultra in the background. The version is Compose snapshot state, so
      * snapshotFlow reports each change (writes from the PTY reader thread
      * included); invalidate() already coalesces to one draw per frame.
      */

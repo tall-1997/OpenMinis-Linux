@@ -84,13 +84,34 @@ class SuCommandTest {
     }
 
     @Test
-    fun candidateListCoversMagiskAndKernelSU() {
+    fun candidateListCoversSuWrappersOnly() {
         assertTrue(SuCommand.SU_CANDIDATES.contains("/system/bin/su"))
-        assertTrue(SuCommand.SU_CANDIDATES.contains("/system/bin/ksu"))
         assertTrue(SuCommand.SU_CANDIDATES.contains("/debug_ramdisk/su"))
-        assertTrue(SuCommand.SU_CANDIDATES.contains("/debug_ramdisk/ksu"))
-        assertTrue(SuCommand.SU_CANDIDATES.contains("/data/adb/ksud"))
-        assertTrue(SuCommand.SU_CANDIDATES.contains("/data/adb/magisk/magisk"))
+        assertTrue(SuCommand.SU_CANDIDATES.contains("/data/adb/ksu/bin/su"))
+        // Magisk / KernelSU manager CLIs are not `su`: `magisk -c id` prints the
+        // binary version and `ksu`/`ksud` are not shell wrappers. Listing them
+        // would hijack the su lane, never elevate, and skip the Shizuku fallback.
+        for (bad in listOf(
+            "/system/bin/magisk", "/debug_ramdisk/magisk", "/data/adb/magisk/magisk",
+            "/system/bin/ksu", "/debug_ramdisk/ksu", "/data/adb/ksud",
+        )) {
+            assertFalse("$bad is not su", SuCommand.SU_CANDIDATES.contains(bad))
+        }
+    }
+
+    @Test
+    fun dashCJoinsSeveralTokensAndQuotesSpaces() {
+        val two = SuCommand.parse(listOf("android-su", "-c", "echo", "hi"))
+        assertEquals(SuCommand.Kind.EXEC, two.kind)
+        assertEquals("echo hi", two.command)
+        val spaced = SuCommand.parse(listOf("android-su", "-c", "cat", "/data/x a.txt"))
+        assertEquals("cat '/data/x a.txt'", spaced.command)
+    }
+
+    @Test
+    fun unknownOptionIsRefused() {
+        // [PAR-261101-11] Every native offload refuses options it does not know.
+        assertEquals(SuCommand.Kind.INVALID, SuCommand.parse(listOf("android-su", "--bogus", "-c", "id")).kind)
     }
 
     @Test

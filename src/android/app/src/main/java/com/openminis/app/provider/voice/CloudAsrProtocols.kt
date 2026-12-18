@@ -206,7 +206,7 @@ object CloudAsrProtocols {
     /**
      * [FIX-261104-25] Dictation error codes, from the v2 docs' table
      * (asr_pack/06_xfyun_iat_v2_doc.txt). 10005 / 10313 keep the hint they
-     * had; codes that only a malformed request from Minis can cause say to
+     * had; codes that only a malformed request from Minis Ultra can cause say to
      * report it; licence and quota codes say where to look.
      */
     fun xunfeiFailure(code: Int, message: String): String {
@@ -218,10 +218,10 @@ object CloudAsrProtocols {
             11202 -> "$head (per-second request limit reached)"
             11203 -> "$head (authorisation expired)"
             10010, 10110 -> "$head (engine licence insufficient - open a ticket in the iFlytek console)"
-            10114 -> "$head (the session ran over 60 seconds; this is a Minis problem, please report it)"
-            10165 -> "$head (frames out of order; this is a Minis problem, please report it)"
-            10200 -> "$head (no audio sent for 10 seconds; this is a Minis problem, please report it)"
-            10160, 10161, 10163 -> "$head (malformed request; this is a Minis problem, please report it)"
+            10114 -> "$head (the session ran over 60 seconds; this is a Minis Ultra problem, please report it)"
+            10165 -> "$head (frames out of order; this is a Minis Ultra problem, please report it)"
+            10200 -> "$head (no audio sent for 10 seconds; this is a Minis Ultra problem, please report it)"
+            10160, 10161, 10163 -> "$head (malformed request; this is a Minis Ultra problem, please report it)"
             else -> head
         }
     }

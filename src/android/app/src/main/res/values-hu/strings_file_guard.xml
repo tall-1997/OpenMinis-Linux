@@ -2,8 +2,8 @@
 <!-- [FEAT-261121-06] Delete confirmation for protected folders: the dialog,
      its notification, and the switches in Settings. -->
 <resources>
-    <string name="file_guard_title_delete">A Minis fájlokat szeretne törölni</string>
-    <string name="file_guard_title_replace">A Minis fájlokat szeretne lecserélni</string>
+    <string name="file_guard_title_delete">A Minis Ultra fájlokat szeretne törölni</string>
+    <string name="file_guard_title_replace">A Minis Ultra fájlokat szeretne lecserélni</string>
     <string name="file_guard_row_folder">Mappa</string>
     <string name="file_guard_row_files">Fájlok</string>
     <string name="file_guard_row_asked_by">Kérte</string>
@@ -19,11 +19,11 @@
     <string name="file_guard_deny">Tiltás</string>
     <string name="file_guard_stop_command">Parancs leállítása</string>
     <string name="file_guard_notif_channel">Fájltörlési kérések</string>
-    <string name="file_guard_notif_title">A Minis a válaszára vár</string>
+    <string name="file_guard_notif_title">A Minis Ultra a válaszára vár</string>
     <string name="file_guard_notif_body_delete">Egy parancs fájlokat szeretne törölni itt: %1$s. Nyissa meg a Minist az engedélyezéshez vagy elutasításhoz.</string>
     <string name="file_guard_notif_body_replace">Egy parancs fájlokat szeretne lecserélni itt: %1$s. Nyissa meg a Minist az engedélyezéshez vagy elutasításhoz.</string>
     <string name="file_guard_settings_header">Törlésvédelem</string>
-    <string name="file_guard_settings_footer">A Minis rákérdez, mielőtt az asszisztens shell-parancsai fájlokat törölnének vagy cserélnének le ezekben a mappákban. Nem érinti: a helyben felülírt fájlokat, az asszisztens fájlírási eszközeit és az Ön által az alkalmazásban törölt fájlokat. A külső mappáknak saját kapcsolójuk van az adott mappa oldalán.</string>
+    <string name="file_guard_settings_footer">A Minis Ultra rákérdez, mielőtt az asszisztens shell-parancsai fájlokat törölnének vagy cserélnének le ezekben a mappákban. Nem érinti: a helyben felülírt fájlokat, az asszisztens fájlírási eszközeit és az Ön által az alkalmazásban törölt fájlokat. A külső mappáknak saját kapcsolójuk van az adott mappa oldalán.</string>
     <string name="file_guard_settings_shared">Megosztott mappa</string>
     <string name="file_guard_settings_memory">Memória</string>
     <string name="file_guard_settings_skills">Készségek</string>

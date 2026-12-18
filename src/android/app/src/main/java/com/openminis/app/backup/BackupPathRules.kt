@@ -32,7 +32,7 @@ internal object BackupPathRules {
 
     /**
      * The first pass, text only: null when [rel] is fine. A package written by
-     * any Minis passes, so only a hand-edited or hostile one is refused. The
+     * any Minis Ultra passes, so only a hand-edited or hostile one is refused. The
      * canonical-path check stays as the second pass.
      */
     fun lexical(rel: String): Rejection? {

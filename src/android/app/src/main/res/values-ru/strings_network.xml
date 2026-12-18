@@ -8,7 +8,7 @@
     <string name="network_default_route_footer">Используется всеми частями приложения с настройкой «Как по умолчанию». Пока Tailscale включён, адреса вашей tailnet всегда идут через Tailscale независимо от маршрута.</string>
     <string name="network_default_route_covers">Собственные запросы приложения тоже идут через него: проверка обновлений, загрузка навыков, голос, погода и изображения в чатах. Список моделей провайдера, расход и вход следуют маршруту этого провайдера. Тесты скорости зеркал всегда подключаются напрямую, чтобы измерить именно эту сеть.</string>
     <string name="network_tailscale">Tailscale</string>
-    <string name="network_tailscale_footer">Работает внутри Minis, без профиля VPN: к вашей tailnet подключаются только соединения самого Minis и только пока Minis запущен. «Использовать маршруты подсетей» направляет через Tailscale адреса, которыми делятся другие устройства (например, домашняя сеть).</string>
+    <string name="network_tailscale_footer">Работает внутри Minis Ultra, без профиля VPN: к вашей tailnet подключаются только соединения самого Minis Ultra и только пока Minis Ultra запущен. «Использовать маршруты подсетей» направляет через Tailscale адреса, которыми делятся другие устройства (например, домашняя сеть).</string>
     <string name="network_status">Статус</string>
     <string name="network_status_starting">Запуск…</string>
     <string name="network_status_connected">Подключено</string>
@@ -18,7 +18,7 @@
     <string name="network_login_browser">Войти через браузер</string>
     <string name="network_copy_login_link">Скопировать ссылку для входа</string>
     <string name="network_login_opening">Открываем страницу входа…</string>
-    <string name="network_login_in_browser">Завершите вход в браузере. Minis вернётся сам.</string>
+    <string name="network_login_in_browser">Завершите вход в браузере. Minis Ultra вернётся сам.</string>
     <string name="network_login_no_page">Tailscale не вернул страницу входа. Проверьте соединение и повторите попытку.</string>
     <string name="network_login_no_browser">Не удалось открыть страницу входа ни в одном браузере. Скопируйте ссылку и откройте её в браузере.</string>
     <string name="network_login_auth_key">Войти с Auth Key</string>
@@ -72,7 +72,7 @@
     <string name="network_provider_route">Сеть</string>
     <string name="network_provider_route_footer">Как подключаются запросы этого провайдера. Tailscale и прокси настраиваются в «Настройки &gt; Сеть».</string>
     <string name="network_restore_direct">Вернуть прямые подключения</string>
-    <string name="network_restore_direct_footer">Выключает Tailscale и все прокси-маршруты сразу, без перезапуска: весь Minis подключается так, будто здесь ничего не настроено. Ваши настройки сохраняются.</string>
+    <string name="network_restore_direct_footer">Выключает Tailscale и все прокси-маршруты сразу, без перезапуска: весь Minis Ultra подключается так, будто здесь ничего не настроено. Ваши настройки сохраняются.</string>
     <string name="network_paused_title">Сетевые настройки выключены</string>
     <string name="network_paused_message">Все соединения прямые. Включите их снова, чтобы вернуться к Tailscale и прокси.</string>
     <string name="network_turn_back_on">Включить снова</string>
@@ -81,7 +81,7 @@
     <string name="network_diagnostics_running">Проверка…</string>
     <string name="network_diagnostics_copy">Копировать результат</string>
     <string name="network_copied">Скопировано</string>
-    <string name="network_entry_note">Minis слушает 127.0.0.1 для своих подключений. Другие приложения на этом устройстве могут достучаться до этого порта, но не смогут им воспользоваться без пароля, который меняется при каждом запуске Minis.</string>
+    <string name="network_entry_note">Minis Ultra слушает 127.0.0.1 для своих подключений. Другие приложения на этом устройстве могут достучаться до этого порта, но не смогут им воспользоваться без пароля, который меняется при каждом запуске Minis Ultra.</string>
     <string name="network_routing_title">Маршрутизация сети</string>
     <string name="network_container_dns">DNS контейнера оболочки</string>
     <string name="network_add_providers">Добавить провайдеров</string>
@@ -97,7 +97,7 @@
     <string name="network_stop_using_proxy">Перестать использовать этот прокси</string>
     <string name="network_stop_using_proxy_footer">Всё, что шло через этот прокси, подключается напрямую. Прокси остаётся в списке; выберите его снова как маршрут, чтобы использовать.</string>
     <string name="network_proxy_not_in_use">Через этот прокси больше ничего не идёт.</string>
-    <string name="network_tailscale_failing_footer">Выключите Tailscale выше, чтобы снова подключаться напрямую, или оставьте его включённым — Minis будет продолжать попытки.</string>
+    <string name="network_tailscale_failing_footer">Выключите Tailscale выше, чтобы снова подключаться напрямую, или оставьте его включённым — Minis Ultra будет продолжать попытки.</string>
     <string name="network_reason_timeout">истекло время ожидания</string>
     <string name="network_reason_dns">имя сервера не найдено</string>
     <string name="network_reason_refused">соединение отклонено</string>

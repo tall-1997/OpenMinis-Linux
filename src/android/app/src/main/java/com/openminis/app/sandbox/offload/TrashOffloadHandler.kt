@@ -13,7 +13,7 @@ import java.util.Locale
 import java.util.TimeZone
 
 /**
- * [FEAT-261121-07] `trash` - what Minis's Trash holds, putting it back, and -
+ * [FEAT-261121-07] `trash` - what Minis Ultra's Trash holds, putting it back, and -
  * with the user's confirmation on screen - removing it for good. A port of
  * iOS TrashOffload.m + TrashOffloadBridge.swift (FEAT-261116-11): the same
  * subcommands, options and JSON.
@@ -213,7 +213,7 @@ class TrashOffloadHandler(
         private const val ERR_DENIED = "authorization_denied"
         private const val ERR_INTERNAL = "internal_error"
 
-        const val HELP_TEXT = """trash - Minis's Trash: files deleted in protected folders, kept until they expire
+        const val HELP_TEXT = """trash - Minis Ultra's Trash: files deleted in protected folders, kept until they expire
 
 USAGE:
   trash list [--batch <id>]              # deletions in the Trash, newest first; --batch: every file of one
