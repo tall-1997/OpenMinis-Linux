@@ -6,6 +6,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.weight
@@ -113,9 +116,9 @@ internal fun McpAdvancedSectionHeader(
         Spacer(Modifier.weight(1f))
         Icon(
             imageVector = if (expanded) {
-                m3Icon(androidx.compose.material.icons.Icons.Default.KeyboardArrowUp)
+                m3Icon(Icons.Default.KeyboardArrowUp)
             } else {
-                m3Icon(androidx.compose.material.icons.Icons.Default.KeyboardArrowDown)
+                m3Icon(Icons.Default.KeyboardArrowDown)
             },
             contentDescription = null,
         )

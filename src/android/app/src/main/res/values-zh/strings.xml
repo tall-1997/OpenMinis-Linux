@@ -493,8 +493,6 @@
     <string name="settings_section_storage">存储</string>
     <string name="settings_storage_subtitle">管理 Ubuntu rootfs 并浏览文件</string>
     <string name="settings_section_system">系统与网络</string>
-    <string name="settings_network_title">网络</string>
-    <string name="settings_network_subtitle">路由、Tailscale 与代理</string>
     <string name="settings_section_permissions">权限</string>
     <string name="settings_permissions_subtitle">系统权限与逐工具访问：无障碍、Shizuku、主机 su、隐私档位；各工具的 Agent 权限在此页逐项配置。</string>
     <string name="chat_menu_perm_yoyo">完全访问</string>

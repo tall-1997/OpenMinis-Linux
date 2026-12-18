@@ -538,8 +538,6 @@
     <string name="settings_section_storage">Storage</string>
     <string name="settings_storage_subtitle">Manage Ubuntu Linux rootfs and browse files</string>
     <string name="settings_section_system">System &amp; network</string>
-    <string name="settings_network_title">Network</string>
-    <string name="settings_network_subtitle">Routing, Tailscale and proxies</string>
     <string name="settings_section_permissions">Permissions</string>
     <string name="settings_permissions_subtitle">System privileges and per-tool access: accessibility, Shizuku, host su, privacy level. Agent permission for each tool is set on this page.</string>
     <!-- [#31] Four-tier session tool gate (cycle order ASK → SAFE_AUTO → YOLO → OFF). -->
