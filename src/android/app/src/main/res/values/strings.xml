@@ -322,6 +322,8 @@
     <string name="mcp_add">Add MCP Server</string>
     <string name="mcp_edit">Edit MCP Server</string>
     <string name="mcp_section_servers">Servers</string>
+    <string name="mcp_disk_unreadable_title">Configuration unreadable</string>
+    <string name="mcp_disk_unreadable_body">servers.json could not be read, so no servers are listed. Changes are rejected until the file is fixed — saving now would overwrite it with an empty list and delete every MCP server. Check /var/minis/mcp-servers/servers.json, or delete it to start fresh.</string>
     <string name="mcp_section_footer">MCP servers let the Agent call external tools via minis-mcp-cli. Configs are stored in /var/minis/mcp-servers/servers.json (Claude Desktop compatible). Presets start off — flip a switch to add one.</string>
     <string name="mcp_manage">Manage</string>
     <string name="mcp_tools_refresh">Refresh tools</string>

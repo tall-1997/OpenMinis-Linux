@@ -29,6 +29,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
@@ -72,6 +73,9 @@ fun MCPIntegrationsScreen(
 ) {
     val servers by mcpRepository.servers.collectAsStateWithLifecycle()
 
+    // [T-mcp-unreadable-surfaced] Explained by McpDiskUnreadableBanner.
+    val diskUnreadable by mcpRepository.diskUnreadable.collectAsStateWithLifecycle()
+
     // [T-android-mcp-list-reload-on-appear] Re-read servers.json on entry so CLI-added servers show without restart.
     LaunchedEffect(Unit) {
         mcpRepository.reloadFromDisk()
@@ -106,6 +110,9 @@ fun MCPIntegrationsScreen(
             }
         },
     ) {
+        if (diskUnreadable) {
+            McpDiskUnreadableBanner()
+        }
         MCPMergedServerList(
             servers = servers,
             mcpRepository = mcpRepository,
@@ -1060,25 +1067,3 @@ private fun MCPImportTab(
     }
 }
 
-@Composable
-private fun FieldLabel(text: String) {
-    Text(
-        text,
-        style = MaterialTheme.typography.labelMedium,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-    )
-}
-
-// [T-mcp-server-export-android] Share [json] (a single-server mcpServers config) via ACTION_SEND using the shared FileProvider helper.
-private fun shareMcpServerJson(context: android.content.Context, serverId: String, json: String) {
-    val safeName = serverId.ifBlank { "mcp-server" }
-        .replace(Regex("[^A-Za-z0-9._-]"), "_")
-    val dir = java.io.File(context.cacheDir, "shared").apply { mkdirs() }
-    val file = java.io.File(dir, "$safeName-mcp.json")
-    runCatching { file.writeText(json) }.onFailure { return }
-    // [T-share-fileprovider-unify] Shared FileProvider helper (clip + double grant hardening).
-    shareViaFileProvider(
-        context, file, "application/json",
-        context.getString(R.string.mcp_share_chooser_title),
-    )
-}

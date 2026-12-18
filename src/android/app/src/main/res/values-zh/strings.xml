@@ -287,6 +287,8 @@
     <string name="mcp_add">添加 MCP 服务器</string>
     <string name="mcp_edit">编辑 MCP 服务器</string>
     <string name="mcp_section_servers">服务器</string>
+    <string name="mcp_disk_unreadable_title">配置无法读取</string>
+    <string name="mcp_disk_unreadable_body">servers.json 读取失败，因此未列出任何服务器。修复该文件前，所有改动都会被拒绝——此时保存会用空列表覆盖原文件，删除全部 MCP 服务器。请检查 /var/minis/mcp-servers/servers.json，或删除它以重新开始。</string>
     <string name="mcp_section_footer">MCP 服务器让 AI 通过 minis-mcp-cli 调用外部工具。配置保存在 /var/minis/mcp-servers/servers.json（与 Claude Desktop 兼容）。预设默认关闭，打开开关即添加。</string>
     <string name="mcp_manage">管理</string>
     <string name="mcp_tools_refresh">刷新工具列表</string>
