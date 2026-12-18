@@ -105,8 +105,9 @@ git rebase origin/main                 # 或 rebase 到指定 tag：git rebase <
 - fork 的 `sandbox/kernel`（预算/Guardian）、`sandbox/jobs`、`config` 重构（PrefsHandle/Registry）、
   `di.AppGraph`、CI 门禁体系、dev-suite 脚本组、MCP、iOS、Termux PTY 重构、
   SessionWorkspace 布局、jieba 词典 gz 压缩
-- 上游 1.15 之后的 36 个上游提交（上游 v1.14/v1.15 发版线）未回移；
-  其中 Tailscale 出口节点修复（`ee718c66`）值得单独 cherry-pick
+- 上游 v1.14/v1.15 的提交已全部包含在 ultra 基线 `1a71df0` 里（含 Tailscale 出口节点修复
+  `ee718c66`）；旧 fork 分支 `main` 上"36 个未回移提交"是 fork 线的事，与 ultra 无关。
+- 上游 v1.16（`91901db`，基线之后 22 个提交）尚未合入，逐项对照见第七节
 
 ## 六、真机冒烟清单
 
