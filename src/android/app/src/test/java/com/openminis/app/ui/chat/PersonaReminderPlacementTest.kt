@@ -36,7 +36,7 @@ class PersonaReminderPlacementTest {
 
     private val personaReminderContextTokens = 100_000
     private val personaReminderRearmTokens = 100_000
-    private val personaReminderMarker = "[Minis runtime reminder]"
+    private val personaReminderMarker = "[Minis Ultra runtime reminder]"
     private val personaReminderScanTail = 40
 
     private class Session(val agentHistory: MutableList<LLMMessage>) {
@@ -173,7 +173,7 @@ class PersonaReminderPlacementTest {
         val vm = ProductionSources.read("ui/chat/ChatViewModel.kt")
         assertTrue(vm.contains("private val personaReminderContextTokens = 100_000"))
         assertTrue(vm.contains("private val personaReminderRearmTokens = 100_000"))
-        assertTrue(vm.contains("private val personaReminderMarker = \"[Minis runtime reminder]\""))
+        assertTrue(vm.contains("private val personaReminderMarker = \"[Minis Ultra runtime reminder]\""))
         assertTrue(vm.contains("private val personaReminderScanTail = 40"))
         assertTrue(vm.contains("if (contextTokens < personaReminderContextTokens) return false"))
         assertTrue(vm.contains("if (contextTokens < last + personaReminderRearmTokens) return false"))

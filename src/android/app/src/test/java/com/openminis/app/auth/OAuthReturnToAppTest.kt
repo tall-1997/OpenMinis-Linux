@@ -48,8 +48,8 @@ class OAuthReturnToAppTest {
         assertEquals("intent://oauth/return#Intent;scheme=minis;package=com.openminis.app;end", url)
         val page = OAuthCallbackServer.successPage("com.openminis.app")
         assertTrue(page.contains("href=\"$url\""))
-        assertTrue(page.contains(">Return to Minis</a>"))
-        assertTrue(page.contains("Return to Minis to finish signing in."))
+        assertTrue(page.contains(">Return to Minis Ultra</a>"))
+        assertTrue(page.contains("Return to Minis Ultra to finish signing in."))
         assertTrue("Content-Length is String.length", page.all { it.code < 128 })
         assertFalse("no auto-redirect", page.contains("location.href") || page.contains("http-equiv=\"refresh\""))
         // The deep link lands on nothing: minis://oauth is not a route.

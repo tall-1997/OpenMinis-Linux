@@ -64,7 +64,7 @@ Always answer as Pika.
     }
 
     @Test fun `the default Soul of a new install is replaced by the older one in the backup`() {
-        assertEquals("Minis", SoulStore.load(context)?.metadata?.name)
+        assertEquals("Minis Ultra", SoulStore.load(context)?.metadata?.name)
         val report = BackupImporter(context, db).importMemory(pkg)
         assertEquals(2, report.filesWritten)
         val soul = SoulStore.load(context)!!
@@ -74,7 +74,7 @@ Always answer as Pika.
     }
 
     @Test fun `the restored Soul is what the chat header shows without a restart`() {
-        assertEquals("Minis", SoulStore.cachedMetadata.value.name)
+        assertEquals("Minis Ultra", SoulStore.cachedMetadata.value.name)
         BackupImporter(context, db).importMemory(pkg)
         assertEquals("Pika", SoulStore.cachedMetadata.value.name)
     }

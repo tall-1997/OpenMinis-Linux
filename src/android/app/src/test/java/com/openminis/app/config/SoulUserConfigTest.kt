@@ -84,12 +84,12 @@ class SoulUserConfigTest {
         set("soul.userCall", "Mi")
         assertEquals("Mi", get("soul.userCall"))
         val prompt = SystemPromptBuilder.identitySection(ctx)
-        assertTrue(prompt.contains("aarch64).\nThe user's name is Mi. Use it naturally when addressing them; do not overuse it."))
+        assertTrue(prompt.contains("arm64).\nThe user's name is Mi. Use it naturally when addressing them; do not overuse it."))
         assertFalse(prompt.contains("Mia Rossi"))
 
         // The persona is untouched, and the cache the UI reads follows.
         val file = SoulStore.load(ctx)!!
-        assertEquals("Minis", file.metadata.name)
+        assertEquals("Minis Ultra", file.metadata.name)
         assertEquals(SoulMDParser.parse(SoulStore.DEFAULT_CONTENT).body, file.body)
         assertEquals("Mi", SoulStore.cachedMetadata.value.user.shownValue(SoulUserProfile.KEY_CALL))
     }

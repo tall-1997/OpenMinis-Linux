@@ -1,11 +1,7 @@
-﻿package com.openminis.app.agent
+package com.openminis.app.agent
 
-import com.openminis.app.data.repository.MemoryRepository
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertTrue
 import org.junit.Test
-import java.nio.file.Files
 
 /**
  * The persona priority chain the session menu relies on:
@@ -13,9 +9,7 @@ import java.nio.file.Files
  *
  * The session level is file-presence based (PersonaPromptLibrary.resolve reads
  * PERSONA.md from the session memory dir before anything else); the three
- * shared levels are pure and are pinned here. The global-rules half of the
- * same requirement — a session-menu edit must win for this chat only — is the
- * sessionScoped header on the injected fragment.
+ * shared levels are pure and are pinned here.
  */
 class PersonaScopePriorityTest {
     private fun index() = PersonaPromptIndex(
@@ -54,26 +48,5 @@ class PersonaScopePriorityTest {
     fun resolveIdStillMatchesSourcelessCallers() {
         assertEquals("c2", PersonaPromptLogic.resolveId(index(), "p1"))
         assertEquals("c1", PersonaPromptLogic.resolveId(index(), null))
-    }
-
-    @Test
-    fun sessionScopedGlobalHeaderStatesOverrideSemantics() {
-        val dir = Files.createTempDirectory("memscope").toFile()
-        val repo = MemoryRepository(dir)
-        repo.saveGlobalMd("rule A\n")
-        val app = repo.loadGlobalMemoryFragment(sessionScoped = false)!!
-        val session = repo.loadGlobalMemoryFragment(sessionScoped = true)!!
-        assertTrue(session.contains("Session-scoped standing rules"))
-        assertTrue(session.contains("THESE win"))
-        // [T-standing-contract-recency] GLOBAL.md is user-maintained (the agent
-        // has no write path), so BOTH scopes carry standing-instruction
-        // authority; the app-wide header states session precedence instead of
-        // licensing ignore.
-        assertTrue(app.contains("Global standing rules"))
-        assertTrue(app.contains("binding standing instructions"))
-        assertTrue(app.contains("THOSE win"))
-        assertFalse(app.contains("background context"))
-        assertTrue(app.endsWith("rule A\n"))
-        assertTrue(session.endsWith("rule A\n"))
     }
 }

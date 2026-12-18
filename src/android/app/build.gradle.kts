@@ -35,12 +35,6 @@ fun statsBuildValue(name: String): String =
     ((findProperty(name) as String?) ?: System.getenv(name) ?: "")
         .trim().replace("\\", "\\\\").replace("\"", "\\\"")
 
-// [ultra] Parsed by .github/workflows/android-apk.yml (Read app version step).
-// Version scheme: base follows the upstream tag (1.16), ultra iteration suffix
-// 001-999; versionCode = upstream versionCode * 1000 + suffix (48001).
-val minisBaseVersionName = "1.16.001"
-val ultraVersionCode = 48001
-
 // [ultra] Version scheme: base follows the upstream tag the branch is built on
 // (versionCode 48 / versionName 1.16 of upstream 1.16), ultra iteration suffix
 // auto-increments by COMMIT count since the baseline (001-999), so every build

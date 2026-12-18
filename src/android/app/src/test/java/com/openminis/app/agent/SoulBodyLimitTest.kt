@@ -43,23 +43,27 @@ class SoulBodyLimitTest {
 
     @Test
     fun boundaryAt3000() {
+        // [ultra] Personality length is no longer capped. The 3000-token rule
+        // is kept only for the display counter; isOverLimit is always Ok, at
+        // 3000, past it, and with surrounding whitespace alike.
         assertFalse(SoulStore.isOverLimit("汉".repeat(3000)).isOverLimit)
-        assertEquals(SoulBodyLimitCheck.OverLimit(3001, 3000), SoulStore.isOverLimit("汉".repeat(3001)))
+        assertEquals(SoulBodyLimitCheck.Ok, SoulStore.isOverLimit("汉".repeat(3001)))
         assertFalse(SoulStore.isOverLimit(List(3000) { "word" }.joinToString(" ")).isOverLimit)
         assertEquals(
-            SoulBodyLimitCheck.OverLimit(3001, 3000),
+            SoulBodyLimitCheck.Ok,
             SoulStore.isOverLimit(List(3001) { "word" }.joinToString(" ")),
         )
-        // Surrounding whitespace is trimmed before counting.
         assertFalse(SoulStore.isOverLimit("\n  " + "汉".repeat(3000) + " \t\n").isOverLimit)
     }
 
     @Test
     fun mixedTextAddsBothKinds() {
-        // CJK glyphs and words add up: 2000 + 1001 = 3001 tokens.
+        // CJK glyphs and words add up: 2000 + 1001 = 3001 tokens. Ultra only
+        // displays the count; the 3001-token body is accepted, not refused.
         val body = "汉".repeat(2000) + " " + List(1001) { "w" }.joinToString(" ")
         assertEquals(3001, SoulStore.tokenCount(body))
-        assertTrue(SoulStore.isOverLimit(body).isOverLimit)
+        assertFalse(SoulStore.isOverLimit(body).isOverLimit)
+        assertEquals(SoulBodyLimitCheck.Ok, SoulStore.isOverLimit(body))
     }
 
     @Test

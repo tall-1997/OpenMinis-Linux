@@ -79,7 +79,7 @@ class OAuthCallbackServerTest {
         assertTrue(page.contains("<h1>Authorization Failed</h1><p>&lt;b&gt;x&lt;/b&gt;</p>"))
         val body = page.substringAfter("\r\n\r\n")
         assertTrue(page.contains("Content-Length: ${body.toByteArray(Charsets.UTF_8).size}\r\n"))
-        assertFalse(page.contains("Return to Minis"))
+        assertFalse(page.contains("Return to Minis Ultra"))
         // With the package, the same way back as the success page.
         val back = OAuthCallbackServer.errorPage("access_denied", "com.openminis.app")
         assertTrue(back.contains(OAuthCallbackServer.returnToAppUrl("com.openminis.app")))

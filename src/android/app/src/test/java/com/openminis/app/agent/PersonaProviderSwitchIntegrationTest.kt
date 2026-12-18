@@ -1,12 +1,12 @@
-﻿package com.openminis.app.agent
+package com.openminis.app.agent
 
 import android.content.Context
-import androidx.test.core.app.ApplicationProvider
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import java.io.File
 
@@ -58,7 +58,7 @@ class PersonaProviderSwitchIntegrationTest {
         File(PersonaPromptLibrary.filesDir(context), "py.md").writeText(markerY)
     }
 
-    private fun context(): Context = ApplicationProvider.getApplicationContext()
+    private fun context(): Context = RuntimeEnvironment.getApplication()
 
     @Test
     fun `switching provider mid-session injects the new provider persona`() {

@@ -409,7 +409,7 @@ class McpCollectionTest {
         assertTrue(baseStart > 0)
         val base = vm.substring(baseStart, vm.indexOf("\"\"\"", baseStart + 40))
         assertTrue(base.contains("- minis-mcp-cli: Discover, inspect, and call MCP (Model Context Protocol) servers"))
-        assertTrue(base.contains("Minis supports MCP natively"))
+        assertTrue(base.contains("Minis Ultra supports MCP natively"))
         assertTrue(base.contains("`minis-config` (topic `mcp`: get/add/set/remove)"))
         assertTrue(base.contains("skills, mcp-servers (MCP Integrations: the MCP servers; mcp-servers/<name> for one server)"))
         assertTrue(base.indexOf("- minis-mcp-cli:") > base.indexOf("- minis-config:"))
