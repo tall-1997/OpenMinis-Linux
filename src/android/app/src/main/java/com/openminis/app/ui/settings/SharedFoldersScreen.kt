@@ -1,5 +1,6 @@
 package com.openminis.app.ui.settings
 
+import com.openminis.app.ui.tokens.MinisShape
 import com.openminis.app.ui.theme.IosBlue
 import com.openminis.app.ui.theme.IosGreen
 import com.openminis.app.ui.theme.IosOrange
@@ -76,7 +77,7 @@ fun SharedFoldersScreen(
                 items(SharedFolderRegistry.entries, key = { it.id }) { folder ->
                     Surface(
                         color = MaterialTheme.colorScheme.surfaceContainerLow,
-                        shape = RoundedCornerShape(12.dp),
+                        shape = MinisShape.card,
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(horizontal = 16.dp),
@@ -96,7 +97,7 @@ private fun InfoBanner() {
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 12.dp)
-            .clip(RoundedCornerShape(12.dp)),
+            .clip(MinisShape.card),
     ) {
         Text(
             text = stringResource(R.string.shared_folders_info_banner),
@@ -159,7 +160,7 @@ private fun AccessBadge(writable: Boolean) {
         R.string.mount_badge_readonly to monetIconTint(IosOrange)
     }
     Surface(
-        shape = RoundedCornerShape(8.dp),
+        shape = MinisShape.small,
         color = color.copy(alpha = 0.12f),
         contentColor = color,
     ) {

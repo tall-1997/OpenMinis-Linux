@@ -82,7 +82,7 @@ internal fun AttachmentChip(
     // (a 20dp circle offset by -6dp / -6dp). The outer Box is sized 72dp
     // so the badge isn't clipped; the chip itself stays exactly 64dp,
     // padded into the Box at TopStart.
-    val chipShape = RoundedCornerShape(8.dp)
+    val chipShape = Shapes.small
     // Outer Box gives the badge room to "spill out" past the chip's
     // top-right corner without being clipped: chip is 64dp at TopStart,
     // badge is 20dp at TopEnd, so the outer needs 64 + half(badge) ≈ 72dp
@@ -296,7 +296,7 @@ internal fun ToolActivityPill(
         }
     }
     val elapsedText = toolActivityElapsedText(block, nowMs)
-    val pillShape = RoundedCornerShape(17.dp)
+    val pillShape = RoundedCornerShape(17.dp)  // 非档位值：34dp 胶囊的半径语义，16 会露 1dp 直角
 
     Row(
         modifier = modifier
@@ -410,9 +410,9 @@ internal fun ThinkingLevelPicker(
         modifier = Modifier
             .background(
                 ChatColors.secondaryText.copy(alpha = 0.12f),
-                RoundedCornerShape(6.dp),
+                Shapes.chip,
             )
-            .clip(RoundedCornerShape(6.dp))
+            .clip(Shapes.chip)
             .horizontalScroll(scrollState),
         verticalAlignment = Alignment.CenterVertically,
     ) {

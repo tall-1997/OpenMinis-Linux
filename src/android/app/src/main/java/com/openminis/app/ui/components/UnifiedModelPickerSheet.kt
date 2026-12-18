@@ -40,6 +40,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import com.openminis.app.ui.tokens.MinisShape
 import com.openminis.app.ui.theme.m3Icon
 import kotlinx.coroutines.launch
 import androidx.compose.ui.Alignment
@@ -293,7 +294,7 @@ fun UnifiedModelPickerSheet(
                                     modifier = Modifier
                                         .background(
                                             MaterialTheme.colorScheme.surfaceContainerHigh,
-                                            RoundedCornerShape(8.dp),
+                                            MinisShape.small,
                                         )
                                         .padding(horizontal = 5.dp, vertical = 1.dp),
                                 ) {
@@ -762,9 +763,9 @@ private fun PickerCardSegment(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val shape = when {
-        isFirst && isLast -> RoundedCornerShape(14.dp)
-        isFirst -> RoundedCornerShape(topStart = 14.dp, topEnd = 14.dp)
-        isLast -> RoundedCornerShape(bottomStart = 14.dp, bottomEnd = 14.dp)
+        isFirst && isLast -> MinisShape.tile
+        isFirst -> MinisShape.tileTop
+        isLast -> MinisShape.tileBottom
         else -> RoundedCornerShape(0.dp)
     }
     Column(

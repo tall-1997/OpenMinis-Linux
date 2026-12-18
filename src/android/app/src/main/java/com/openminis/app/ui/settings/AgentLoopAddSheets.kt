@@ -1,4 +1,5 @@
 package com.openminis.app.ui.settings
+import com.openminis.app.ui.tokens.MinisShape
 import com.openminis.app.ui.theme.m3Icon
 import com.openminis.app.ui.theme.IosBlue
 
@@ -244,15 +245,15 @@ fun AddAgentLoopGroupsScreen(
                             .padding(horizontal = 16.dp, vertical = 16.dp)
                             .background(
                                 MaterialTheme.colorScheme.surfaceContainer,
-                                RoundedCornerShape(12.dp),
+                                MinisShape.card,
                             ),
                     ) {
                         available.forEachIndexed { index, group ->
                             val isSelected = group.id in selectedIds
                             val rowShape = when {
-                                available.size == 1 -> RoundedCornerShape(12.dp)
-                                index == 0 -> RoundedCornerShape(topStart = 12.dp, topEnd = 12.dp)
-                                index == available.size - 1 -> RoundedCornerShape(bottomStart = 12.dp, bottomEnd = 12.dp)
+                                available.size == 1 -> MinisShape.card
+                                index == 0 -> MinisShape.cardTop
+                                index == available.size - 1 -> MinisShape.cardBottom
                                 else -> RoundedCornerShape(0.dp)
                             }
                             // Compose a short member-name preview so the

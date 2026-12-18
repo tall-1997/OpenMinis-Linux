@@ -50,6 +50,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.openminis.app.ui.tokens.MinisShape
 import com.openminis.app.R
 import com.openminis.app.data.model.LLMMessage
 import com.openminis.app.data.model.LLMMediaAttachment
@@ -208,7 +209,7 @@ fun QuickTestSheet(
                         .size(34.dp)
                         .background(
                             MaterialTheme.colorScheme.primary.copy(alpha = 0.12f),
-                            RoundedCornerShape(8.dp),
+                            MinisShape.small,
                         ),
                     contentAlignment = Alignment.Center,
                 ) {
@@ -250,7 +251,7 @@ private fun TestCard(run: QuickTestRun) {
             .fillMaxWidth()
             .background(
                 MaterialTheme.colorScheme.surfaceContainerLow,
-                RoundedCornerShape(12.dp),
+                MinisShape.card,
             )
             .padding(12.dp),
     ) {
@@ -335,7 +336,7 @@ private fun TestContent(run: QuickTestRun) {
                         .heightIn(max = 220.dp)
                         .background(
                             MaterialTheme.colorScheme.surfaceContainer,
-                            RoundedCornerShape(8.dp),
+                            MinisShape.small,
                         ),
                 )
             } else {

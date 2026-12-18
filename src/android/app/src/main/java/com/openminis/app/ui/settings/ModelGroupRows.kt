@@ -21,6 +21,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.openminis.app.ui.tokens.MinisShape
 import com.openminis.app.R
 import com.openminis.app.data.model.ModelGroup
 import com.openminis.app.data.model.ProviderConfig
@@ -46,8 +47,8 @@ import com.openminis.app.ui.theme.m3Icon
 internal fun Modifier.cardRow(isFirst: Boolean, isLast: Boolean): Modifier {
     val shape = when {
         isFirst && isLast -> SectionDesign.CardShape
-        isFirst -> RoundedCornerShape(topStart = 12.dp, topEnd = 12.dp)
-        isLast -> RoundedCornerShape(bottomStart = 12.dp, bottomEnd = 12.dp)
+        isFirst -> MinisShape.cardTop
+        isLast -> MinisShape.cardBottom
         else -> RectangleShape
     }
     // Match SectionCard's inner Column vertical padding so first/last rows

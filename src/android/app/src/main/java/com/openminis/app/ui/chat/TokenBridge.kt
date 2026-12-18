@@ -19,3 +19,6 @@ internal typealias Dims = com.openminis.app.ui.tokens.Minis
 
 /** 0xAARRGGBB → Compose Color，同 [com.openminis.app.ui.tokens.asColor]。 */
 internal val Long.tc: Color get() = Color(this.toInt())
+
+/** 圆角语义入口，同 `tokens.MinisShape`。chat 包内文件直接写 `Shapes.card`，省一行 import。 */
+internal typealias Shapes = com.openminis.app.ui.tokens.MinisShape

@@ -53,6 +53,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.openminis.app.ui.tokens.MinisShape
 import com.openminis.app.BuildConfig
 import com.openminis.app.R
 import com.openminis.app.security.SessionPermissionMode
@@ -114,7 +115,7 @@ internal fun ChatTopBarTitle(
                         Column(
                             horizontalAlignment = Alignment.CenterHorizontally,
                             modifier = Modifier
-                                .clip(RoundedCornerShape(10.dp))
+                                .clip(MinisShape.field)
                                 .background(Color.Red.copy(alpha = 0.35f * fallbackPulseAlpha.value))
                                 // [T-android-topbar-shrink] vertical 4dp→2dp.
                                 // Combined with the expandedHeight drop below,
@@ -156,7 +157,7 @@ internal fun ChatTopBarTitle(
                                 overflow = TextOverflow.Ellipsis,
                                 style = noFontPad,
                                 modifier = Modifier
-                                    .clip(RoundedCornerShape(6.dp))
+                                    .clip(MinisShape.chip)
                                     .clickable {
                                         onEditTitle()
                                     }
@@ -169,7 +170,7 @@ internal fun ChatTopBarTitle(
                             Column(
                                 horizontalAlignment = Alignment.CenterHorizontally,
                                 modifier = Modifier
-                                    .clip(RoundedCornerShape(6.dp))
+                                    .clip(MinisShape.chip)
                                     // [T-android-modelpicker-stuck-ripple] Own the
                                     // interaction source so the press can be
                                     // released explicitly. Opening the picker

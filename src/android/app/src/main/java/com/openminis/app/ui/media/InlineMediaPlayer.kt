@@ -1,4 +1,5 @@
 package com.openminis.app.ui.media
+import com.openminis.app.ui.tokens.MinisShape
 import com.openminis.app.ui.theme.m3Icon
 
 import android.content.Intent
@@ -153,7 +154,7 @@ fun InlineAudioPlayer(
     Surface(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp)),
+            .clip(MinisShape.card),
         color = MaterialTheme.colorScheme.surfaceContainerHigh,
     ) {
         if (error != null) {
@@ -204,7 +205,7 @@ fun InlineAudioPlayer(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(4.dp)
-                                .clip(RoundedCornerShape(2.dp)),
+                                .clip(MinisShape.hairline),
                         )
                         Spacer(Modifier.height(4.dp))
                         Row(
@@ -267,7 +268,7 @@ fun InlineVideoPlayer(
     Surface(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp)),
+            .clip(MinisShape.card),
         color = MaterialTheme.colorScheme.surfaceContainerHigh,
     ) {
         androidx.compose.ui.viewinterop.AndroidView(

@@ -121,4 +121,20 @@ object MinisShape {
             val r = Minis.dimens.radiusLg.dp
             return RoundedCornerShape(bottomStart = r, bottomEnd = r)
         }
+
+    /** 列表首行（14dp 族）：只圆顶部。→ radiusLg3 */
+    val tileTop: RoundedCornerShape
+        @Composable @ReadOnlyComposable
+        get() {
+            val r = Minis.dimens.radiusLg3.dp
+            return RoundedCornerShape(topStart = r, topEnd = r)
+        }
+
+    /** 列表末行（14dp 族）：只圆底部。→ radiusLg3 */
+    val tileBottom: RoundedCornerShape
+        @Composable @ReadOnlyComposable
+        get() {
+            val r = Minis.dimens.radiusLg3.dp
+            return RoundedCornerShape(bottomStart = r, bottomEnd = r)
+        }
 }

@@ -51,6 +51,7 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
+import com.openminis.app.ui.tokens.MinisShape
 import com.openminis.app.R
 import com.openminis.app.tools.AgentPlanStore
 import com.openminis.app.ui.theme.m3Icon
@@ -236,7 +237,7 @@ internal fun PlanBoardBody(
                 // as the sub-agent chips. The row is full-width, so the
                 // finger target is horizontal, not vertical.
                 .heightIn(min = 36.dp)
-                .clip(RoundedCornerShape(10.dp))
+                .clip(MinisShape.field)
                 .pointerInput(expanded) {
                     // Directional swipe, one fire per gesture past 24dp.
                     // Keyed on `expanded` so the closure reads live state.
@@ -418,7 +419,7 @@ private fun PlanBoardRow(plan: AgentPlanStore.Plan, onRetry: (() -> Unit)? = nul
             .then(
                 if (retryable) {
                     Modifier
-                        .clip(RoundedCornerShape(10.dp))
+                        .clip(MinisShape.field)
                         .clickable(role = Role.Button, onClickLabel = retryLabel) { onRetry() }
                 } else {
                     Modifier

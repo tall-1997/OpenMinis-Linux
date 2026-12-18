@@ -410,7 +410,7 @@ internal fun ToolDetailSheet(
                                     .border(
                                         width = 0.5.dp,
                                         color = MinisTokens.colors.terminalBorder.tc,
-                                        shape = RoundedCornerShape(10.dp),
+                                        shape = RoundedCornerShape(dim.radiusMd3.dp),
                                     ),
                             ) {
                                 // [P1-14] Plain text — no SelectionContainer here. This whole subtree lives inside the ToolDetailSheet ModalBottomSheet (its own
@@ -811,7 +811,7 @@ internal fun ToolDetailSheet(
                                         .fillMaxWidth()
                                         .padding(horizontal = 12.dp)
                                         .aspectRatio(aspect)
-                                        .shadow(8.dp, RoundedCornerShape(10.dp))
+                                        .shadow(8.dp, RoundedCornerShape(dim.radiusMd3.dp))
                                         .clip(RoundedCornerShape(dim.radiusMd3.dp)),
                                 )
                             } else if (isLive) {
@@ -846,8 +846,8 @@ internal fun ToolDetailSheet(
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .padding(horizontal = 12.dp)
-                                        .background(ChatColors.toolBg, RoundedCornerShape(10.dp))
-                                        .border(0.5.dp, ChatColors.toolBorder, RoundedCornerShape(10.dp)),
+                                        .background(ChatColors.toolBg, RoundedCornerShape(dim.radiusMd3.dp))
+                                        .border(0.5.dp, ChatColors.toolBorder, RoundedCornerShape(dim.radiusMd3.dp)),
                                 ) {
                                     // Result header
                                     Row(
@@ -949,7 +949,7 @@ internal fun ToolDetailSheet(
                                         .fillMaxWidth()
                                         .aspectRatio(aspect)
                                         .clip(RoundedCornerShape(dim.radiusMd3.dp))
-                                        .border(0.5.dp, ChatColors.separator, RoundedCornerShape(10.dp)),
+                                        .border(0.5.dp, ChatColors.separator, RoundedCornerShape(dim.radiusMd3.dp)),
                                 )
                                 Spacer(modifier = Modifier.height(12.dp))
                             }

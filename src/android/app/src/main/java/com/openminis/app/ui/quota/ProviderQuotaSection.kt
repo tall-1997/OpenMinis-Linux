@@ -47,6 +47,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.openminis.app.ui.tokens.MinisShape
 import com.openminis.app.R
 import com.openminis.app.data.model.ProviderInstance
 import com.openminis.app.i18n.uppercaseForDisplay
@@ -134,7 +135,7 @@ fun ProviderQuotaSection(instance: ProviderInstance) {
             Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp)
-                .clip(RoundedCornerShape(14.dp))
+                .clip(MinisShape.tile)
                 .background(MaterialTheme.colorScheme.surfaceContainerLow),
         ) {
             SectionContent(st, display)
@@ -351,7 +352,7 @@ fun QuotaDetailSheet(
                     Modifier
                         .width(32.dp)
                         .height(4.dp)
-                        .background(LocalChatPalette.current.secondaryText.copy(alpha = 0.4f), RoundedCornerShape(2.dp)),
+                        .background(LocalChatPalette.current.secondaryText.copy(alpha = 0.4f), MinisShape.hairline),
                 )
             }
         },
@@ -463,7 +464,7 @@ private fun SheetSection(header: String?, content: @Composable ColumnScope.() ->
             Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp)
-                .clip(RoundedCornerShape(14.dp))
+                .clip(MinisShape.tile)
                 .background(MaterialTheme.colorScheme.surfaceContainerLow),
             content = content,
         )

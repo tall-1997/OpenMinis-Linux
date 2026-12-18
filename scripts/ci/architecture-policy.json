@@ -142,7 +142,7 @@
     "src/android/app/src/main/java/com/openminis/app/ui/chat/ChatToolDetailUI.kt": 1468,
     "src/android/app/src/main/java/com/openminis/app/ui/chat/ChatViewModel.kt": 4201,
     "src/android/app/src/main/java/com/openminis/app/ui/chat/ChatViewModelAgentLoopExt.kt": 1559,
-    "src/android/app/src/main/java/com/openminis/app/ui/chat/MinisTextKitGesture.kt": 1668,
+    "src/android/app/src/main/java/com/openminis/app/ui/chat/MinisTextKitGesture.kt": 1667,
     "src/android/app/src/main/java/com/openminis/app/ui/chat/MinisTextKitSelection.kt": 1244,
     "src/android/app/src/main/java/com/openminis/app/ui/chat/SessionMemorySheet.kt": 826,
     "src/android/app/src/main/java/com/openminis/app/ui/chat/StreamingMarkdownText.kt": 1398,

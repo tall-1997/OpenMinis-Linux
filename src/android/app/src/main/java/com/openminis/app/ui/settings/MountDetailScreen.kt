@@ -28,6 +28,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import com.openminis.app.ui.tokens.MinisShape
 import com.openminis.app.ui.components.MinisCenterTopBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -164,7 +165,7 @@ fun MountDetailScreen(
             Spacer(Modifier.height(20.dp))
             Surface(
                 color = MaterialTheme.colorScheme.surfaceContainerLow,
-                shape = RoundedCornerShape(12.dp),
+                shape = MinisShape.card,
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Row(
@@ -245,7 +246,7 @@ fun MountDetailScreen(
 private fun HeaderCard(entry: MountedFoldersStore.Entry) {
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainerLow,
-        shape = RoundedCornerShape(12.dp),
+        shape = MinisShape.card,
         modifier = Modifier.fillMaxWidth(),
     ) {
         Row(
@@ -255,7 +256,7 @@ private fun HeaderCard(entry: MountedFoldersStore.Entry) {
             Box(
                 modifier = Modifier
                     .size(36.dp)
-                    .clip(RoundedCornerShape(8.dp))
+                    .clip(MinisShape.small)
                     .background(monetIconTileColor(IosOrange)),
                 contentAlignment = Alignment.Center,
             ) {
@@ -308,7 +309,7 @@ private fun ActionRow(
 ) {
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainerLow,
-        shape = RoundedCornerShape(12.dp),
+        shape = MinisShape.card,
         modifier = Modifier
             .fillMaxWidth()
             .clickable(onClick = onClick),

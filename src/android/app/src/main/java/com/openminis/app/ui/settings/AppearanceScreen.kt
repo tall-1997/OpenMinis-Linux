@@ -1,5 +1,6 @@
 package com.openminis.app.ui.settings
 
+import com.openminis.app.ui.tokens.MinisShape
 import com.openminis.app.config.KEY_LANGUAGE
 import com.openminis.app.config.PREF_APPEARANCE
 import com.openminis.app.R
@@ -12,7 +13,6 @@ import com.openminis.app.data.repository.AppIconRepository
 import com.openminis.app.ui.components.MinisTextButton
 
 import android.content.Context
-import android.content.SharedPreferences
 import android.app.LocaleManager
 import android.os.Build
 import android.os.LocaleList
@@ -34,7 +34,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.KeyboardReturn
 import androidx.compose.material.icons.automirrored.outlined.Send
@@ -684,7 +683,7 @@ fun AppearanceScreen(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .aspectRatio(1f)
-                                .clip(RoundedCornerShape(18.dp))
+                                .clip(MinisShape.large)
                                 .border(
                                     width = if (isSelected) 2.dp else 0.5.dp,
                                     color = if (isSelected) {
@@ -692,7 +691,7 @@ fun AppearanceScreen(
                                     } else {
                                         MaterialTheme.colorScheme.outlineVariant
                                     },
-                                    shape = RoundedCornerShape(18.dp),
+                                    shape = MinisShape.large,
                                 ),
                         ) {
                             Image(
@@ -700,7 +699,7 @@ fun AppearanceScreen(
                                 contentDescription = null,
                                 modifier = Modifier
                                     .fillMaxSize()
-                                    .clip(RoundedCornerShape(18.dp)),
+                                    .clip(MinisShape.large),
                             )
                             if (isSelected) {
                                 Box(
@@ -763,6 +762,7 @@ fun AppearanceScreen(
                         }
                     },
                     leading = {
+                        // 旗帜 emoji 的字形尺寸，不是排版字号。
                         Text(lang.flag, fontSize = 22.sp, modifier = Modifier.width(30.dp))  // token-literal-ok: 旗帜 emoji 字形，字号即图形尺寸
                     },
                     showDivider = idx < languageOptions.size - 1,
