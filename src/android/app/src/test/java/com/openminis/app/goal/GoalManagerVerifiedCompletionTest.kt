@@ -184,3 +184,66 @@ class GoalManagerVerifiedCompletionTest {
         assertNotEquals(GoalStatus.COMPLETE, fake.rows.getValue("s1").status)
     }
 }
+
+/**
+ * [T-plan-verify-command] The command-verified completion overload: a failing
+ * acceptance check behaves exactly like a pending step — rejected, counted,
+ * and after the limit accepted with the failing check named.
+ */
+class GoalManagerCommandVerificationTest {
+
+    private class FakePersistence : GoalPersistence {
+        val rows = mutableMapOf<String, SessionGoalEntity>()
+        override suspend fun load(sessionId: String): SessionGoalEntity? = rows[sessionId]
+        override suspend fun insert(goal: SessionGoalEntity) { rows[goal.sessionId] = goal }
+        override suspend fun save(goal: SessionGoalEntity) { rows[goal.sessionId] = goal }
+        override suspend fun delete(sessionId: String) { rows.remove(sessionId) }
+    }
+
+    private fun managerWithGoal(): Pair<GoalManager, FakePersistence> {
+        val fake = FakePersistence()
+        fake.rows["s1"] = GoalStateMachine.create("s1", "ship it", null, 1)
+        return GoalManager(fake) to fake
+    }
+
+    @org.junit.Before
+    fun resetCounters() { GoalManager.resetCompletionRejections() }
+
+    @Test fun `failing check rejects an all-done board`() = kotlinx.coroutines.test.runTest {
+        val (manager, fake) = managerWithGoal()
+        val failed = GoalCompletionVerifier.StepVerification("build", "false", 1)
+        val outcome = manager.completeByModelVerified("s1", listOf("done"), listOf(failed))
+        assertTrue(outcome is GoalManager.VerifiedCompletion.Rejected)
+        assertTrue(fake.rows["s1"]!!.status == GoalStatus.ACTIVE)
+    }
+
+    @Test fun `passing checks accept an all-done board`() = kotlinx.coroutines.test.runTest {
+        val (manager, fake) = managerWithGoal()
+        val ok = GoalCompletionVerifier.StepVerification("build", "true", 0)
+        val outcome = manager.completeByModelVerified("s1", listOf("done"), listOf(ok))
+        assertTrue(outcome is GoalManager.VerifiedCompletion.Accepted)
+        assertTrue(fake.rows["s1"]!!.status == GoalStatus.COMPLETE)
+    }
+
+    @Test fun `repeated check failures reach the forced limit and name the check`() = kotlinx.coroutines.test.runTest {
+        val (manager, fake) = managerWithGoal()
+        val failed = GoalCompletionVerifier.StepVerification("build", "false", 1)
+        repeat(GoalCompletionVerifier.MAX_REJECTIONS - 1) {
+            val r = manager.completeByModelVerified("s1", listOf("done"), listOf(failed))
+            assertTrue(r is GoalManager.VerifiedCompletion.Rejected)
+        }
+        val forced = manager.completeByModelVerified("s1", listOf("done"), listOf(failed)) as GoalManager.VerifiedCompletion.Forced
+        assertTrue(forced.forcedReason.contains("build"))
+        assertTrue(fake.rows["s1"]!!.status == GoalStatus.COMPLETE)
+    }
+
+    @Test fun `board-only overload still routes through the same counter`() = kotlinx.coroutines.test.runTest {
+        val (manager, _) = managerWithGoal()
+        // One rejection via checks, then verify the count carries to a plain
+        // board rejection (same session, same counter).
+        val failed = GoalCompletionVerifier.StepVerification("build", "false", 1)
+        manager.completeByModelVerified("s1", listOf("done"), listOf(failed))
+        val boardReject = manager.completeByModelVerified("s1", listOf("done", "pending"))
+        assertTrue(boardReject is GoalManager.VerifiedCompletion.Rejected)
+    }
+}

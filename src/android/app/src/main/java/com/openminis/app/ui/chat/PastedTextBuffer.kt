@@ -41,6 +41,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
+import com.openminis.app.ui.tokens.MinisTypography
 
 /**
  * [T-android-paste-placeholder] A long block of text the user pasted, held out
@@ -382,7 +383,7 @@ fun PastedTextChip(
     onRemove: () -> Unit,
 ) {
     var showPreview by remember(pasted.id) { mutableStateOf(false) }
-    val chipShape = RoundedCornerShape(8.dp)
+    val chipShape = Shapes.small
     Box(modifier = Modifier.size(width = 72.dp, height = 70.dp)) {
         Column(
             modifier = Modifier
@@ -399,7 +400,7 @@ fun PastedTextChip(
                 // Text-file glyph: this IS a block of text, and on send it
                 // becomes a text/plain mediaRef — the same icon the message
                 // bubble will show for it afterwards.
-                Icons.AutoMirrored.Filled.TextSnippet,
+                m3Icon(Icons.AutoMirrored.Filled.TextSnippet),
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.size(20.dp),
@@ -407,13 +408,13 @@ fun PastedTextChip(
             Spacer(modifier = Modifier.height(2.dp))
             Text(
                 text = "#${pasted.id}",
-                style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
+                style = MaterialTheme.typography.labelSmall.copy(fontSize = MinisTypography.chip),
                 color = MaterialTheme.colorScheme.onSurface,
                 maxLines = 1,
             )
             Text(
                 text = "${pasted.text.length}",
-                style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp),
+                style = MaterialTheme.typography.labelSmall.copy(fontSize = MinisTypography.cap2),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
             )
@@ -465,7 +466,7 @@ private fun PastedTextPreviewDialog(
 ) {
     Dialog(onDismissRequest = onDismiss) {
         Surface(
-            shape = RoundedCornerShape(16.dp),
+            shape = Shapes.medium,
             color = MaterialTheme.colorScheme.surface,
             tonalElevation = 6.dp,
         ) {

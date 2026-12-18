@@ -45,6 +45,7 @@ import com.openminis.app.ui.components.MinisSheetDragPill
 import com.openminis.app.ui.theme.ChatColors
 import com.openminis.app.ui.theme.m3Icon
 import kotlinx.coroutines.launch
+import com.openminis.app.ui.tokens.MinisTypography
 
 /**
  * Standardized half-screen modal sheet used by every popup launched from the
@@ -222,7 +223,7 @@ fun StandardChatSheetHeader(
         Spacer(modifier = Modifier.weight(1f))
         Text(
             text = title,
-            fontSize = 16.sp,
+            fontSize = MinisTypography.titleLg,
             fontWeight = FontWeight.SemiBold,
             color = ChatColors.primaryText,
             maxLines = 1,
@@ -233,7 +234,7 @@ fun StandardChatSheetHeader(
         if (onToggleExpand != null) {
             IconButton(onClick = onToggleExpand) {
                 Icon(
-                    imageVector = if (expanded) m3Icon(Icons.Outlined.FullscreenExit) else m3Icon(Icons.Outlined.Fullscreen),
+                    imageVector = m3Icon(if (expanded) Icons.Outlined.FullscreenExit else Icons.Outlined.Fullscreen),
                     contentDescription = stringResource(
                         if (expanded) R.string.standard_sheet_collapse else R.string.standard_sheet_expand,
                     ),

@@ -372,6 +372,18 @@
     <string name="token_usage_context_window">上下文窗口</string>
     <string name="token_usage_context_percent">上下文占用</string>
     <string name="token_usage_max_output">最大輸出</string>
+    <string name="token_usage_section_breakdown">組成</string>
+    <string name="token_usage_breakdown_hint">估計 ±10% — 下一次請求實際攜帶的內容</string>
+    <string name="token_usage_block_system_tools">系統與工具</string>
+    <string name="token_usage_block_skills_mcps">技能與 MCP</string>
+    <string name="token_usage_block_memory">記憶</string>
+    <string name="token_usage_block_runtime_tail">每輪上下文</string>
+    <string name="token_usage_block_goal_plan">目標與計畫</string>
+    <string name="token_usage_block_tool_schemas">工具結構定義</string>
+    <string name="token_usage_block_history">對話</string>
+    <string name="token_usage_block_pending">尚未送出的附件</string>
+    <string name="token_usage_breakdown_estimated">估計</string>
+    <string name="token_usage_breakdown_measured">實測</string>
     <string name="token_usage_section_thinking">思考</string>
     <string name="token_usage_thinking_label">思考</string>
     <string name="token_usage_thinking_level">級別</string>
@@ -653,6 +665,7 @@
     <string name="appearance_context_glow_subtitle">上下文接近上限時輸入框邊緣跑馬燈式發光</string>
     <string name="chat_usage_footer_tokens">↑ %1$s ↓ %2$s</string>
     <string name="chat_usage_footer_cache">快取 %1$d%%</string>
+    <string name="chat_usage_footer_speed">%1$d tok/s</string>
     <string name="appearance_section_grouping">分組</string>
     <string name="appearance_auto_grouping">自動分組</string>
     <string name="appearance_auto_grouping_subtitle">把新對話歸入相符的群組</string>
@@ -1108,6 +1121,13 @@
     <string name="model_group_detail_name">名稱</string>
     <string name="model_group_detail_the_label_shown_in_the_model_picker_save">在模型選擇器裡顯示的標籤。點擊其他位置時自動儲存。</string>
     <string name="model_group_detail_routing_strategy">路由策略</string>
+    <string name="model_group_detail_more_strategies">更多策略</string>
+    <string name="model_group_detail_fewer_strategies">收合更多策略</string>
+    <string name="model_connection_title">模型與連線</string>
+    <string name="model_connection_providers_count">%1$d 個供應商 · %2$d 個模型</string>
+    <string name="model_connection_groups_count">%1$d 個群組</string>
+    <string name="model_connection_auto_groups">自動群組</string>
+    <string name="model_connection_not_set">未設定</string>
     <string name="model_group_detail_routing_quota_window_footer">主要成員服務至視窗配額耗盡，之後由下一位成員接手，直到視窗重置。</string>
     <string name="model_group_detail_routing_round_robin_footer">依順序輪流切換成員，每次呼叫輪換一位。</string>
     <string name="model_group_detail_routing_smart_footer">輕量請求發給最後一位（省錢）成員；長或複雜的請求發給第一位（效能強）成員。</string>
@@ -2222,6 +2242,9 @@
     <string name="cot_translate_settings_language">目標語言</string>
     <string name="cot_translate_privacy_notice">展開的思考內容會傳送至所選翻譯服務，可能包含私人程式碼或對話細節。</string>
     <string name="cot_translate_anonymous_notice">Bing 與 Google 匿名介面無需登入或 API Key，但可能拒絕或限制請求。</string>
+    <string name="cot_translate_retry">重試</string>
+    <string name="cot_translate_privacy_accept">開啟</string>
+    <string name="cot_translate_privacy_decline">取消</string>
     <string name="git_panel_staged">已暫存</string>
     <string name="git_panel_changes_section">變更</string>
     <string name="git_panel_stats_files">已變更 %1$d 個檔案</string>
@@ -2607,7 +2630,6 @@
     <string name="config_affects_later">這項變更可能影響之後的工具呼叫。</string>
     <string name="config_reversible">可以還原，但值得先看一眼。</string>
     <!-- backfill: strings_chat.xml -->
-    <string name="crash_recovery_snackbar">上一次生成被中斷（模型 %1$s，開始於 %2$s）——中斷前產生的內容已保存在對話中</string>
     <!-- backfill: strings.xml -->
     <string name="delete_named">要刪除 %1$s 嗎？</string>
     <string name="display_regex_pattern">規則式</string>
@@ -3100,6 +3122,7 @@
     <string name="quota_unsupported_no_api">這個供應商不提供餘額或配額查詢。</string>
     <string name="quota_unsupported_passive">這個供應商只在回應時附帶配額資訊；尚不支援顯示。</string>
     <string name="quota_unsupported_probe_failed">這個端點沒有回應餘額查詢。Minis 明天會再查，或點按重新整理立即查詢。</string>
+    <string name="quota_unsupported_insecure">這個端點使用未加密的 http，因此已關閉餘額查詢。聊天功能不受影響。</string>
     <string name="quota_unsupported_type">尚不支援這個供應商的餘額查詢。</string>
     <string name="quota_unsupported_unknown_endpoint">這個端點無法使用餘額查詢。</string>
     <string name="quota_updated">已更新</string>
@@ -3356,8 +3379,6 @@
  <string name="perm_full_access_confirm">確認啟用</string>
  <string name="perm_guarded_risk_reason">確認這條風險指令</string>
  <string name="perm_guarded_risk_message">自主模式判定這條指令有風險，確認一次後才會執行。</string>
-    <string name="model_connection_title">模型與連線</string>
-    <string name="quota_unsupported_insecure">這個端點使用未加密的 http，因此已關閉餘額查詢。聊天功能不受影響。</string>
  <!-- Sub-agent phase & tool labels -->
  <string name="subagent_phase_thinking">思考中…</string>
  <string name="subagent_phase_calling">呼叫工具中…</string>
@@ -3373,18 +3394,48 @@
  <string name="subagent_tool_browser">瀏覽器</string>
  <string name="subagent_tool_memory">記憶</string>
  <string name="subagent_tool_spawn">子代理</string>
- <!-- [T-tool-detail-i18n] -->
- <string name="tool_detail_title">Minis Computer</string>
- <string name="tool_detail_open_full_output">開啟完整輸出</string>
- <string name="tool_detail_open_in_terminal">在終端機中開啟</string>
- <string name="tool_detail_open_in_session_browser">在工作階段瀏覽器中開啟</string>
- <!-- [T-a11y-cd-labels] -->
- <string name="cd_browser_screenshot">瀏覽器截圖</string>
- <string name="cd_withdraw_queued_message">撤回排隊中的訊息</string>
- <string name="cd_image_attachment">圖片附件</string>
- <string name="cd_play_video">播放影片</string>
- <string name="cd_copy_code">複製程式碼</string>
- <string name="chat_usage_footer_reasoning">思考 %1$d tokens（未回傳正文）</string>
-    <string name="mcp_lemon_panel">工具目錄面板</string>
-    <string name="mcp_lemon_panel_sub">%1$d 個裝置工具（系統、檔案、應用程式、網路、核心、偵錯）經由本伺服器與安全閘門執行</string>
+<!-- Tool detail sheet labels -->
+<!-- [T-tool-detail-i18n] -->
+<!-- [T-a11y-cd-labels] -->
+<string name="tool_detail_title">Minis Computer</string>
+<string name="tool_detail_open_full_output">開啟完整輸出</string>
+<string name="tool_detail_open_in_terminal">在終端機中開啟</string>
+<string name="tool_detail_open_in_session_browser">在工作階段瀏覽器中開啟</string>
+<string name="chat_menu_session_resources">工作階段資源</string>
+<string name="session_res_title">工作階段資源</string>
+<string name="session_res_subtitle">僅作用於本工作階段</string>
+<string name="session_res_skills">技能</string>
+<string name="session_res_skills_sub">本工作階段可用的技能包</string>
+<string name="session_res_mcp">MCP</string>
+<string name="session_res_mcp_sub">已連線的 MCP 伺服器與工具</string>
+<string name="session_res_memory">記憶</string>
+<string name="session_res_memory_sub">本工作階段寫入的日誌與召回</string>
+<string name="session_res_tokens">Token 用量</string>
+<string name="session_res_tokens_sub">本工作階段的輸入/輸出與快取命中</string>
+<string name="session_res_lemon">小檸檬工具台</string>
+<string name="session_res_lemon_sub">363 個裝置工具 · 面板</string>
+<string name="session_res_experimental">實驗性</string>
+<string name="session_res_perm_title">權限模式：%1$s</string>
+<string name="session_res_perm_ask">逐次核准</string>
+<string name="session_res_perm_auto">部分授權</string>
+<string name="session_res_perm_full">完整授權</string>
+<string name="session_res_perm_hint">點按切換：核准 → 部分授權 → 完整授權</string>
+<string name="session_res_cache_title">增強快取</string>
+<string name="session_res_cache_sub">僅對 Anthropic 供應商生效，依工作階段前綴快取</string>
+<string name="session_res_fast_title">高速模式</string>
+<string name="session_res_fast_sub">僅對支援 priority processing 的供應商生效（OpenAI / xAI）</string>
+<string name="session_res_compact_title">自動壓縮</string>
+<string name="session_res_compact_sub">上下文接近上限時自動摺疊早期訊息</string>
+<string name="session_res_close">關閉</string>
+<string name="mcp_lemon_panel">工具目錄面板</string>
+<string name="mcp_lemon_panel_sub">%1$d 個裝置工具（系統、檔案、應用程式、網路、核心、偵錯）經由本伺服器與安全閘門執行</string>
+<string name="slash_thinking_unsupported_detail">目前模型沒有思考檔位，/thinking 無效果</string>
+<string name="slash_unknown_command">未知指令：%1$s（可用指令見 / 面板）</string>
+<string name="cd_browser_screenshot">瀏覽器截圖</string>
+<string name="cd_withdraw_queued_message">撤回排隊中的訊息</string>
+<string name="cd_image_attachment">圖片附件</string>
+<string name="cd_play_video">播放影片</string>
+<string name="cd_copy_code">複製程式碼</string>
+<string name="chat_usage_footer_reasoning">思考 %1$d tokens（未回傳正文）</string>
+    <string name="crash_recovery_snackbar">上一次生成被中斷（模型 %1$s，開始於 %2$s）——中斷前產生的內容已保存在對話中</string>
 </resources>

@@ -52,13 +52,15 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.openminis.app.R
 import androidx.annotation.StringRes
+import com.openminis.app.R
 import com.openminis.app.service.SubAgentActivityTracker
 import com.openminis.app.service.SubAgentPhase
 import com.openminis.app.tools.SubAgentRunner
 import com.openminis.app.ui.markdown.MarkdownText
 import com.openminis.app.ui.theme.ChatColors
+import com.openminis.app.ui.tokens.MinisShape
+import com.openminis.app.ui.tokens.MinisTypography
 import com.openminis.app.ui.theme.m3Icon
 
 /**
@@ -138,6 +140,9 @@ private fun SubAgentChip(
     onClick: () -> Unit,
     onStop: () -> Unit,
 ) {
+    // [T-subagent-phase-key] member.phase is an ASCII SubAgentPhase key;
+    // blank (runner has not reported yet) parses as THINKING — same default
+    // the old display fallback ("思考中") produced.
     val phase = SubAgentPhase.fromKey(member.phase)
     val bg = phaseColor(phase)
     val title = member.title.ifBlank { stringResource(R.string.subagent_fallback_label) }
@@ -145,7 +150,7 @@ private fun SubAgentChip(
         modifier = Modifier
             .widthIn(max = 240.dp)
             .height(36.dp)
-            .background(bg, RoundedCornerShape(12.dp))
+            .background(bg, MinisShape.card)
             .clickable(onClick = onClick)
             .padding(start = 11.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -173,7 +178,7 @@ private fun SubAgentChip(
         Text(
             text = status,
             color = Color.White.copy(alpha = 0.82f),
-            fontSize = 11.sp,
+            fontSize = MinisTypography.cap,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.widthIn(max = 120.dp),
@@ -183,7 +188,7 @@ private fun SubAgentChip(
             Text(
                 text = stringResource(R.string.subagent_badge_count, member.index, member.total),
                 color = Color.White.copy(alpha = 0.85f),
-                fontSize = 11.sp,
+                fontSize = MinisTypography.cap,
                 maxLines = 1,
             )
         }
@@ -215,8 +220,9 @@ private fun SubAgentDetailSheet(
     onDismiss: () -> Unit,
     onStop: (String) -> Unit = {},
 ) {
-    // [T-subagent-phase-key] Enum drives colour/animation; the label is what the
-    // user reads. Inactive members have no phase (terminal banner instead).
+    // [T-subagent-phase-key] Enum + localized label: the enum drives colour
+    // and animation, the label is what the user reads. Inactive members have
+    // no phase — they render the terminal "ended" banner instead.
     val activePhase = SubAgentPhase.fromKey(member.phase).takeIf { isActive }
     val phaseLabel = activePhase?.let { stringResource(it.labelRes()) }
         ?: stringResource(R.string.scheduled_task_state_ended)
@@ -256,7 +262,7 @@ private fun SubAgentDetailSheet(
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = memberLabel(member),
-                        fontSize = 16.sp,
+                        fontSize = MinisTypography.titleLg,
                         fontWeight = FontWeight.SemiBold,
                         color = ChatColors.primaryText,
                         maxLines = 1,
@@ -275,7 +281,7 @@ private fun SubAgentDetailSheet(
                                 )
                             } else null,
                         ).joinToString(" · "),
-                        fontSize = 12.sp,
+                        fontSize = MinisTypography.foot,
                         color = ChatColors.primaryText.copy(alpha = 0.55f),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -285,7 +291,7 @@ private fun SubAgentDetailSheet(
                     Icon(
                         m3Icon(Icons.Filled.Stop),
                         contentDescription = stringResource(R.string.subagent_stop_desc, member.title),
-                        tint = com.openminis.app.ui.theme.IosRed,
+                        tint = Color(0xFFFF3B30),
                     )
                 }
             }
@@ -310,7 +316,7 @@ private fun SubAgentDetailSheet(
                             TypingIndicator()
                             Text(
                                 text = stringResource(R.string.subagent_waiting_first_output),
-                                fontSize = 13.sp,
+                                fontSize = MinisTypography.body,
                                 color = ChatColors.primaryText.copy(alpha = 0.6f),
                                 modifier = Modifier.padding(start = 8.dp),
                             )
@@ -339,8 +345,8 @@ private fun SubAgentDetailSheet(
                             markdown = step.body,
                             color = ChatColors.primaryText,
                             style = TextStyle(
-                                fontSize = 15.sp,
-                                lineHeight = 22.sp,
+                                fontSize = MinisTypography.title,
+                                lineHeight = MinisTypography.lineTitle,
                                 color = ChatColors.primaryText,
                             ),
                         )
@@ -374,9 +380,9 @@ private fun SubAgentSteerRow(memberId: String) {
             androidx.compose.material3.OutlinedTextField(
                 value = text,
                 onValueChange = { text = it },
-                placeholder = { Text(stringResource(R.string.subagent_steer_hint), fontSize = 13.sp, maxLines = 1) },
+                placeholder = { Text(stringResource(R.string.subagent_steer_hint), fontSize = MinisTypography.body, maxLines = 1) },
                 modifier = Modifier.weight(1f),
-                textStyle = TextStyle(fontSize = 14.sp, color = ChatColors.primaryText),
+                textStyle = TextStyle(fontSize = MinisTypography.bodyLg, color = ChatColors.primaryText),
                 singleLine = true,
             )
             Spacer(modifier = Modifier.width(8.dp))
@@ -395,19 +401,21 @@ private fun SubAgentSteerRow(memberId: String) {
         }
         feedback?.let {
             Spacer(modifier = Modifier.height(4.dp))
-            Text(text = it, fontSize = 11.sp, color = ChatColors.primaryText.copy(alpha = 0.55f))
+            Text(text = it, fontSize = MinisTypography.cap, color = ChatColors.primaryText.copy(alpha = 0.55f))
         }
     }
 }
 
 @Composable
 private fun PhaseBanner(phase: SubAgentPhase?, label: String, tool: String) {
-    val color = phase?.let { phaseColor(it) } ?: com.openminis.app.ui.theme.IosBlue
+    // Null phase = the member already finished: the terminal banner keeps the
+    // calm blue the old unknown-phase fallthrough used.
+    val color = phase?.let { phaseColor(it) } ?: ChatColors.thinking
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(color.copy(alpha = 0.12f), RoundedCornerShape(10.dp))
-            .border(0.5.dp, color.copy(alpha = 0.35f), RoundedCornerShape(10.dp))
+            .background(color.copy(alpha = 0.12f), MinisShape.field)
+            .border(0.5.dp, color.copy(alpha = 0.35f), MinisShape.field)
             .padding(horizontal = 12.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -416,7 +424,7 @@ private fun PhaseBanner(phase: SubAgentPhase?, label: String, tool: String) {
                 .background(color, RoundedCornerShape(999.dp))
                 .padding(horizontal = 8.dp, vertical = 2.dp),
         ) {
-            Text(text = label, color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+            Text(text = label, color = Color.White, fontSize = MinisTypography.foot, fontWeight = FontWeight.SemiBold)
         }
         if (phase == SubAgentPhase.THINKING || phase == SubAgentPhase.REPLYING || phase == SubAgentPhase.RUNNING) {
             Spacer(modifier = Modifier.padding(start = 4.dp))
@@ -425,7 +433,7 @@ private fun PhaseBanner(phase: SubAgentPhase?, label: String, tool: String) {
         if (tool.isNotBlank()) {
             Text(
                 text = subAgentToolTitle(tool, ""),
-                fontSize = 13.sp,
+                fontSize = MinisTypography.body,
                 fontWeight = FontWeight.Medium,
                 color = ChatColors.primaryText,
                 maxLines = 1,
@@ -438,9 +446,9 @@ private fun PhaseBanner(phase: SubAgentPhase?, label: String, tool: String) {
 
 @Composable
 private fun ToolStepBody(step: SubAgentActivityTracker.Step) {
-    // [T-android-chat-strings-resource] Display labels only — the when below
-    // that feeds phaseColor keeps the raw literals, which are DATA keys the
-    // tracker service also emits and compares against.
+    // [T-subagent-phase-key] Display labels only — phase colour now takes
+    // the SubAgentPhase enum, so the status→colour mapping below no longer
+    // leans on display strings.
     val status = when (step.status) {
         "running" -> stringResource(R.string.subagent_status_running)
         "streaming", "pending" -> stringResource(R.string.subagent_status_calling_tool)
@@ -452,26 +460,29 @@ private fun ToolStepBody(step: SubAgentActivityTracker.Step) {
         modifier = Modifier
             .fillMaxWidth()
             .padding(start = 12.dp, top = 4.dp, bottom = 4.dp)
-            .background(ChatColors.secondaryBg, RoundedCornerShape(10.dp))
+            .background(ChatColors.secondaryBg, MinisShape.field)
             .padding(10.dp),
     ) {
         Text(
             text = status,
-            fontSize = 11.sp,
+            fontSize = MinisTypography.cap,
             fontWeight = FontWeight.SemiBold,
             // Failed reads as error-red, matching the main timeline's tool
             // failure colour — orange was reserved for the in-flight phase.
             color = if (step.status == "failed") ToolErrorColor else phaseColor(
- if (step.status == "running" || step.status == "success") SubAgentPhase.RUNNING
- else SubAgentPhase.CALLING,
+                if (step.status == "running" || step.status == "success") {
+                    SubAgentPhase.RUNNING
+                } else {
+                    SubAgentPhase.CALLING
+                },
             ),
         )
         if (step.toolArgs.isNotBlank()) {
             Spacer(modifier = Modifier.height(6.dp))
-            Text(text = stringResource(R.string.subagent_args_label), fontSize = 11.sp, color = ChatColors.primaryText.copy(alpha = 0.5f))
+            Text(text = stringResource(R.string.subagent_args_label), fontSize = MinisTypography.codeSm, color = ChatColors.primaryText.copy(alpha = 0.5f))
             Text(
                 text = step.toolArgs,
-                fontSize = 12.sp,
+                fontSize = MinisTypography.codeFoot,
                 fontFamily = FontFamily.Monospace,
                 color = ChatColors.primaryText,
                 modifier = Modifier
@@ -481,11 +492,11 @@ private fun ToolStepBody(step: SubAgentActivityTracker.Step) {
         }
         if (step.body.isNotBlank()) {
             Spacer(modifier = Modifier.height(6.dp))
-            Text(text = stringResource(R.string.subagent_result_label), fontSize = 11.sp, color = ChatColors.primaryText.copy(alpha = 0.5f))
+            Text(text = stringResource(R.string.subagent_result_label), fontSize = MinisTypography.cap, color = ChatColors.primaryText.copy(alpha = 0.5f))
             Text(
                 text = step.body,
-                fontSize = 12.sp,
-                lineHeight = 16.sp,
+                fontSize = MinisTypography.codeFoot,
+                lineHeight = MinisTypography.lineNote,
                 color = ChatColors.primaryText,
                 modifier = Modifier
                     .heightIn(max = 180.dp)
@@ -501,11 +512,11 @@ private fun UserTaskBubble(title: String) {
         Text(
             text = title.ifBlank { stringResource(R.string.subagent_task_fallback) },
             color = ChatColors.primaryText,
-            fontSize = 14.sp,
-            lineHeight = 20.sp,
+            fontSize = MinisTypography.bodyLg,
+            lineHeight = MinisTypography.lineBodyLg,
             modifier = Modifier
                 .widthIn(max = 280.dp)
-                .background(ChatColors.userBubble, RoundedCornerShape(16.dp))
+                .background(ChatColors.userBubble, MinisShape.medium)
                 .padding(horizontal = 12.dp, vertical = 8.dp),
         )
     }
@@ -521,48 +532,54 @@ private fun memberLabel(member: SubAgentActivityTracker.Member): String =
         member.title.ifBlank { stringResource(R.string.subagent_fallback_label) }
     }
 
+// [T-subagent-phase-key] Colour keyed on the enum, not on display text.
+// [T-accent-tokens] Named iOS tokens instead of raw hex: the settings chrome
+// already owns this palette, and the four literals were invisible to the token
+// ratchet (and to the AccentTokens contract note).
 private fun phaseColor(phase: SubAgentPhase): Color = when (phase) {
- SubAgentPhase.CALLING -> com.openminis.app.ui.theme.IosOrange
- SubAgentPhase.RUNNING -> com.openminis.app.ui.theme.IosGreen
- SubAgentPhase.REPLYING -> com.openminis.app.ui.theme.IosIndigo
- SubAgentPhase.THINKING -> com.openminis.app.ui.theme.IosBlue
+    SubAgentPhase.CALLING -> com.openminis.app.ui.theme.IosOrange
+    SubAgentPhase.RUNNING -> com.openminis.app.ui.theme.IosGreen
+    SubAgentPhase.REPLYING -> com.openminis.app.ui.theme.IosIndigo
+    SubAgentPhase.THINKING -> com.openminis.app.ui.theme.IosBlue
 }
 
 /** [T-subagent-phase-key] Localized label for a phase. */
 @StringRes
 private fun SubAgentPhase.labelRes(): Int = when (this) {
- SubAgentPhase.THINKING -> R.string.subagent_phase_thinking
- SubAgentPhase.CALLING -> R.string.subagent_phase_calling
- SubAgentPhase.RUNNING -> R.string.subagent_phase_running
- SubAgentPhase.REPLYING -> R.string.subagent_phase_replying
+    SubAgentPhase.THINKING -> R.string.subagent_phase_thinking
+    SubAgentPhase.CALLING -> R.string.subagent_phase_calling
+    SubAgentPhase.RUNNING -> R.string.subagent_phase_running
+    SubAgentPhase.REPLYING -> R.string.subagent_phase_replying
 }
 
 /**
- * [T-android-chat-strings-resource] Tool label as a string resource. A result of 0 means the
- * tool is unknown (the caller renders the raw name: it is model-emitted data,
- * not a label this app owns). Composable-free so any layer can map names.
+ * [T-subagent-phase-key] Tool label as a string resource. 0 = unknown tool
+ * (the caller renders the raw tool name — it is model-emitted data, not a
+ * label we own). Composable-free so any layer can map names to resources.
  */
 @StringRes
 internal fun subAgentToolLabelRes(name: String): Int = when (name) {
- "shell_execute", "shell_exec", "env_exec" -> R.string.subagent_tool_shell
- "file_read" -> R.string.subagent_tool_read
- "file_write" -> R.string.subagent_tool_write
- "file_edit", "multi_edit" -> R.string.subagent_tool_edit
- "grep_source", "grep" -> R.string.subagent_tool_grep
- "web_search", "clientfn_web_search" -> R.string.subagent_tool_web_search
- "web_fetch" -> R.string.subagent_tool_web_fetch
- "browser_use" -> R.string.subagent_tool_browser
- "memory_get", "memory_write" -> R.string.subagent_tool_memory
- "spawn_agent", "dispatch_agents" -> R.string.subagent_tool_spawn
- else -> 0
+    "shell_execute", "shell_exec", "env_exec" -> R.string.subagent_tool_shell
+    "file_read" -> R.string.subagent_tool_read
+    "file_write" -> R.string.subagent_tool_write
+    "file_edit", "multi_edit" -> R.string.subagent_tool_edit
+    "grep_source", "grep" -> R.string.subagent_tool_grep
+    "web_search", "clientfn_web_search" -> R.string.subagent_tool_web_search
+    "web_fetch" -> R.string.subagent_tool_web_fetch
+    "browser_use" -> R.string.subagent_tool_browser
+    "memory_get", "memory_write" -> R.string.subagent_tool_memory
+    "spawn_agent", "dispatch_agents" -> R.string.subagent_tool_spawn
+    else -> 0
 }
 
+// [T-android-chat-strings-resource] Composable so the display label comes
+// from resources; callers render it directly in composition.
 @Composable
 internal fun subAgentToolTitle(name: String, args: String): String {
- val res = subAgentToolLabelRes(name)
- val label = if (res == 0) name else stringResource(res)
- val preview = if (args.isBlank()) "" else SubAgentRunner.previewToolArgs(args).take(42)
- return if (preview.isBlank()) label else "$label · $preview"
+    val res = subAgentToolLabelRes(name)
+    val label = if (res == 0) name else stringResource(res)
+    val preview = if (args.isBlank()) "" else SubAgentRunner.previewToolArgs(args).take(42)
+    return if (preview.isBlank()) label else "$label · $preview"
 }
 
 @Composable

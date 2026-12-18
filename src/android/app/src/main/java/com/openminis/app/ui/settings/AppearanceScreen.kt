@@ -1,5 +1,6 @@
 package com.openminis.app.ui.settings
 
+import com.openminis.app.ui.tokens.MinisShape
 import com.openminis.app.config.KEY_LANGUAGE
 import com.openminis.app.config.PREF_APPEARANCE
 import com.openminis.app.R
@@ -12,7 +13,6 @@ import com.openminis.app.data.repository.AppIconRepository
 import com.openminis.app.ui.components.MinisTextButton
 
 import android.content.Context
-import android.content.SharedPreferences
 import android.app.LocaleManager
 import android.os.Build
 import android.os.LocaleList
@@ -34,7 +34,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.KeyboardReturn
 import androidx.compose.material.icons.automirrored.outlined.Send
@@ -69,6 +68,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import com.openminis.app.ui.theme.m3Icon
 import kotlinx.coroutines.withContext
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -119,18 +119,18 @@ const val KEY_FONT_CHAT_INPUT = "font_chat_input"  // Int scale level -2..3
 const val KEY_FONT_MESSAGE = "font_message"        // Int scale level -2..3
 const val KEY_FONT_APP_BASE = "font_app_base"      // Int scale level -2..3
 /** True when Enter (without Shift) sends the message (iOS returnKeyBehavior == 1); default 0 = newline. */
-fun returnKeySendsMessage(context: Context): Boolean = getAppearancePrefs(context).getInt(KEY_RETURN_KEY_BEHAVIOR, 0) == 1
+fun returnKeySendsMessage(context: Context): Boolean = getAppearancePrefs(context).int(KEY_RETURN_KEY_BEHAVIOR, 0) == 1
 
-fun keepScreenAwakeEnabled(context: Context): Boolean = getAppearancePrefs(context).getBoolean(KEY_KEEP_SCREEN_AWAKE, false)
+fun keepScreenAwakeEnabled(context: Context): Boolean = getAppearancePrefs(context).bool(KEY_KEEP_SCREEN_AWAKE, false)
 
 /** [T-android-auto-grouping] Default ON — see [KEY_AUTO_GROUPING]. */
-fun autoGroupingEnabled(context: Context): Boolean = getAppearancePrefs(context).getBoolean(KEY_AUTO_GROUPING, true)
+fun autoGroupingEnabled(context: Context): Boolean = getAppearancePrefs(context).bool(KEY_AUTO_GROUPING, true)
 
 /** Default ON — pill shows up on scroll for everyone unless explicitly disabled. */
-fun showChatTitleEnabled(context: Context): Boolean = getAppearancePrefs(context).getBoolean(KEY_SHOW_CHAT_TITLE, true)
+fun showChatTitleEnabled(context: Context): Boolean = getAppearancePrefs(context).bool(KEY_SHOW_CHAT_TITLE, true)
 
 /** [T-thinking-auto-expand-toggle] Default ON: a new streaming thinking block opens expanded. */
-fun autoExpandThinkingEnabled(context: Context): Boolean = getAppearancePrefs(context).getBoolean(KEY_AUTO_EXPAND_THINKING, true)
+fun autoExpandThinkingEnabled(context: Context): Boolean = getAppearancePrefs(context).bool(KEY_AUTO_EXPAND_THINKING, true)
 
 /** Font scale levels matching iOS: XS(-2) Small(-1) Default(0) Medium(1) Large(2) XL(3) */
 // [T-android-app-icon-tile-max-width] Upper bound for one icon tile (matches the 192px rasterization; uncapped tiles blurred at ~380dp on tablets).
@@ -174,14 +174,14 @@ private val languageOptions = listOf(
     LanguageOption("pt-BR", "\uD83C\uDDE7\uD83C\uDDF7", "Portugu\u00EAs (Brasil)"),
 )
 
-fun getAppearancePrefs(context: Context): SharedPreferences =
-    context.getSharedPreferences(PREF_APPEARANCE, Context.MODE_PRIVATE)
+fun getAppearancePrefs(context: Context): com.openminis.app.config.PrefsHandle =
+    com.openminis.app.config.Prefs.file(PREF_APPEARANCE)
 
 fun getThemeMode(context: Context): Int =
-    getAppearancePrefs(context).getInt(KEY_THEME_MODE, 0)
+    getAppearancePrefs(context).int(KEY_THEME_MODE, 0)
 
 fun getFontScale(context: Context, key: String): Float =
-    fontScaleForLevel(getAppearancePrefs(context).getInt(key, 0))
+    fontScaleForLevel(getAppearancePrefs(context).int(key, 0))
 
 fun fontScaleForLevel(level: Int): Float {
     val idx = fontScaleValues.indexOf(level).coerceIn(0, fontScaleMultipliers.lastIndex)
@@ -227,29 +227,29 @@ fun AppearanceScreen(
     LaunchedEffect(Unit) {
         withContext(kotlinx.coroutines.Dispatchers.IO) {
             val p = prefs.value
-            themeMode = p.getInt(KEY_THEME_MODE, 0)
-            launchSession = p.getInt(KEY_LAUNCH_SESSION, 0)
-            returnKeyBehavior = p.getInt(KEY_RETURN_KEY_BEHAVIOR, 0)
-            keepScreenAwake = p.getBoolean(KEY_KEEP_SCREEN_AWAKE, false)
+            themeMode = p.int(KEY_THEME_MODE, 0)
+            launchSession = p.int(KEY_LAUNCH_SESSION, 0)
+            returnKeyBehavior = p.int(KEY_RETURN_KEY_BEHAVIOR, 0)
+            keepScreenAwake = p.bool(KEY_KEEP_SCREEN_AWAKE, false)
             highRefresh = com.openminis.app.ui.HighRefreshRate.enabled(context)
-            showFloatingToolBar = p.getBoolean(KEY_SHOW_FLOATING_TOOL_BAR, true)
-            showCompletedToolCards = p.getBoolean(KEY_SHOW_COMPLETED_TOOL_CARDS, false)
-            showSubAgentBar = p.getBoolean(KEY_SHOW_SUBAGENT_BAR, DEFAULT_SHOW_SUB_AGENT_BAR)
-            showMicButton = p.getBoolean(KEY_SHOW_MIC_BUTTON, DEFAULT_SHOW_MIC_BUTTON)
-            showMessageUsage = p.getBoolean(KEY_SHOW_MESSAGE_TOKEN_USAGE, true)
-            composerContextGlow = p.getBoolean(KEY_COMPOSER_CONTEXT_GLOW, true)
-            autoFocusAfterReply = p.getBoolean(KEY_AUTO_FOCUS_AFTER_REPLY, true)
-            autoExpandThinking = p.getBoolean(KEY_AUTO_EXPAND_THINKING, true)
-            showFullThinking = p.getBoolean(KEY_SHOW_FULL_THINKING, false)
-            foldAiProcess = p.getBoolean(KEY_FOLD_AI_PROCESS, DEFAULT_FOLD_AI_PROCESS)
-            showTurnChangesCard = p.getBoolean(KEY_SHOW_TURN_CHANGES_CARD, false)
-            dynamicColor = p.getBoolean(KEY_DYNAMIC_COLOR, false)
-            showChatTitle = p.getBoolean(KEY_SHOW_CHAT_TITLE, true)
-            autoGrouping = p.getBoolean(KEY_AUTO_GROUPING, true)
-            chatInputLevel = p.getInt(KEY_FONT_CHAT_INPUT, 0)
-            messageLevel = p.getInt(KEY_FONT_MESSAGE, 0)
-            appBaseLevel = p.getInt(KEY_FONT_APP_BASE, 0)
-            selectedLanguage = p.getString(KEY_LANGUAGE, "") ?: ""
+            showFloatingToolBar = p.bool(KEY_SHOW_FLOATING_TOOL_BAR, true)
+            showCompletedToolCards = p.bool(KEY_SHOW_COMPLETED_TOOL_CARDS, false)
+            showSubAgentBar = p.bool(KEY_SHOW_SUBAGENT_BAR, DEFAULT_SHOW_SUB_AGENT_BAR)
+            showMicButton = p.bool(KEY_SHOW_MIC_BUTTON, DEFAULT_SHOW_MIC_BUTTON)
+            showMessageUsage = p.bool(KEY_SHOW_MESSAGE_TOKEN_USAGE, true)
+            composerContextGlow = p.bool(KEY_COMPOSER_CONTEXT_GLOW, true)
+            autoFocusAfterReply = p.bool(KEY_AUTO_FOCUS_AFTER_REPLY, true)
+            autoExpandThinking = p.bool(KEY_AUTO_EXPAND_THINKING, true)
+            showFullThinking = p.bool(KEY_SHOW_FULL_THINKING, false)
+            foldAiProcess = p.bool(KEY_FOLD_AI_PROCESS, DEFAULT_FOLD_AI_PROCESS)
+            showTurnChangesCard = p.bool(KEY_SHOW_TURN_CHANGES_CARD, false)
+            dynamicColor = p.bool(KEY_DYNAMIC_COLOR, false)
+            showChatTitle = p.bool(KEY_SHOW_CHAT_TITLE, true)
+            autoGrouping = p.bool(KEY_AUTO_GROUPING, true)
+            chatInputLevel = p.int(KEY_FONT_CHAT_INPUT, 0)
+            messageLevel = p.int(KEY_FONT_MESSAGE, 0)
+            appBaseLevel = p.int(KEY_FONT_APP_BASE, 0)
+            selectedLanguage = p.string(KEY_LANGUAGE, "")
             selectedAppIcon = AppIconRepository.current(context)
         }
     }
@@ -281,7 +281,7 @@ fun AppearanceScreen(
                     selected = themeMode == idx,
                     onSelect = {
                         themeMode = idx
-                        prefs.value.edit().putInt(KEY_THEME_MODE, idx).apply()
+                        prefs.value.set(KEY_THEME_MODE, idx)
                         onThemeChanged(idx)
                     },
                     leading = {
@@ -296,22 +296,21 @@ fun AppearanceScreen(
             }
             // [T-android-monet-dynamic-color] Fourth theme option (after system/light/dark); last row so showDivider is false.
             SettingsSwitchRow(
-                icon = Icons.Outlined.Palette,
+                icon = m3Icon(Icons.Outlined.Palette),
                 iconColor = tileTeal,
                 title = stringResource(R.string.appearance_monet_title),
                 subtitle = stringResource(R.string.appearance_monet_subtitle),
                 checked = dynamicColor && monetSupported,
                 onCheckedChange = {
                     dynamicColor = it
-                    prefs.value.edit().putBoolean(KEY_DYNAMIC_COLOR, it).apply()
+                    prefs.value.set(KEY_DYNAMIC_COLOR, it)
                 },
                 enabled = monetSupported,
                 showDivider = false,
             )
         }
 
-        // -- Launch Session --
-        // Bolt=Auto, History=Last Session, ChatBubble=New Chat, Home=Home.
+        // -- Launch Session -- Bolt=Auto, History=Last Session, ChatBubble=New Chat, Home=Home.
         SettingsSection(
             header = stringResource(R.string.appearance_section_launch),
             footer = stringResource(R.string.appearance_launch_footer),
@@ -329,7 +328,7 @@ fun AppearanceScreen(
                     selected = launchSession == idx,
                     onSelect = {
                         launchSession = idx
-                        prefs.value.edit().putInt(KEY_LAUNCH_SESSION, idx).apply()
+                        prefs.value.set(KEY_LAUNCH_SESSION, idx)
                     },
                     leading = {
                         androidx.compose.material3.Icon(
@@ -360,7 +359,7 @@ fun AppearanceScreen(
                     selected = returnKeyBehavior == row.value,
                     onSelect = {
                         returnKeyBehavior = row.value
-                        prefs.value.edit().putInt(KEY_RETURN_KEY_BEHAVIOR, row.value).apply()
+                        prefs.value.set(KEY_RETURN_KEY_BEHAVIOR, row.value)
                     },
                     leading = {
                         androidx.compose.material3.Icon(
@@ -379,13 +378,13 @@ fun AppearanceScreen(
             footer = stringResource(R.string.appearance_keep_awake_footer),
         ) {
             SettingsSwitchRow(
-                icon = Icons.Outlined.ScreenLockPortrait,
+                icon = m3Icon(Icons.Outlined.ScreenLockPortrait),
                 iconColor = tileGreen,
                 title = stringResource(R.string.appearance_keep_awake_title),
                 checked = keepScreenAwake,
                 onCheckedChange = {
                     keepScreenAwake = it
-                    prefs.value.edit().putBoolean(KEY_KEEP_SCREEN_AWAKE, it).apply()
+                    prefs.value.set(KEY_KEEP_SCREEN_AWAKE, it)
                 },
                 showDivider = false,
             )
@@ -396,7 +395,7 @@ fun AppearanceScreen(
             footer = stringResource(R.string.high_refresh_footer),
         ) {
             SettingsSwitchRow(
-                icon = Icons.Outlined.Bolt,
+                icon = m3Icon(Icons.Outlined.Bolt),
                 iconColor = tileGreen,
                 title = stringResource(R.string.high_refresh_title),
                 subtitle = stringResource(R.string.high_refresh_sub),
@@ -416,71 +415,71 @@ fun AppearanceScreen(
             footer = stringResource(R.string.appearance_chat_chrome_footer),
         ) {
             SettingsSwitchRow(
-                icon = Icons.Outlined.Visibility,
+                icon = m3Icon(Icons.Outlined.Visibility),
                 iconColor = tileTeal,
                 title = stringResource(R.string.appearance_show_floating_tool_bar),
                 checked = showFloatingToolBar,
                 onCheckedChange = {
                     showFloatingToolBar = it
-                    prefs.value.edit().putBoolean(KEY_SHOW_FLOATING_TOOL_BAR, it).apply()
+                    prefs.value.set(KEY_SHOW_FLOATING_TOOL_BAR, it)
                 },
             )
             // [P0-4] "Tool Preview Window" switch removed (ToolActivityPill has no preview); KEY_TOOL_PREVIEW stays for compat.
             SettingsSwitchRow(
-                icon = Icons.Outlined.ViewAgenda,
+                icon = m3Icon(Icons.Outlined.ViewAgenda),
                 iconColor = tileTeal,
                 title = stringResource(R.string.appearance_show_completed_tool_cards),
                 subtitle = stringResource(R.string.appearance_show_completed_tool_cards_subtitle),
                 checked = showCompletedToolCards,
                 onCheckedChange = {
                     showCompletedToolCards = it
-                    prefs.value.edit().putBoolean(KEY_SHOW_COMPLETED_TOOL_CARDS, it).apply()
+                    prefs.value.set(KEY_SHOW_COMPLETED_TOOL_CARDS, it)
                 },
             )
             SettingsSwitchRow(
-                icon = Icons.Outlined.Groups,
+                icon = m3Icon(Icons.Outlined.Groups),
                 iconColor = tileTeal,
                 title = stringResource(R.string.appearance_show_subagent_bar),
                 checked = showSubAgentBar,
                 onCheckedChange = {
                     showSubAgentBar = it
-                    prefs.value.edit().putBoolean(KEY_SHOW_SUBAGENT_BAR, it).apply()
+                    prefs.value.set(KEY_SHOW_SUBAGENT_BAR, it)
                 },
             )
             SettingsSwitchRow(
-                icon = Icons.Outlined.Mic,
+                icon = m3Icon(Icons.Outlined.Mic),
                 iconColor = tileTeal,
                 title = stringResource(R.string.appearance_show_mic_button_title),
                 subtitle = stringResource(R.string.appearance_show_mic_button_subtitle),
                 checked = showMicButton,
                 onCheckedChange = {
                     showMicButton = it
-                    prefs.value.edit().putBoolean(KEY_SHOW_MIC_BUTTON, it).apply()
+                    prefs.value.set(KEY_SHOW_MIC_BUTTON, it)
                 },
                 showDivider = true,
             )
             // [T-android-message-usage-footer] Per-reply token usage line.
             SettingsSwitchRow(
-                icon = Icons.Outlined.Bolt,
+                icon = m3Icon(Icons.Outlined.Bolt),
                 iconColor = tileTeal,
                 title = stringResource(R.string.appearance_message_usage_title),
                 subtitle = stringResource(R.string.appearance_message_usage_subtitle),
                 checked = showMessageUsage,
                 onCheckedChange = {
                     showMessageUsage = it
-                    prefs.value.edit().putBoolean(KEY_SHOW_MESSAGE_TOKEN_USAGE, it).apply()
+                    prefs.value.set(KEY_SHOW_MESSAGE_TOKEN_USAGE, it)
                 },
             )
             // [T-android-composer-context-glow] Composer edge glow near the context cap.
             SettingsSwitchRow(
-                icon = Icons.Outlined.LightMode,
+                icon = m3Icon(Icons.Outlined.LightMode),
                 iconColor = tileTeal,
                 title = stringResource(R.string.appearance_context_glow_title),
                 subtitle = stringResource(R.string.appearance_context_glow_subtitle),
                 checked = composerContextGlow,
                 onCheckedChange = {
                     composerContextGlow = it
-                    prefs.value.edit().putBoolean(KEY_COMPOSER_CONTEXT_GLOW, it).apply()
+                    prefs.value.set(KEY_COMPOSER_CONTEXT_GLOW, it)
                 },
                 showDivider = false,
             )
@@ -493,25 +492,25 @@ fun AppearanceScreen(
             footer = stringResource(R.string.appearance_auto_expand_thinking_footer),
         ) {
             SettingsSwitchRow(
-                icon = Icons.Outlined.Psychology,
+                icon = m3Icon(Icons.Outlined.Psychology),
                 iconColor = tilePurple,
                 title = stringResource(R.string.appearance_auto_expand_thinking_title),
                 checked = autoExpandThinking,
                 onCheckedChange = {
                     autoExpandThinking = it
-                    prefs.value.edit().putBoolean(KEY_AUTO_EXPAND_THINKING, it).apply()
+                    prefs.value.set(KEY_AUTO_EXPAND_THINKING, it)
                 },
                 showDivider = true,
             )
-            ShowFullThinkingRow(showFullThinking) { showFullThinking = it; prefs.value.edit().putBoolean(KEY_SHOW_FULL_THINKING, it).apply() }
+            ShowFullThinkingRow(showFullThinking) { showFullThinking = it; prefs.value.set(KEY_SHOW_FULL_THINKING, it) }
             SettingsSwitchRow(
-                icon = Icons.Outlined.ViewAgenda, iconColor = tilePurple,
+                icon = m3Icon(Icons.Outlined.ViewAgenda), iconColor = tilePurple,
                 title = stringResource(R.string.appearance_fold_ai_process_title),
                 subtitle = stringResource(R.string.appearance_fold_ai_process_subtitle),
                 checked = foldAiProcess,
-                onCheckedChange = { foldAiProcess = it; prefs.value.edit().putBoolean(KEY_FOLD_AI_PROCESS, it).apply() },
+                onCheckedChange = { foldAiProcess = it; prefs.value.set(KEY_FOLD_AI_PROCESS, it) },
             )
-            ShowTurnChangesCardRow(showTurnChangesCard) { showTurnChangesCard = it; prefs.value.edit().putBoolean(KEY_SHOW_TURN_CHANGES_CARD, it).apply() }
+            ShowTurnChangesCardRow(showTurnChangesCard) { showTurnChangesCard = it; prefs.value.set(KEY_SHOW_TURN_CHANGES_CARD, it) }
         }
 
         // -- Auto-Focus After Reply --
@@ -521,13 +520,13 @@ fun AppearanceScreen(
             footer = stringResource(R.string.appearance_auto_focus_after_reply_footer),
         ) {
             SettingsSwitchRow(
-                icon = Icons.Outlined.Keyboard,
+                icon = m3Icon(Icons.Outlined.Keyboard),
                 iconColor = tileBlue,
                 title = stringResource(R.string.appearance_auto_focus_after_reply_title),
                 checked = autoFocusAfterReply,
                 onCheckedChange = {
                     autoFocusAfterReply = it
-                    prefs.value.edit().putBoolean(KEY_AUTO_FOCUS_AFTER_REPLY, it).apply()
+                    prefs.value.set(KEY_AUTO_FOCUS_AFTER_REPLY, it)
                 },
                 showDivider = false,
             )
@@ -540,14 +539,14 @@ fun AppearanceScreen(
             footer = stringResource(R.string.appearance_show_chat_title_footer),
         ) {
             SettingsSwitchRow(
-                icon = Icons.Outlined.ChatBubbleOutline,
+                icon = m3Icon(Icons.Outlined.ChatBubbleOutline),
                 iconColor = tileBlue,
                 title = stringResource(R.string.appearance_show_chat_title),
                 subtitle = stringResource(R.string.appearance_show_chat_title_subtitle),
                 checked = showChatTitle,
                 onCheckedChange = {
                     showChatTitle = it
-                    prefs.value.edit().putBoolean(KEY_SHOW_CHAT_TITLE, it).apply()
+                    prefs.value.set(KEY_SHOW_CHAT_TITLE, it)
                 },
                 showDivider = false,
             )
@@ -560,14 +559,14 @@ fun AppearanceScreen(
             footer = stringResource(R.string.appearance_auto_grouping_footer),
         ) {
             SettingsSwitchRow(
-                icon = Icons.Outlined.Folder,
+                icon = m3Icon(Icons.Outlined.Folder),
                 iconColor = tileBlue,
                 title = stringResource(R.string.appearance_auto_grouping),
                 subtitle = stringResource(R.string.appearance_auto_grouping_subtitle),
                 checked = autoGrouping,
                 onCheckedChange = {
                     autoGrouping = it
-                    prefs.value.edit().putBoolean(KEY_AUTO_GROUPING, it).apply()
+                    prefs.value.set(KEY_AUTO_GROUPING, it)
                 },
                 showDivider = false,
             )
@@ -579,7 +578,7 @@ fun AppearanceScreen(
             footer = stringResource(R.string.appearance_font_size_footer),
         ) {
             SettingsRow(
-                icon = Icons.Outlined.FormatSize,
+                icon = m3Icon(Icons.Outlined.FormatSize),
                 iconColor = tileOrange,
                 title = stringResource(R.string.appearance_font_scale_title),
                 subtitle = stringResource(R.string.appearance_font_scale_subtitle),
@@ -592,7 +591,7 @@ fun AppearanceScreen(
                 level = chatInputLevel,
                 onLevelChange = {
                     chatInputLevel = it
-                    prefs.value.edit().putInt(KEY_FONT_CHAT_INPUT, it).apply()
+                    prefs.value.set(KEY_FONT_CHAT_INPUT, it)
                 },
                 showDivider = true,
             )
@@ -601,7 +600,7 @@ fun AppearanceScreen(
                 level = messageLevel,
                 onLevelChange = {
                     messageLevel = it
-                    prefs.value.edit().putInt(KEY_FONT_MESSAGE, it).apply()
+                    prefs.value.set(KEY_FONT_MESSAGE, it)
                 },
                 showDivider = true,
             )
@@ -610,7 +609,7 @@ fun AppearanceScreen(
                 level = appBaseLevel,
                 onLevelChange = {
                     appBaseLevel = it
-                    prefs.value.edit().putInt(KEY_FONT_APP_BASE, it).apply()
+                    prefs.value.set(KEY_FONT_APP_BASE, it)
                 },
                 showDivider = fontsModified,
             )
@@ -623,11 +622,10 @@ fun AppearanceScreen(
                 ) {
                     MinisTextButton(onClick = {
                         chatInputLevel = 0; messageLevel = 0; appBaseLevel = 0
-                        prefs.value.edit()
-                            .putInt(KEY_FONT_CHAT_INPUT, 0)
-                            .putInt(KEY_FONT_MESSAGE, 0)
-                            .putInt(KEY_FONT_APP_BASE, 0)
-                            .apply()
+                        // 三个字号同事务：分开写会让界面短暂显示「聊天恢复、消息没恢复」
+                        prefs.value.write {
+                            putInt(KEY_FONT_CHAT_INPUT, 0); putInt(KEY_FONT_MESSAGE, 0); putInt(KEY_FONT_APP_BASE, 0)
+                        }
                     }) {
                         Text(stringResource(R.string.appearance_font_reset), color = MaterialTheme.colorScheme.error)
                     }
@@ -685,7 +683,7 @@ fun AppearanceScreen(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .aspectRatio(1f)
-                                .clip(RoundedCornerShape(18.dp))
+                                .clip(MinisShape.large)
                                 .border(
                                     width = if (isSelected) 2.dp else 0.5.dp,
                                     color = if (isSelected) {
@@ -693,7 +691,7 @@ fun AppearanceScreen(
                                     } else {
                                         MaterialTheme.colorScheme.outlineVariant
                                     },
-                                    shape = RoundedCornerShape(18.dp),
+                                    shape = MinisShape.large,
                                 ),
                         ) {
                             Image(
@@ -701,7 +699,7 @@ fun AppearanceScreen(
                                 contentDescription = null,
                                 modifier = Modifier
                                     .fillMaxSize()
-                                    .clip(RoundedCornerShape(18.dp)),
+                                    .clip(MinisShape.large),
                             )
                             if (isSelected) {
                                 Box(
@@ -750,7 +748,7 @@ fun AppearanceScreen(
                     selected = selectedLanguage == lang.code,
                     onSelect = {
                         selectedLanguage = lang.code
-                        prefs.value.edit().putString(KEY_LANGUAGE, lang.code).apply()
+                        prefs.value.set(KEY_LANGUAGE, lang.code)
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                             val lm = context.getSystemService(LocaleManager::class.java)
                             lm?.applicationLocales = if (lang.code.isEmpty()) {
@@ -764,7 +762,8 @@ fun AppearanceScreen(
                         }
                     },
                     leading = {
-                        Text(lang.flag, fontSize = 22.sp, modifier = Modifier.width(30.dp))
+                        // 旗帜 emoji 的字形尺寸，不是排版字号。
+                        Text(lang.flag, fontSize = 22.sp, modifier = Modifier.width(30.dp))  // token-literal-ok: 旗帜 emoji 字形，字号即图形尺寸
                     },
                     showDivider = idx < languageOptions.size - 1,
                 )

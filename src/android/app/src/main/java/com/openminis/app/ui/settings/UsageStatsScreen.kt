@@ -1,5 +1,6 @@
 package com.openminis.app.ui.settings
 
+import com.openminis.app.ui.tokens.MinisShape
 import com.openminis.app.R
 import com.openminis.app.ui.chat.brandAccentFor
 import com.openminis.app.ui.chat.ModelBrandResolver
@@ -8,6 +9,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -529,7 +531,7 @@ private fun SplitTokenValue(value: Long, color: Color) {
 private fun UsagePill(label: String, value: String) {
     Row(
         modifier = Modifier
-            .clip(RoundedCornerShape(50))
+            .clip(CircleShape)
             .background(MaterialTheme.colorScheme.surface)
             .padding(horizontal = 10.dp, vertical = 5.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -670,7 +672,7 @@ private fun ExpandableModelRow(model: ModelStats, shareOfTotal: Float, showDivid
                     .fillMaxWidth()
                     .padding(start = 53.dp, end = 14.dp, bottom = 10.dp)
                     .height(3.dp)
-                    .clip(RoundedCornerShape(2.dp))
+                    .clip(MinisShape.hairline)
                     .background(MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f)),
             ) {
                 Box(
@@ -740,7 +742,7 @@ private fun BrandAvatar(slug: String?, fallbackName: String, accent: Color) {
     Box(
         modifier = Modifier
             .size(28.dp)
-            .clip(RoundedCornerShape(8.dp))
+            .clip(MinisShape.small)
             .background(MaterialTheme.colorScheme.surface),
         contentAlignment = Alignment.Center,
     ) {
@@ -765,7 +767,7 @@ private fun AttributionBadge(textRes: Int) {
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier
             .padding(start = 6.dp)
-            .clip(RoundedCornerShape(5.dp))
+            .clip(RoundedCornerShape(5.dp))  // 非档位：小标签的折中值
             .background(MaterialTheme.colorScheme.surface)
             .padding(horizontal = 6.dp, vertical = 2.dp),
     )

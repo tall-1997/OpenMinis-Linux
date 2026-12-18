@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -58,10 +59,10 @@ import com.openminis.app.scheduled.ScheduledRepeatMode
 import com.openminis.app.scheduled.ScheduledRun
 import com.openminis.app.scheduled.ScheduledTargetMode
 import com.openminis.app.scheduled.ScheduledTask
+import com.openminis.app.ui.theme.m3Icon
 import kotlinx.coroutines.launch
 import java.util.Calendar
-import com.openminis.app.ui.theme.m3Icon
-import androidx.compose.foundation.layout.imePadding
+import com.openminis.app.ui.tokens.MinisTypography
 
 /**
  * [T-android-scheduled-tasks-design / T-android-scheduled-tasks-full]
@@ -424,9 +425,12 @@ private fun EditFormBody(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            // [T-android-ime-padding] edge-to-edge + API30+: adjustResize does not resize; consume the IME inset.
-            .imePadding()
             .padding(padding)
+            // [T-android-ime-padding] Edge-to-edge + API 30+ means
+            // adjustResize no longer resizes the window; consume the IME
+            // inset explicitly so prompt/label fields scroll above the
+            // keyboard (same as SettingsScaffold T183).
+            .imePadding()
             .verticalScroll(rememberScrollState())
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(20.dp),
@@ -454,7 +458,7 @@ private fun EditFormBody(
                         selected = targetKind == kind,
                         onClick = { onTargetKindChange(kind) },
                         shape = SegmentedButtonDefaults.itemShape(idx, targetOpts.size),
-                    ) { Text(stringResource(resId), fontSize = 13.sp) }
+                    ) { Text(stringResource(resId), fontSize = MinisTypography.body) }
                 }
             }
             if (targetKind != TargetKind.NEW) {
@@ -490,7 +494,7 @@ private fun EditFormBody(
                         label = {
                             Text(
                                 stringResource(R.string.chat_menu_perm_ask),
-                                fontSize = 12.sp,
+                                fontSize = MinisTypography.foot,
                                 maxLines = 1,
                             )
                         },
@@ -502,7 +506,7 @@ private fun EditFormBody(
                         label = {
                             Text(
                                 stringResource(R.string.chat_menu_perm_yoyo),
-                                fontSize = 12.sp,
+                                fontSize = MinisTypography.foot,
                                 maxLines = 1,
                             )
                         },
@@ -541,7 +545,7 @@ private fun EditFormBody(
                         selected = repeatMode == mode,
                         onClick = { onRepeatModeChange(mode) },
                         shape = SegmentedButtonDefaults.itemShape(idx, options.size),
-                    ) { Text(stringResource(resId), fontSize = 13.sp) }
+                    ) { Text(stringResource(resId), fontSize = MinisTypography.body) }
                 }
             }
             if (repeatMode == ScheduledRepeatMode.CUSTOM) {
@@ -565,7 +569,7 @@ private fun EditFormBody(
                                 }
                                 onCustomDaysChange(next)
                             },
-                            label = { Text(name, fontSize = 12.sp) },
+                            label = { Text(name, fontSize = MinisTypography.foot) },
                             modifier = Modifier.weight(1f),
                         )
                     }
@@ -614,14 +618,14 @@ private fun EditFormBody(
             // "today" rather than the day the task was authored.
             Text(
                 stringResource(R.string.scheduled_task_prompt_template_hint),
-                fontSize = 12.sp,
+                fontSize = MinisTypography.foot,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(start = 4.dp, top = 4.dp),
             )
         } else {
             Text(
                 stringResource(R.string.scheduled_task_rerun_note),
-                fontSize = 12.sp,
+                fontSize = MinisTypography.foot,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }

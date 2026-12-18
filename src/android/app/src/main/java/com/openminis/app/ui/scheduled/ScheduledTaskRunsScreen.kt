@@ -40,8 +40,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.openminis.app.R
 import com.openminis.app.scheduled.ScheduledRun
-import com.openminis.app.util.IsoTime
 import com.openminis.app.ui.theme.m3Icon
+import com.openminis.app.util.IsoTime
+import com.openminis.app.ui.tokens.MinisTypography
 
 /**
  * [T-android-scheduled-tasks-run-records] Execution log for one scheduled
@@ -72,12 +73,12 @@ fun ScheduledTaskRunsScreen(
                         Text(
                             stringResource(R.string.scheduled_task_runs_title),
                             fontWeight = FontWeight.Bold,
-                            fontSize = 18.sp,
+                            fontSize = MinisTypography.head,
                         )
                         if (task != null && task.label.isNotBlank()) {
                             Text(
                                 task.label,
-                                fontSize = 12.sp,
+                                fontSize = MinisTypography.foot,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
@@ -98,7 +99,7 @@ fun ScheduledTaskRunsScreen(
     ) { padding ->
         if (runs.isEmpty()) {
             EmptyStateHint(
-                icon = Icons.Outlined.History,
+                icon = m3Icon(Icons.Outlined.History),
                 text = stringResource(R.string.scheduled_task_runs_empty),
                 modifier = Modifier.padding(padding),
             )
@@ -132,7 +133,7 @@ private fun RunRow(run: ScheduledRun, onOpenSession: (String) -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
-            imageVector = if (run.ok) m3Icon(Icons.Filled.CheckCircle) else m3Icon(Icons.Filled.Error),
+            imageVector = m3Icon(if (run.ok) Icons.Filled.CheckCircle else Icons.Filled.Error),
             contentDescription = null,
             tint = if (run.ok) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
             modifier = Modifier.size(20.dp),
@@ -142,14 +143,14 @@ private fun RunRow(run: ScheduledRun, onOpenSession: (String) -> Unit) {
             Text(
                 text = formatRunTime(run.firedAt),
                 fontWeight = FontWeight.Medium,
-                fontSize = 14.sp,
+                fontSize = MinisTypography.bodyLg,
             )
             val preview = run.preview
             if (!preview.isNullOrBlank()) {
                 Text(
                     text = preview,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    fontSize = 12.sp,
+                    fontSize = MinisTypography.foot,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )

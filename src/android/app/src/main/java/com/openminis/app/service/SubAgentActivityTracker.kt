@@ -43,8 +43,10 @@ object SubAgentActivityTracker {
         val turnCap: Int = 0,
         val currentTool: String = "",
         val transcript: String = "",
-        /** [T-subagent-phase-key] ASCII [SubAgentPhase] key (thinking/calling/running/replying);
-         * empty until the runner reports one. The UI localizes it via string resources. */
+        /** [T-subagent-phase-key] ASCII [SubAgentPhase] key ("thinking"/"calling"/
+         *  "running"/"replying"). Empty until the runner reports one; the UI
+         *  localizes it via string resources. Legacy display strings written
+         *  by older builds are parsed with [SubAgentPhase.fromKey]. */
         val phase: String = "",
         val steps: List<Step> = emptyList(),
     ) {
@@ -263,6 +265,9 @@ object SubAgentActivityTracker {
     fun setPhase(id: String, phase: String, tool: String = "") {
         if (phase.isBlank() && tool.isBlank()) return
         mutate(id) { m ->
+            // [T-subagent-phase-key] `phase` is an ASCII SubAgentPhase key.
+            // Blank phase = "keep the current one"; a thinking/replying phase
+            // clears the in-flight tool label, anything else keeps it.
             val nextTool = when {
                 tool.isNotBlank() -> tool
                 phase == SubAgentPhase.THINKING.key || phase == SubAgentPhase.REPLYING.key -> ""
@@ -271,6 +276,8 @@ object SubAgentActivityTracker {
             m.copy(
                 phase = phase.ifBlank { m.phase },
                 currentTool = nextTool,
+                // lastStep is data, not display text: it feeds the transcript
+                // fallback, so it stays the ASCII key plus the tool name.
                 lastStep = if (nextTool.isBlank()) phase else "$phase · $nextTool",
             )
         }
@@ -289,6 +296,9 @@ object SubAgentActivityTracker {
                 steps += Step(
                     id = stepId,
                     kind = kind,
+                    // No display label here: the thinking row renders its own
+                    // localized header in the UI layer; this title is unused
+                    // data for thinking blocks (was a Chinese display string).
                     title = "",
                     body = clip(delta, 8_000),
                     status = "streaming",

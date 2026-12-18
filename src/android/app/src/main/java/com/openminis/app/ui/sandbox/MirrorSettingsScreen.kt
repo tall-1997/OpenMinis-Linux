@@ -2,9 +2,7 @@ package com.openminis.app.ui.sandbox
 
 import com.openminis.app.ui.settings.SettingsSwitch
 import com.openminis.app.R
-
 import android.content.Context
-import android.content.SharedPreferences
 import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -59,6 +57,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.stringResource
+import com.openminis.app.ui.theme.m3Icon
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -242,8 +241,8 @@ object MirrorSpeedTestViewModel {
 
     @Volatile private var loaded = false
 
-    private fun prefs(context: Context): SharedPreferences =
-        context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+    /** [T-prefs-typed] File name + dynamic key prefixes are declared in PrefsRegistry. */
+    private val prefs get() = com.openminis.app.config.Prefs.file(PREFS)
 
     fun ensureLoaded(context: Context) {
         if (loaded) return
@@ -252,29 +251,29 @@ object MirrorSpeedTestViewModel {
             loaded = true
             // [T-android-mirror-prefs-io] First prefs read loads XML synchronously on the caller (main thread in composition) — do it on IO; SnapshotStateMaps are thread-safe so publishing is fine.
             scope.launch {
-                val p = prefs(context.applicationContext)
+                val p = prefs
                 for (cat in MirrorCategory.entries) {
-                    val savedUrl = p.getString("mirror.selected.${cat.key}", null)
+                    val savedUrl = p.stringOrNull("mirror.selected.${cat.key}")
                     if (savedUrl != null) {
                         val entry = MirrorCatalog.findByBaseURL(savedUrl)
                         if (entry != null) selectedMirrorId[cat] = entry.id
                     }
-                    useCustomMirror[cat] = p.getBoolean("mirror.useCustom.${cat.key}", false)
+                    useCustomMirror[cat] = p.bool("mirror.useCustom.${cat.key}", false)
                 }
             }
         }
     }
 
-    private fun persist(context: Context, category: MirrorCategory) {
-        val p = prefs(context)
-        val editor = p.edit()
+    private fun persist(category: MirrorCategory) {
         val mirrorId = selectedMirrorId[category]
         val entry = mirrorId?.let { MirrorCatalog.findById(it) }
-        if (entry != null) {
-            editor.putString("mirror.selected.${category.key}", entry.baseURL)
+        // One batch write; both keys commit in one PrefsHandle transaction.
+        prefs.write {
+            if (entry != null) {
+                putString("mirror.selected.${category.key}", entry.baseURL)
+            }
+            putBoolean("mirror.useCustom.${category.key}", useCustomMirror[category] == true)
         }
-        editor.putBoolean("mirror.useCustom.${category.key}", useCustomMirror[category] == true)
-        editor.apply()
     }
 
     // -- Speed Test --
@@ -315,7 +314,7 @@ object MirrorSpeedTestViewModel {
                         val fastest = sorted[cat]?.firstOrNull { it.isSuccess }
                         if (fastest != null) {
                             selectedMirrorId[cat] = fastest.mirror.id
-                            persist(context, cat)
+                            persist(cat)
                         }
                     }
                 }
@@ -388,7 +387,7 @@ object MirrorSpeedTestViewModel {
 
     fun selectMirror(context: Context, mirror: MirrorEntry) {
         selectedMirrorId[mirror.category] = mirror.id
-        persist(context, mirror.category)
+        persist(mirror.category)
         if (useCustomMirror[mirror.category] == true) {
             applyMirror(context, mirror.category)
         }
@@ -396,7 +395,7 @@ object MirrorSpeedTestViewModel {
 
     fun setUseCustom(context: Context, category: MirrorCategory, enabled: Boolean) {
         useCustomMirror[category] = enabled
-        persist(context, category)
+        persist(category)
         if (enabled) {
             applyMirror(context, category)
         } else {
@@ -426,9 +425,9 @@ object MirrorSpeedTestViewModel {
      */
     fun autoDetectOnceIfNeeded(context: Context) {
         ensureLoaded(context)
-        val p = prefs(context)
-        if (!p.getBoolean("rootfs.freshInstall", false)) return
-        p.edit().remove("rootfs.freshInstall").apply()
+        val p = prefs
+        if (!p.bool("rootfs.freshInstall", false)) return
+        p.remove("rootfs.freshInstall")
         Log.i(TAG, "Fresh rootfs detected — running auto mirror detection")
 
         scope.launch {
@@ -441,7 +440,7 @@ object MirrorSpeedTestViewModel {
                     if (fastest.mirror.isOfficial) continue
                     selectedMirrorId[cat] = fastest.mirror.id
                     useCustomMirror[cat] = true
-                    persist(context, cat)
+                    persist(cat)
                     applyMirror(context, cat)
                 }
                 Log.i(TAG, "Auto mirror detection applied")
@@ -542,7 +541,7 @@ fun MirrorsSectionView(onNavigate: (MirrorCategory) -> Unit) {
     ListItem(
         headlineContent = { Text(if (vm.isTesting) stringResource(R.string.mirror_test_speed_testing) else stringResource(R.string.mirror_detect_fast_label)) },
         leadingContent = {
-            CircleIconBadge(icon = Icons.Filled.Bolt, tint = Color(0xFFFF9500))
+            CircleIconBadge(icon = m3Icon(Icons.Filled.Bolt), tint = Color(0xFFFF9500))
         },
         modifier = Modifier
             .fillMaxWidth()
@@ -594,9 +593,9 @@ private fun MirrorCategoryRow(category: MirrorCategory, onClick: () -> Unit) {
                     Spacer(Modifier.width(4.dp))
                 }
                 Icon(
-                    Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                    m3Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight),
                     contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
         },
@@ -665,7 +664,7 @@ fun MirrorCategoryDetailScreen(
                 title = { Text(category.displayName) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(com.openminis.app.ui.theme.m3Icon(Icons.AutoMirrored.Filled.ArrowBack), contentDescription = stringResource(R.string.mirror_back))
+                        Icon(m3Icon(Icons.AutoMirrored.Filled.ArrowBack), contentDescription = stringResource(R.string.mirror_back))
                     }
                 },
             )
@@ -770,7 +769,7 @@ fun MirrorCategoryDetailScreen(
             ListItem(
                 headlineContent = { Text(if (vm.isTesting) stringResource(R.string.mirror_test_speed_testing) else stringResource(R.string.mirror_test_speed_label)) },
                 leadingContent = {
-                    CircleIconBadge(icon = Icons.Filled.Bolt, tint = Color(0xFFFF9500))
+                    CircleIconBadge(icon = m3Icon(Icons.Filled.Bolt), tint = Color(0xFFFF9500))
                 },
                 modifier = Modifier
                     .fillMaxWidth()
@@ -808,10 +807,10 @@ private fun MirrorRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
-            if (isSelected) Icons.Filled.CheckCircle else Icons.Filled.RadioButtonUnchecked,
+            m3Icon(if (isSelected) Icons.Filled.CheckCircle else Icons.Filled.RadioButtonUnchecked),
             contentDescription = null,
             tint = if (isSelected) MaterialTheme.colorScheme.primary
-                   else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
+                   else MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.size(22.dp),
         )
         Spacer(Modifier.width(10.dp))
@@ -837,7 +836,7 @@ private fun MirrorRow(
                 Text(
                     localizedMirrorRegion(mirror.region),
                     style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
             Text(

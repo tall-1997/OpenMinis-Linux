@@ -325,6 +325,18 @@
     <string name="token_usage_context_used">Context folosit</string>
     <string name="token_usage_context_window">Fereastră de context</string>
     <string name="token_usage_max_output">Ieșire maximă</string>
+    <string name="token_usage_section_breakdown">Compoziție</string>
+    <string name="token_usage_breakdown_hint">Estimat ±10% — ce conține următoarea cerere</string>
+    <string name="token_usage_block_system_tools">Sistem și unelte</string>
+    <string name="token_usage_block_skills_mcps">Abilități și MCP</string>
+    <string name="token_usage_block_memory">Memorie</string>
+    <string name="token_usage_block_runtime_tail">Context pe tură</string>
+    <string name="token_usage_block_goal_plan">Obiectiv și plan</string>
+    <string name="token_usage_block_tool_schemas">Scheme de unelte</string>
+    <string name="token_usage_block_history">Conversație</string>
+    <string name="token_usage_block_pending">Atașamente netrimise</string>
+    <string name="token_usage_breakdown_estimated">Estimat</string>
+    <string name="token_usage_breakdown_measured">Măsurat</string>
     <string name="token_usage_section_thinking">Gândire</string>
     <string name="token_usage_thinking_label">Gândire</string>
     <string name="token_usage_thinking_level">Nivel</string>
@@ -604,6 +616,7 @@
     <string name="appearance_context_glow_subtitle">Marginea câmpului de introducere strălucește rotativ când contextul se apropie de limită</string>
     <string name="chat_usage_footer_tokens">↑ %1$s ↓ %2$s</string>
     <string name="chat_usage_footer_cache">cache %1$d%%</string>
+    <string name="chat_usage_footer_speed">%1$d tok/s</string>
     <string name="appearance_section_grouping">Grupare</string>
     <string name="appearance_auto_grouping">Grupare automată</string>
     <string name="appearance_auto_grouping_subtitle">Pune conversațiile noi într-un grup potrivit</string>
@@ -1050,6 +1063,13 @@
     <string name="model_group_detail_name">Nume</string>
     <string name="model_group_detail_the_label_shown_in_the_model_picker_save">Eticheta afișată în selectorul de modele. Se salvează automat când atingi în altă parte.</string>
     <string name="model_group_detail_routing_strategy">Strategie de rutare</string>
+    <string name="model_group_detail_more_strategies">Mai multe strategii</string>
+    <string name="model_group_detail_fewer_strategies">Mai puține strategii</string>
+    <string name="model_connection_title">Model și conexiune</string>
+    <string name="model_connection_providers_count">%1$d furnizori · %2$d modele</string>
+    <string name="model_connection_groups_count">%1$d grupuri</string>
+    <string name="model_connection_auto_groups">Grupuri automate</string>
+    <string name="model_connection_not_set">Nesetat</string>
     <string name="model_group_detail_routing_quota_window_footer">Membrul principal servește până se epuizează cota ferestrei, apoi preia următorul membru până la resetare.</string>
     <string name="model_group_detail_routing_round_robin_footer">Rotește membrii câte un apel, în ordine.</string>
     <string name="model_group_detail_routing_smart_footer">Cererile ușoare merg la ultimul membru (ieftin); cele lungi sau complexe la primul (puternic).</string>
@@ -2145,6 +2165,9 @@
     <string name="cot_translate_settings_language">Limbă țintă</string>
     <string name="cot_translate_privacy_notice">Raționamentul extins este trimis serviciului de traducere selectat. Poate conține cod privat sau detalii ale conversației.</string>
     <string name="cot_translate_anonymous_notice">Bing și Google nu necesită autentificare sau cheie API. Punctele lor finale anonime pot respinge sau limita cererile.</string>
+    <string name="cot_translate_retry">Reîncearcă</string>
+    <string name="cot_translate_privacy_accept">Activează</string>
+    <string name="cot_translate_privacy_decline">Anulează</string>
     <string name="git_panel_staged">În staging</string>
     <string name="git_panel_changes_section">Modificări</string>
     <string name="git_panel_stats_files">%1$d fișiere modificate</string>
@@ -2549,7 +2572,6 @@
     <string name="config_affects_later">Poate afecta apelurile de instrumente ulterioare.</string>
     <string name="config_reversible">Reversibil, dar merită o privire rapidă.</string>
     <!-- backfill: strings_chat.xml -->
-    <string name="crash_recovery_snackbar">Ultima generare a fost întreruptă (model %1$s, pornită la %2$s) — conținutul produs înainte de întrerupere e păstrat în conversație</string>
     <!-- backfill: strings.xml -->
     <string name="db_quarantine_body">Baza de date locală a picat verificarea de integritate la pornire pe %1$s și n-a putut fi deschisă în siguranță. Chat-urile și setările tale NU au fost șterse: fișierele deteriorate au fost mutate la o parte, iar aplicația a pornit cu o bază de date nouă, goală.</string>
     <string name="db_quarantine_copy_at">Copia deteriorată e păstrată la:\n%1$s</string>
@@ -3070,6 +3092,7 @@
     <string name="quota_unsupported_no_api">Acest furnizor nu oferă interogarea soldului sau a cotei.</string>
     <string name="quota_unsupported_passive">Acest furnizor raportează cota doar împreună cu răspunsurile; afișarea nu este încă acceptată.</string>
     <string name="quota_unsupported_probe_failed">Acest endpoint nu a răspuns la interogarea soldului. Minis verifică mâine, sau atinge reîmprospătează pentru a verifica acum.</string>
+    <string name="quota_unsupported_insecure">Verificarea soldului este dezactivată pentru acest endpoint deoarece folosește http necriptat. Chatul funcționează în continuare.</string>
     <string name="quota_unsupported_type">Interogarea soldului nu este încă acceptată pentru acest furnizor.</string>
     <string name="quota_unsupported_unknown_endpoint">Interogarea soldului nu e disponibilă pentru acest endpoint.</string>
     <string name="quota_updated">Actualizat</string>
@@ -3363,8 +3386,6 @@
  <string name="perm_full_access_confirm">Activează</string>
  <string name="perm_guarded_risk_reason">Confirmă comanda riscantă</string>
  <string name="perm_guarded_risk_message">Modul autonom a considerat această comandă riscantă. Confirmă o dată pentru a o rula.</string>
-    <string name="model_connection_title">Model și conexiune</string>
-    <string name="quota_unsupported_insecure">Interogarea soldului este dezactivată pentru acest endpoint deoarece folosește http necriptat. Chatul funcționează în continuare.</string>
  <!-- Sub-agent phase & tool labels -->
  <string name="subagent_phase_thinking">Se gândește…</string>
  <string name="subagent_phase_calling">Se apelează instrumentul…</string>
@@ -3380,18 +3401,48 @@
  <string name="subagent_tool_browser">Browser</string>
  <string name="subagent_tool_memory">Memorie</string>
  <string name="subagent_tool_spawn">Sub-agent</string>
- <!-- [T-tool-detail-i18n] -->
- <string name="tool_detail_title">Minis Computer</string>
- <string name="tool_detail_open_full_output">Deschide ieșirea completă</string>
- <string name="tool_detail_open_in_terminal">Deschide în terminal</string>
- <string name="tool_detail_open_in_session_browser">Deschide în browserul sesiunii</string>
- <!-- [T-a11y-cd-labels] -->
- <string name="cd_browser_screenshot">Captură din browser</string>
- <string name="cd_withdraw_queued_message">Retrage mesajul din coadă</string>
- <string name="cd_image_attachment">Fișier imagine atașat</string>
- <string name="cd_play_video">Redă videoclipul</string>
- <string name="cd_copy_code">Copiază codul</string>
- <string name="chat_usage_footer_reasoning">%1$d tokeni de raționament (textul nu este transmis)</string>
-    <string name="mcp_lemon_panel">Panou catalog de instrumente</string>
-    <string name="mcp_lemon_panel_sub">%1$d instrumente ale dispozitivului (sistem, fișiere, aplicații, rețea, kernel, depanare) rulează prin acest server și poarta de securitate</string>
+<!-- Tool detail sheet labels -->
+<!-- [T-tool-detail-i18n] -->
+<!-- [T-a11y-cd-labels] -->
+<string name="tool_detail_title">Minis Computer</string>
+<string name="tool_detail_open_full_output">Deschide ieșirea completă</string>
+<string name="tool_detail_open_in_terminal">Deschide în terminal</string>
+<string name="tool_detail_open_in_session_browser">Deschide în browserul sesiunii</string>
+<string name="chat_menu_session_resources">Resurse sesiune</string>
+<string name="session_res_title">Resurse sesiune</string>
+<string name="session_res_subtitle">Se aplică doar acestei sesiuni</string>
+<string name="session_res_skills">Abilități</string>
+<string name="session_res_skills_sub">Pachete de abilități disponibile în această sesiune</string>
+<string name="session_res_mcp">MCP</string>
+<string name="session_res_mcp_sub">Servere și instrumente MCP conectate</string>
+<string name="session_res_memory">Memorie</string>
+<string name="session_res_memory_sub">Jurnale și reamintiri din această sesiune</string>
+<string name="session_res_tokens">Consum de tokenuri</string>
+<string name="session_res_tokens_sub">Intrare/ieșire și cache în această sesiune</string>
+<string name="session_res_lemon">Panou de instrumente Lemon</string>
+<string name="session_res_lemon_sub">363 instrumente ale dispozitivului · panou</string>
+<string name="session_res_experimental">Experimental</string>
+<string name="session_res_perm_title">Mod de permisiune: %1$s</string>
+<string name="session_res_perm_ask">Întreabă de fiecare dată</string>
+<string name="session_res_perm_auto">Acces parțial</string>
+<string name="session_res_perm_full">Acces complet</string>
+<string name="session_res_perm_hint">Atinge pentru a schimba: întreabă → parțial → complet</string>
+<string name="session_res_cache_title">Cache îmbunătățit</string>
+<string name="session_res_cache_sub">Doar Anthropic; cache pe prefixul conversației</string>
+<string name="session_res_fast_title">Mod rapid</string>
+<string name="session_res_fast_sub">Doar furnizori cu priority processing (OpenAI / xAI)</string>
+<string name="session_res_compact_title">Compactare automată</string>
+<string name="session_res_compact_sub">Pliază mesajele vechi când contextul se apropie de limită</string>
+<string name="session_res_close">Închide</string>
+<string name="mcp_lemon_panel">Panou catalog de instrumente</string>
+<string name="mcp_lemon_panel_sub">%1$d instrumente ale dispozitivului (sistem, fișiere, aplicații, rețea, kernel, depanare) rulează prin acest server și poarta de securitate</string>
+<string name="slash_thinking_unsupported_detail">Acest model nu are niveluri de gandire; /thinking nu are efect</string>
+<string name="slash_unknown_command">Comanda necunoscuta: %1$s (vezi panoul / pentru comenzile disponibile)</string>
+<string name="cd_browser_screenshot">Captură din browser</string>
+<string name="cd_withdraw_queued_message">Retrage mesajul din coadă</string>
+<string name="cd_image_attachment">Fișier imagine atașat</string>
+<string name="cd_play_video">Redă videoclipul</string>
+<string name="cd_copy_code">Copiază codul</string>
+<string name="chat_usage_footer_reasoning">%1$d tokeni de raționament (textul nu este transmis)</string>
+    <string name="crash_recovery_snackbar">Ultima generare a fost întreruptă (model %1$s, pornită la %2$s) — conținutul produs înainte de întrerupere e păstrat în conversație</string>
 </resources>

@@ -34,27 +34,41 @@ internal data class MessageUsageStats(
     val cacheReadTokens: Int,
     val cacheCreationTokens: Int,
     val streamDurationMs: Long? = null,
- /**
- * [T-thinking-tokens-only] Reasoning tokens billed for this reply. Shown in
- * the footer ONLY when the reply carries no thinking text: a gateway that
- * reasons server-side but strips the reasoning body otherwise looks like a
- * model that never thought at all.
- */
-    val reasoningTokens: Int =0,
-    /** False when the reply has no readable thinking block (see the join site). */
-    val thinkingTextShown: Boolean = true,
+    /**
+     * [T-message-usage-footer-time] Wall-clock time of the message this stats
+     * belongs to (ms epoch), injected by [usageByUiMessageId] from
+     * [ChatMessage.createdAt] — NOT part of the persisted usage JSON
+     * ([fromJson] always yields null). Null when no DB row backs the bubble;
+     * the three-tier time tier in the usage footer formats it.
+     */
+    val createdAtMs: Long? = null,
+    /**
+     * [T-thinking-tokens-only] Billed reasoning tokens, from
+     * `completion_tokens_details.reasoning_tokens` — a gateway may reason
+     * server-side and STILL strip the reasoning body, so this counts money
+     * the user spent thinking even when no thinking text ever renders.
+     */
+    val reasoningTokens: Int = 0,
+    /**
+     * [T-thinking-tokens-only] True when this reply SHOWS a non-blank thinking
+     * block (standalone or folded into a process card). A billed
+     * `reasoning_tokens` count with this false is exactly the "gateway
+     * reasoned but stripped the body" case the footer must explain.
+     * Not persisted — computed per publication in [computeUsageFooterRows].
+     */
+    val thinkingTextShown: Boolean = false,
 ) {
     val promptTotalTokens: Int get() = inputTokens + cacheReadTokens + cacheCreationTokens
 
     /** True when any cache counter is populated — gates the cache segment. */
     val hasCacheData: Boolean get() = cacheReadTokens > 0 || cacheCreationTokens > 0
 
-    /** True when the row carries anything worth rendering. */
-    val hasData: Boolean get() = inputTokens > 0 || outputTokens > 0 || hasCacheData
-
     /** [T-thinking-tokens-only] Billed reasoning with no readable thinking body. */
     val hasReasoningWithoutText: Boolean
-        get() = reasoningTokens >0 && !thinkingTextShown
+        get() = reasoningTokens > 0 && !thinkingTextShown
+
+    /** True when the row carries anything worth rendering. */
+    val hasData: Boolean get() = inputTokens > 0 || outputTokens > 0 || hasCacheData
 
     /** 0.0..1.0 — cached fraction of the prompt; 0 when there is no data. */
     val cacheHitRatio: Float
@@ -71,6 +85,9 @@ internal data class MessageUsageStats(
         cacheReadTokens = cacheReadTokens + other.cacheReadTokens,
         cacheCreationTokens = cacheCreationTokens + other.cacheCreationTokens,
         reasoningTokens = reasoningTokens + other.reasoningTokens,
+        // [T-thinking-tokens-only] The flag survives a merge only when EVERY
+        // row showed its body — one stripped reply flips the merged footer
+        // back to "reasoned without text".
         thinkingTextShown = thinkingTextShown && other.thinkingTextShown,
         // Sum only when every merged row carried a window — one missing window
         // would otherwise divide summed tokens by a partial duration.
@@ -95,8 +112,8 @@ internal data class MessageUsageStats(
                     outputTokens = obj.optInt("outputTokens", 0),
                     cacheReadTokens = obj.optInt("cacheReadTokens", 0),
                     cacheCreationTokens = obj.optInt("cacheCreationTokens", 0),
-                    streamDurationMs = obj.optLong("streamDurationMs",0L).takeIf { it >0L },
-                    reasoningTokens = obj.optInt("reasoningTokens",0),
+                    reasoningTokens = obj.optInt("reasoningTokens", 0),
+                    streamDurationMs = obj.optLong("streamDurationMs", 0L).takeIf { it > 0L },
                 )
             } catch (_: Exception) {
                 null
@@ -109,14 +126,27 @@ internal data class MessageUsageStats(
 // callers — the footer path pre-parses rows (usageByUiMessageId) and merges
 // via mergeMessageUsageStats; the raw-row variant existed only for its test.
 
-/** Sum pre-parsed rows (see [usageByUiMessageId]); null entries skipped. Pure. */
+/**
+ * Sum pre-parsed rows (see [usageByUiMessageId]); null entries skipped.
+ *
+ * [T-usage-tok-s-merge] A merged bubble's rows come from different persist
+ * paths — the turn-persist path stamps a stream window, the others don't.
+ * The binary [MessageUsageStats.plus] keeps its all-or-nothing window gate,
+ * but THIS merge — the one the footer actually uses — aggregates the windows
+ * that ARE present, so one un-windowed row no longer drops tok/s for the
+ * whole bubble. The speed then reads slightly fast (un-windowed rows still
+ * contribute tokens to the numerator), which beats a footer that loses its
+ * speed segment on every long multi-tool-turn reply. Pure.
+ */
 internal fun mergeMessageUsageStats(stats: List<MessageUsageStats?>): MessageUsageStats? {
     var merged: MessageUsageStats? = null
+    var windowedMs = 0L
     for (parsed in stats) {
         if (parsed == null) continue
         merged = merged?.plus(parsed) ?: parsed
+        parsed.streamDurationMs?.let { windowedMs += it }
     }
-    return merged
+    return merged?.copy(streamDurationMs = windowedMs.takeIf { it > 0L })
 }
 
 /**
@@ -164,7 +194,10 @@ internal fun usageByUiMessageId(
         if (message.role != "assistant" || message.isStreaming) continue
         if (message.sourceDbIds.isEmpty()) continue
         val merged = mergeMessageUsageStats(message.sourceDbIds.map { usageByDbId[it] }) ?: continue
-        if (merged.hasData) out[message.id] = merged
+        // [T-message-usage-footer-time] Stamp the bubble's wall-clock time for
+        // the footer's three-tier time tier — merged stats carry no time of
+        // their own (the persisted usage JSON has no timestamp).
+        if (merged.hasData) out[message.id] = merged.copy(createdAtMs = message.createdAt)
     }
     return out
 }
@@ -208,4 +241,3 @@ internal fun computeUsageFooterRows(
     }
     return out
 }
-

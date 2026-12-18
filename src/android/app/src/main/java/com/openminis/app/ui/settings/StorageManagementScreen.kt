@@ -52,6 +52,7 @@ import com.openminis.app.ui.theme.m3Icon
 import com.openminis.app.ui.theme.IosBlue
 import com.openminis.app.ui.theme.IosGray
 import com.openminis.app.ui.theme.IosIndigo
+import com.openminis.app.ui.theme.monetIconTileColor
 
 private data class SessionStorageInfo(
     val id: String,
@@ -142,13 +143,13 @@ fun StorageManagementScreen(
                 showDivider = true,
             )
             StorageOverviewRow(
-                color = IosBlue,
+                color = monetIconTileColor(IosBlue),
                 label = stringResource(R.string.storage_overview_database),
                 value = Formatter.formatFileSize(context, dbSize),
                 showDivider = true,
             )
             StorageOverviewRow(
-                color = IosIndigo,
+                color = monetIconTileColor(IosIndigo),
                 label = stringResource(R.string.storage_overview_sessions),
                 value = Formatter.formatFileSize(context, totalSessionSize),
                 showDivider = false,
@@ -284,7 +285,7 @@ fun SessionStorageDetailScreen(
                         stringResource(R.string.storage_clear_session_button),
                         style = MaterialTheme.typography.bodyLarge,
                         color = if (hasFiles) MaterialTheme.colorScheme.error
-                        else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f),
+                        else MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.weight(1f),
                     )
                     if (hasFiles) {
@@ -365,7 +366,7 @@ private fun StorageOverviewRow(
                 Icon(
                     m3Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight),
                     contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(20.dp),
                 )
             }

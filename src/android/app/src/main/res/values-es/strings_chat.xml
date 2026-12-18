@@ -12,7 +12,6 @@
     <string name="approval_action_allow_all_session">Permitir siempre en esta sesión (objetivo actual)</string>
 
     <!-- Crash recovery (ChatScreen) -->
-    <string name="crash_recovery_snackbar">La última generación quedó interrumpida (modelo %1$s, iniciada a las %2$s); el contenido producido antes de la interrupción se conserva en la conversación</string>
 
     <!-- Attachment pick truncation (ChatScreen) -->
     <string name="attachment_pick_truncated_items">Solo se adjuntaron los primeros %1$d elementos.</string>
@@ -44,9 +43,11 @@
     <!-- ToolCallPill long-press menu -->
     <string name="tool_longpress_retry">Reintentar</string>
     <string name="tool_longpress_open_in_terminal">Abrir en la terminal</string>
- <!-- [T-tool-detail-i18n] -->
- <string name="tool_detail_title">Minis Computer</string>
- <string name="tool_detail_open_full_output">Abrir salida completa</string>
- <string name="tool_detail_open_in_terminal">Abrir en la terminal</string>
- <string name="tool_detail_open_in_session_browser">Abrir en el navegador de la sesión</string>
+<!-- Tool detail sheet labels -->
+<!-- [T-tool-detail-i18n] -->
+<string name="tool_detail_title">Minis Computer</string>
+<string name="tool_detail_open_full_output">Abrir salida completa</string>
+<string name="tool_detail_open_in_terminal">Abrir en la terminal</string>
+<string name="tool_detail_open_in_session_browser">Abrir en el navegador de la sesión</string>
+    <string name="crash_recovery_snackbar">La última generación quedó interrumpida (modelo %1$s, iniciada a las %2$s); el contenido producido antes de la interrupción se conserva en la conversación</string>
 </resources>

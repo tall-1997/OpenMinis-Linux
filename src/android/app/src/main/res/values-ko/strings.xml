@@ -324,6 +324,18 @@
     <string name="token_usage_context_used">사용된 컨텍스트</string>
     <string name="token_usage_context_window">컨텍스트 윈도우</string>
     <string name="token_usage_max_output">최대 출력</string>
+    <string name="token_usage_section_breakdown">구성</string>
+    <string name="token_usage_breakdown_hint">추정 ±10% — 다음 요청에 포함되는 내용</string>
+    <string name="token_usage_block_system_tools">시스템 및 도구</string>
+    <string name="token_usage_block_skills_mcps">스킬 및 MCP</string>
+    <string name="token_usage_block_memory">메모리</string>
+    <string name="token_usage_block_runtime_tail">턴별 컨텍스트</string>
+    <string name="token_usage_block_goal_plan">목표 및 계획</string>
+    <string name="token_usage_block_tool_schemas">도구 스키마</string>
+    <string name="token_usage_block_history">대화</string>
+    <string name="token_usage_block_pending">전송되지 않은 첨부 파일</string>
+    <string name="token_usage_breakdown_estimated">추정</string>
+    <string name="token_usage_breakdown_measured">측정됨</string>
     <string name="token_usage_section_thinking">사고</string>
     <string name="token_usage_thinking_label">사고</string>
     <string name="token_usage_thinking_level">수준</string>
@@ -603,6 +615,7 @@
     <string name="appearance_context_glow_subtitle">컨텍스트가 한도에 가까워지면 입력창 가장자리가 회전하며 빛납니다</string>
     <string name="chat_usage_footer_tokens">↑ %1$s ↓ %2$s</string>
     <string name="chat_usage_footer_cache">캐시 %1$d%%</string>
+    <string name="chat_usage_footer_speed">%1$d tok/s</string>
     <string name="appearance_section_grouping">그룹 분류</string>
     <string name="appearance_auto_grouping">자동 그룹 분류</string>
     <string name="appearance_auto_grouping_subtitle">새 채팅을 어울리는 그룹에 넣습니다</string>
@@ -1049,6 +1062,13 @@
     <string name="model_group_detail_name">이름</string>
     <string name="model_group_detail_the_label_shown_in_the_model_picker_save">모델 선택기에 표시되는 라벨입니다. 다른 곳을 누르면 자동으로 저장됩니다.</string>
     <string name="model_group_detail_routing_strategy">라우팅 전략</string>
+    <string name="model_group_detail_more_strategies">추가 전략</string>
+    <string name="model_group_detail_fewer_strategies">전략 접기</string>
+    <string name="model_connection_title">모델 및 연결</string>
+    <string name="model_connection_providers_count">%1$d개 공급자 · %2$d개 모델</string>
+    <string name="model_connection_groups_count">%1$d개 그룹</string>
+    <string name="model_connection_auto_groups">자동 그룹</string>
+    <string name="model_connection_not_set">설정 안 됨</string>
     <string name="model_group_detail_routing_quota_window_footer">기본 멤버가 창 할당량을 소진할 때까지 처리하고, 이후 초기화 전까지 다음 멤버가 이어받습니다.</string>
     <string name="model_group_detail_routing_round_robin_footer">멤버를 순서대로 호출 한 번씩 순환합니다.</string>
     <string name="model_group_detail_routing_smart_footer">가벼운 요청은 마지막(저렴한) 멤버로, 길거나 복잡한 요청은 첫 번째(강력한) 멤버로 보냅니다.</string>
@@ -2138,6 +2158,9 @@
     <string name="cot_translate_settings_language">대상 언어</string>
     <string name="cot_translate_privacy_notice">펼쳐진 추론 내용은 선택한 번역 서비스로 전송됩니다. 비공개 코드나 대화 세부 정보가 포함될 수 있습니다.</string>
     <string name="cot_translate_anonymous_notice">Bing과 Google의 익명 엔드포인트는 로그인이나 API 키가 필요 없지만 요청을 거부하거나 제한할 수 있습니다.</string>
+    <string name="cot_translate_retry">다시 시도</string>
+    <string name="cot_translate_privacy_accept">사용</string>
+    <string name="cot_translate_privacy_decline">취소</string>
     <string name="git_panel_staged">스테이징됨</string>
     <string name="git_panel_changes_section">변경 사항</string>
     <string name="git_panel_stats_files">파일 %1$d개 변경됨</string>
@@ -2544,7 +2567,6 @@
     <string name="config_affects_later">이 변경은 이후 도구 호출에 영향을 줄 수 있습니다.</string>
     <string name="config_reversible">되돌릴 수 있지만 한 번 살펴볼 가치가 있습니다.</string>
     <!-- backfill: strings_chat.xml -->
-    <string name="crash_recovery_snackbar">마지막 생성이 중단되었습니다(모델 %1$s, 시작 %2$s) — 중단 전에 생성된 내용은 대화에 보존되어 있습니다</string>
     <!-- backfill: strings.xml -->
     <string name="db_quarantine_body">로컬 데이터베이스가 %1$s 시작 무결성 검사에 실패해 안전하게 열 수 없었습니다. 채팅과 설정은 삭제되지 않았습니다. 손상된 파일은 옮겨졌고 앱은 새 빈 데이터베이스로 시작했습니다.</string>
     <string name="db_quarantine_copy_at">손상 복사본 위치:\n%1$s</string>
@@ -3065,6 +3087,7 @@
     <string name="quota_unsupported_no_api">이 프로바이더는 잔액이나 쿼터 조회 기능이 없습니다.</string>
     <string name="quota_unsupported_passive">이 프로바이더는 응답과 함께 쿼터만 보고하며, 표시는 아직 지원되지 않습니다.</string>
     <string name="quota_unsupported_probe_failed">이 엔드포인트가 잔액 조회에 응답하지 않았습니다. Minis가 내일 다시 확인합니다. 지금 확인하려면 새로고침을 탭하세요.</string>
+    <string name="quota_unsupported_insecure">이 엔드포인트는 암호화되지 않은 http를 사용하므로 잔액 조회가 꺼져 있습니다. 채팅은 계속 작동합니다.</string>
     <string name="quota_unsupported_type">이 프로바이더는 아직 잔액 조회를 지원하지 않습니다.</string>
     <string name="quota_unsupported_unknown_endpoint">이 엔드포인트에서는 잔액 조회를 사용할 수 없습니다.</string>
     <string name="quota_updated">업데이트됨</string>
@@ -3358,8 +3381,6 @@
  <string name="perm_full_access_confirm">사용</string>
  <string name="perm_guarded_risk_reason">위험한 명령 확인</string>
  <string name="perm_guarded_risk_message">자율 모드가 이 명령을 위험하다고 판단했습니다. 한 번 확인하면 실행합니다.</string>
-    <string name="model_connection_title">모델 및 연결</string>
-    <string name="quota_unsupported_insecure">이 엔드포인트는 암호화되지 않은 http를 사용하므로 잔액 조회가 꺼져 있습니다. 채팅은 계속 작동합니다.</string>
  <!-- Sub-agent phase & tool labels -->
  <string name="subagent_phase_thinking">생각 중…</string>
  <string name="subagent_phase_calling">도구 호출 중…</string>
@@ -3375,18 +3396,48 @@
  <string name="subagent_tool_browser">브라우저</string>
  <string name="subagent_tool_memory">메모리</string>
  <string name="subagent_tool_spawn">서브에이전트</string>
- <!-- [T-tool-detail-i18n] -->
- <string name="tool_detail_title">Minis Computer</string>
- <string name="tool_detail_open_full_output">전체 출력 열기</string>
- <string name="tool_detail_open_in_terminal">터미널에서 열기</string>
- <string name="tool_detail_open_in_session_browser">세션 브라우저에서 열기</string>
- <!-- [T-a11y-cd-labels] -->
- <string name="cd_browser_screenshot">브라우저 스크린샷</string>
- <string name="cd_withdraw_queued_message">대기 중인 메시지 철회</string>
- <string name="cd_image_attachment">이미지 첨부 파일</string>
- <string name="cd_play_video">동영상 재생</string>
- <string name="cd_copy_code">코드 복사</string>
- <string name="chat_usage_footer_reasoning">추론 %1$d 토큰(본문 미반환)</string>
-    <string name="mcp_lemon_panel">도구 카탈로그 패널</string>
-    <string name="mcp_lemon_panel_sub">%1$d개의 기기 도구(시스템, 파일, 앱, 네트워크, 커널, 디버그)가 이 서버와 보안 게이트를 통해 실행됩니다</string>
+<!-- Tool detail sheet labels -->
+<!-- [T-tool-detail-i18n] -->
+<!-- [T-a11y-cd-labels] -->
+<string name="tool_detail_title">Minis Computer</string>
+<string name="tool_detail_open_full_output">전체 출력 열기</string>
+<string name="tool_detail_open_in_terminal">터미널에서 열기</string>
+<string name="tool_detail_open_in_session_browser">세션 브라우저에서 열기</string>
+<string name="chat_menu_session_resources">세션 리소스</string>
+<string name="session_res_title">세션 리소스</string>
+<string name="session_res_subtitle">이 세션에만 적용됩니다</string>
+<string name="session_res_skills">스킬</string>
+<string name="session_res_skills_sub">이 세션에서 사용 가능한 스킬 팩</string>
+<string name="session_res_mcp">MCP</string>
+<string name="session_res_mcp_sub">연결된 MCP 서버 및 도구</string>
+<string name="session_res_memory">메모리</string>
+<string name="session_res_memory_sub">이 세션에서 기록한 일기와 회상</string>
+<string name="session_res_tokens">토큰 사용량</string>
+<string name="session_res_tokens_sub">이 세션의 입력/출력 및 캐시 적중</string>
+<string name="session_res_lemon">레몬 도구 패널</string>
+<string name="session_res_lemon_sub">363개 기기 도구 · 패널</string>
+<string name="session_res_experimental">실험적</string>
+<string name="session_res_perm_title">권한 모드: %1$s</string>
+<string name="session_res_perm_ask">매번 확인</string>
+<string name="session_res_perm_auto">부분 허용</string>
+<string name="session_res_perm_full">전체 허용</string>
+<string name="session_res_perm_hint">탭하여 전환: 확인 → 부분 허용 → 전체 허용</string>
+<string name="session_res_cache_title">향상된 캐시</string>
+<string name="session_res_cache_sub">Anthropic 전용, 대화 접두사 기준 캐시</string>
+<string name="session_res_fast_title">고속 모드</string>
+<string name="session_res_fast_sub">priority processing 지원 공급자 전용 (OpenAI / xAI)</string>
+<string name="session_res_compact_title">자동 압축</string>
+<string name="session_res_compact_sub">컨텍스트가 한계에 가까워지면 이전 메시지를 접습니다</string>
+<string name="session_res_close">닫기</string>
+<string name="mcp_lemon_panel">도구 카탈로그 패널</string>
+<string name="mcp_lemon_panel_sub">%1$d개의 기기 도구(시스템, 파일, 앱, 네트워크, 커널, 디버그)가 이 서버와 보안 게이트를 통해 실행됩니다</string>
+<string name="slash_thinking_unsupported_detail">이 모델에는 사고 단계가 없어 /thinking이 효과가 없습니다</string>
+<string name="slash_unknown_command">알 수 없는 명령: %1$s (사용 가능한 명령은 / 패널 참고)</string>
+<string name="cd_browser_screenshot">브라우저 스크린샷</string>
+<string name="cd_withdraw_queued_message">대기 중인 메시지 철회</string>
+<string name="cd_image_attachment">이미지 첨부 파일</string>
+<string name="cd_play_video">동영상 재생</string>
+<string name="cd_copy_code">코드 복사</string>
+<string name="chat_usage_footer_reasoning">추론 %1$d 토큰(본문 미반환)</string>
+    <string name="crash_recovery_snackbar">마지막 생성이 중단되었습니다(모델 %1$s, 시작 %2$s) — 중단 전에 생성된 내용은 대화에 보존되어 있습니다</string>
 </resources>

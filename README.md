@@ -82,7 +82,7 @@ cd src/android && ./gradlew :app:assembleRelease
 
 Notes:
 
-- `deps/proot` is the only submodule the Android build needs; `deps/ish` is a legacy iOS submodule that is not compiled.
+- `deps/proot` is the only submodule the Android build needs.
 - Only the release variant exists — `debug` variants are disabled in `app/build.gradle.kts`.
 - Do not replace the guest's aarch64 `aapt2` with the sdkmanager x86_64 package. Network mirrors are provided by the built-in `android-sdk-mirrors` skill.
 
@@ -96,6 +96,16 @@ docs/           Notes and development documents
 release-notes/  Per-version release notes
 scripts/        Rootfs and development scripts
 ```
+
+## Contributors
+
+Work here ships under GPL-3.0, which obliges us to keep authorship visible — and a squash merge writes the merger's name over the contributor's. The canonical list lives in [CONTRIBUTORS.md](CONTRIBUTORS.md):
+
+- **tall-1997** — maintainer: Linux/Android port, agent loop, tool surface, context pipeline, CI gates
+- **Ethan** — repository foundations, the 1.13 Android line, provider/thinking/storage work
+- **doubao01** — design-system unification: token layer, typed preferences, 11 CI gates ([#410](https://github.com/tall-1997/OpenMinis-Linux/pull/410))
+
+Missing your name? Open a PR adding your row — the commit history is proof enough.
 
 ## License
 

@@ -47,6 +47,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.openminis.app.ui.tokens.MinisShape
 import com.openminis.app.R
 import com.openminis.app.data.model.ProviderInstance
 import com.openminis.app.i18n.uppercaseForDisplay
@@ -61,8 +62,10 @@ import com.openminis.app.quota.QuotaSubjectID
 import com.openminis.app.ui.components.MinisTextButton
 import com.openminis.app.ui.components.UrlPreviewSheet
 import com.openminis.app.ui.theme.LocalChatPalette
-import kotlinx.coroutines.launch
 import com.openminis.app.ui.theme.m3Icon
+import kotlinx.coroutines.launch
+import com.openminis.app.ui.tokens.MinisType
+import com.openminis.app.ui.tokens.MinisTypography
 
 // [T-provider-quota] "Quota" section of the provider detail page: the upstream
 // balance / quota of this instance's account, from the vendor itself - never
@@ -100,7 +103,7 @@ fun ProviderQuotaSection(instance: ProviderInstance) {
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 fontWeight = FontWeight.Medium,
-                letterSpacing = 0.5.sp,
+                letterSpacing = MinisType().sectionLabelSpacing.sp,
             )
             Spacer(Modifier.weight(1f))
             if (canRefresh(display)) {
@@ -132,7 +135,7 @@ fun ProviderQuotaSection(instance: ProviderInstance) {
             Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp)
-                .clip(RoundedCornerShape(14.dp))
+                .clip(MinisShape.tile)
                 .background(MaterialTheme.colorScheme.surfaceContainerLow),
         ) {
             SectionContent(st, display)
@@ -263,7 +266,7 @@ private fun SectionFooter(st: QuotaState, display: QuotaInstanceDisplay, instanc
                 text,
                 style = MaterialTheme.typography.bodySmall,
                 color = if (warning) quotaOrange() else MaterialTheme.colorScheme.onSurfaceVariant,
-                lineHeight = 16.sp,
+                lineHeight = MinisTypography.lineNote,
             )
         }
     }
@@ -349,7 +352,7 @@ fun QuotaDetailSheet(
                     Modifier
                         .width(32.dp)
                         .height(4.dp)
-                        .background(LocalChatPalette.current.secondaryText.copy(alpha = 0.4f), RoundedCornerShape(2.dp)),
+                        .background(LocalChatPalette.current.secondaryText.copy(alpha = 0.4f), MinisShape.hairline),
                 )
             }
         },
@@ -453,7 +456,7 @@ private fun SheetSection(header: String?, content: @Composable ColumnScope.() ->
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 fontWeight = FontWeight.Medium,
-                letterSpacing = 0.5.sp,
+                letterSpacing = MinisType().sectionLabelSpacing.sp,
                 modifier = Modifier.padding(start = 32.dp, end = 32.dp, bottom = 8.dp),
             )
         }
@@ -461,7 +464,7 @@ private fun SheetSection(header: String?, content: @Composable ColumnScope.() ->
             Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp)
-                .clip(RoundedCornerShape(14.dp))
+                .clip(MinisShape.tile)
                 .background(MaterialTheme.colorScheme.surfaceContainerLow),
             content = content,
         )

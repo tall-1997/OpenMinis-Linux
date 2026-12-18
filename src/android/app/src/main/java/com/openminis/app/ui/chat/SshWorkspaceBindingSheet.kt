@@ -34,6 +34,7 @@ import com.openminis.app.sandbox.SessionWorkspace
 import com.openminis.app.ssh.SshEngine
 import com.openminis.app.ssh.SshWorkspaceBindings
 import com.openminis.app.ui.theme.ChatColors
+import com.openminis.app.ui.theme.m3Icon
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow

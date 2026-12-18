@@ -1,5 +1,11 @@
 package com.openminis.app.ui.components
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.ui.draw.clip
+import com.openminis.app.ui.tokens.Minis
+import com.openminis.app.ui.tokens.MinisShape
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -69,6 +75,58 @@ fun EmptyStateHint(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
+        }
+    }
+}
+
+/**
+ * 卡片式空态：与 [EmptyStateHint] 同一套视觉语言，但作为**列表里的一张卡片**
+ * 呈现，而不是撑满整屏。
+ *
+ * 为什么需要这个变体：设置类页面（供应商、模型组、共享文件夹…）的空态都是
+ * 「圆角卡片 + 图标 + 标题 + 副标题」，之前每个屏幕各写一遍——同样的
+ * Column + Icon + Text 结构在四处重复，间距和字号却不完全一致。
+ * [EmptyStateHint] 的 fillMaxSize() 让它没法放进列表项，于是谁也没去复用它。
+ *
+ * 差异只在容器：这里用 surfaceContainerLow 圆角卡片 + 上下 32dp 内边距，
+ * 内部节奏（图标 / 16dp / 标题 / 4dp / 副标题）与 [EmptyStateHint] 完全一致。
+ */
+@Composable
+fun EmptyStateCard(
+    icon: ImageVector,
+    text: String,
+    modifier: Modifier = Modifier,
+    subText: String? = null,
+    iconSize: Dp = Minis.dimens.spaceHuge2.dp,
+) {
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(MinisShape.tile)
+            .background(MaterialTheme.colorScheme.surfaceContainerLow)
+            .padding(vertical = Minis.dimens.spaceHuge.dp, horizontal = Minis.dimens.spaceXl.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(Minis.dimens.spaceMd.dp),
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            modifier = Modifier.size(iconSize),
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Text(
+            text = text,
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+        )
+        if (subText != null) {
+            Text(
+                text = subText,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+            )
         }
     }
 }

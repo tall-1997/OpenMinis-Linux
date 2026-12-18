@@ -1,4 +1,5 @@
 package com.openminis.app.ui.terminal
+import com.openminis.app.ui.tokens.MinisShape
 import com.openminis.app.ui.theme.m3Icon
 
 import com.openminis.app.R
@@ -63,6 +64,7 @@ import com.termux.view.TerminalView
 import com.termux.view.TerminalViewClient
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
+import com.openminis.app.ui.tokens.MinisTypography
 
 // iOS-matched palette
 private val TerminalBg = Color(0xFF000000)
@@ -347,12 +349,12 @@ private fun TerminalTopBar(
             color = TerminalFg,
             style = TextStyle(
                 fontFamily = JetBrainsMonoFontFamily,
-                fontSize = 16.sp,
+                fontSize = MinisTypography.titleLg,
             ),
         )
         Spacer(modifier = Modifier.weight(1f))
         CircularIconButton(
-            icon = Icons.Default.Brush,
+            icon = m3Icon(Icons.Default.Brush),
             contentDescription = stringResource(R.string.terminal_clear),
             tint = TerminalGreen,
             onClick = onClear,
@@ -399,7 +401,7 @@ private fun KeyboardAccessoryBar(
         modifier = Modifier
             .fillMaxWidth()
             .padding(vertical = 4.dp)
-            .clip(RoundedCornerShape(12.dp))
+            .clip(MinisShape.card)
             .background(AccessoryBg),
     ) {
         Row(
@@ -410,7 +412,7 @@ private fun KeyboardAccessoryBar(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             QuickCommandButton("Esc", iconText = "⎋") { onSendRaw(byteArrayOf(0x1B)) }
-            QuickCommandButton("Tab", icon = Icons.AutoMirrored.Filled.KeyboardTab) { onSendRaw(byteArrayOf(0x09)) }
+            QuickCommandButton("Tab", icon = m3Icon(Icons.AutoMirrored.Filled.KeyboardTab)) { onSendRaw(byteArrayOf(0x09)) }
             QuickCommandButton("⏎", iconText = "⏎") { onSendRaw(byteArrayOf(0x0D)) }
             // Ctrl and Alt are persistent toggles — tap to enable, tap again
             // to disable. When enabled, the next typed character is sent with
@@ -419,11 +421,11 @@ private fun KeyboardAccessoryBar(
             QuickCommandButton("Alt", iconText = "⌥", isActive = altDown, onClick = onAltToggle)
             QuickCommandButton("\u2191", icon = m3Icon(Icons.Default.KeyboardArrowUp)) { onSendRaw(byteArrayOf(0x1B, 0x5B, 0x41)) }
             QuickCommandButton("\u2193", icon = m3Icon(Icons.Default.KeyboardArrowDown)) { onSendRaw(byteArrayOf(0x1B, 0x5B, 0x42)) }
-            QuickCommandButton("\u2190", icon = Icons.AutoMirrored.Filled.KeyboardArrowLeft) { onSendRaw(byteArrayOf(0x1B, 0x5B, 0x44)) }
-            QuickCommandButton("\u2192", icon = Icons.AutoMirrored.Filled.KeyboardArrowRight) { onSendRaw(byteArrayOf(0x1B, 0x5B, 0x43)) }
-            QuickCommandButton("C-c", icon = Icons.Outlined.Cancel) { onSendRaw(byteArrayOf(0x03)) }
-            QuickCommandButton("C-d", icon = Icons.Default.Eject) { onSendRaw(byteArrayOf(0x04)) }
-            QuickCommandButton("C-z", icon = Icons.Outlined.PauseCircle) { onSendRaw(byteArrayOf(0x1A)) }
+            QuickCommandButton("\u2190", icon = m3Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft)) { onSendRaw(byteArrayOf(0x1B, 0x5B, 0x44)) }
+            QuickCommandButton("\u2192", icon = m3Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight)) { onSendRaw(byteArrayOf(0x1B, 0x5B, 0x43)) }
+            QuickCommandButton("C-c", icon = m3Icon(Icons.Outlined.Cancel)) { onSendRaw(byteArrayOf(0x03)) }
+            QuickCommandButton("C-d", icon = m3Icon(Icons.Default.Eject)) { onSendRaw(byteArrayOf(0x04)) }
+            QuickCommandButton("C-z", icon = m3Icon(Icons.Outlined.PauseCircle)) { onSendRaw(byteArrayOf(0x1A)) }
         }
     }
 }
@@ -441,7 +443,7 @@ private fun QuickCommandButton(
     Row(
         modifier = Modifier
             .height(28.dp)
-            .clip(RoundedCornerShape(6.dp))
+            .clip(MinisShape.chip)
             .background(bg)
             .clickable(onClick = onClick)
             .padding(horizontal = 10.dp),
@@ -450,8 +452,8 @@ private fun QuickCommandButton(
     ) {
         when {
             icon != null -> Icon(icon, null, tint = fg, modifier = Modifier.size(12.dp))
-            iconText != null -> Text(iconText, color = fg, style = TextStyle(fontFamily = JetBrainsMonoFontFamily, fontSize = 11.sp))
+            iconText != null -> Text(iconText, color = fg, style = TextStyle(fontFamily = JetBrainsMonoFontFamily, fontSize = MinisTypography.cap))
         }
-        Text(label, color = fg, style = TextStyle(fontFamily = JetBrainsMonoFontFamily, fontSize = 11.sp), maxLines = 1)
+        Text(label, color = fg, style = TextStyle(fontFamily = JetBrainsMonoFontFamily, fontSize = MinisTypography.cap), maxLines = 1)
     }
 }

@@ -324,6 +324,18 @@
     <string name="token_usage_context_used">使用済みコンテキスト</string>
     <string name="token_usage_context_window">コンテキストウィンドウ</string>
     <string name="token_usage_max_output">最大出力</string>
+    <string name="token_usage_section_breakdown">構成</string>
+    <string name="token_usage_breakdown_hint">推定 ±10% — 次回リクエストに含まれる内容</string>
+    <string name="token_usage_block_system_tools">システムとツール</string>
+    <string name="token_usage_block_skills_mcps">スキルと MCP</string>
+    <string name="token_usage_block_memory">メモリ</string>
+    <string name="token_usage_block_runtime_tail">ターンごとのコンテキスト</string>
+    <string name="token_usage_block_goal_plan">ゴールと計画</string>
+    <string name="token_usage_block_tool_schemas">ツールスキーマ</string>
+    <string name="token_usage_block_history">会話</string>
+    <string name="token_usage_block_pending">未送信の添付ファイル</string>
+    <string name="token_usage_breakdown_estimated">推定</string>
+    <string name="token_usage_breakdown_measured">実測</string>
     <string name="token_usage_section_thinking">思考</string>
     <string name="token_usage_thinking_label">思考</string>
     <string name="token_usage_thinking_level">レベル</string>
@@ -603,6 +615,7 @@
     <string name="appearance_context_glow_subtitle">コンテキストが上限に近づくと入力欄の縁が回転して光ります</string>
     <string name="chat_usage_footer_tokens">↑ %1$s ↓ %2$s</string>
     <string name="chat_usage_footer_cache">キャッシュ %1$d%%</string>
+    <string name="chat_usage_footer_speed">%1$d tok/s</string>
     <string name="appearance_section_grouping">グループ分け</string>
     <string name="appearance_auto_grouping">自動グループ分け</string>
     <string name="appearance_auto_grouping_subtitle">新しいチャットを適したグループに振り分けます</string>
@@ -1049,6 +1062,13 @@
     <string name="model_group_detail_name">名前</string>
     <string name="model_group_detail_the_label_shown_in_the_model_picker_save">モデルピッカーに表示されるラベル。他の場所をタップすると自動的に保存されます。</string>
     <string name="model_group_detail_routing_strategy">ルーティング戦略</string>
+    <string name="model_group_detail_more_strategies">その他の戦略</string>
+    <string name="model_group_detail_fewer_strategies">戦略を折りたたむ</string>
+    <string name="model_connection_title">モデルと接続</string>
+    <string name="model_connection_providers_count">%1$d プロバイダー · %2$d モデル</string>
+    <string name="model_connection_groups_count">%1$d グループ</string>
+    <string name="model_connection_auto_groups">自動グループ</string>
+    <string name="model_connection_not_set">未設定</string>
     <string name="model_group_detail_routing_quota_window_footer">プライマリメンバーがウィンドウのクォータを使い切るまで処理し、その後リセットまで次のメンバーが引き継ぎます。</string>
     <string name="model_group_detail_routing_round_robin_footer">メンバーを順番に1回の呼び出しずつローテーションします。</string>
     <string name="model_group_detail_routing_smart_footer">軽いリクエストは最後の（安価な）メンバーへ、長い・複雑なリクエストは最初の（高性能な）メンバーへ送ります。</string>
@@ -2138,6 +2158,9 @@
     <string name="cot_translate_settings_language">翻訳先の言語</string>
     <string name="cot_translate_privacy_notice">展開された思考内容は選択した翻訳サービスに送信されます。プライベートなコードや会話の詳細が含まれる場合があります。</string>
     <string name="cot_translate_anonymous_notice">Bing と Google の匿名エンドポイントはログインや API キー不要ですが、リクエストを拒否または制限する場合があります。</string>
+    <string name="cot_translate_retry">再試行</string>
+    <string name="cot_translate_privacy_accept">有効にする</string>
+    <string name="cot_translate_privacy_decline">キャンセル</string>
     <string name="git_panel_staged">ステージ済み</string>
     <string name="git_panel_changes_section">変更</string>
     <string name="git_panel_stats_files">%1$d 件のファイルを変更</string>
@@ -2544,7 +2567,6 @@
     <string name="config_affects_later">この変更は、これ以降のツール呼び出しに影響する可能性があります。</string>
     <string name="config_reversible">元に戻せますが、一度確認しておく価値があります。</string>
     <!-- backfill: strings_chat.xml -->
-    <string name="crash_recovery_snackbar">直前の生成が中断されました（モデル %1$s、開始 %2$s）。中断前に生成された内容は会話内に保持されています</string>
     <!-- backfill: strings.xml -->
     <string name="db_quarantine_body">ローカルデータベースが %1$s の起動時整合性チェックに失敗し、安全に開けませんでした。チャットや設定は削除されていません。破損したファイルは退避され、アプリは新しい空のデータベースで起動しました。</string>
     <string name="db_quarantine_copy_at">破損コピーの保存場所:\n%1$s</string>
@@ -3065,6 +3087,7 @@
     <string name="quota_unsupported_no_api">このプロバイダには残高やクォータの照会機能がありません。</string>
     <string name="quota_unsupported_passive">このプロバイダは応答と一緒にクォータを報告するだけで、その表示にはまだ対応していません。</string>
     <string name="quota_unsupported_probe_failed">このエンドポイントは残高照会に応答しませんでした。Minis は明日また確認します。今すぐ確認するには更新をタップしてください。</string>
+    <string name="quota_unsupported_insecure">このエンドポイントは暗号化されていない http のため、残高確認は無効です。チャットは引き続き利用できます。</string>
     <string name="quota_unsupported_type">このプロバイダでは残高照会にまだ対応していません。</string>
     <string name="quota_unsupported_unknown_endpoint">このエンドポイントでは残高照会を利用できません。</string>
     <string name="quota_updated">更新済み</string>
@@ -3358,8 +3381,6 @@
  <string name="perm_full_access_confirm">有効にする</string>
  <string name="perm_guarded_risk_reason">リスクのあるコマンドを確認</string>
  <string name="perm_guarded_risk_message">自律モードがこのコマンドをリスクありと判定しました。一度確認すると実行します。</string>
-    <string name="model_connection_title">モデルと接続</string>
-    <string name="quota_unsupported_insecure">このエンドポイントは暗号化されていない http を使用しているため、残高照会を無効にしています。チャットは引き続き利用できます。</string>
  <!-- Sub-agent phase & tool labels -->
  <string name="subagent_phase_thinking">思考中…</string>
  <string name="subagent_phase_calling">ツールを呼び出し中…</string>
@@ -3375,18 +3396,48 @@
  <string name="subagent_tool_browser">ブラウザ</string>
  <string name="subagent_tool_memory">メモリ</string>
  <string name="subagent_tool_spawn">サブエージェント</string>
- <!-- [T-tool-detail-i18n] -->
- <string name="tool_detail_title">Minis Computer</string>
- <string name="tool_detail_open_full_output">出力全体を開く</string>
- <string name="tool_detail_open_in_terminal">ターミナルで開く</string>
- <string name="tool_detail_open_in_session_browser">セッションブラウザで開く</string>
- <!-- [T-a11y-cd-labels] -->
- <string name="cd_browser_screenshot">ブラウザのスクリーンショット</string>
- <string name="cd_withdraw_queued_message">送信待ちメッセージを取り消す</string>
- <string name="cd_image_attachment">画像の添付ファイル</string>
- <string name="cd_play_video">動画を再生</string>
- <string name="cd_copy_code">コードをコピー</string>
- <string name="chat_usage_footer_reasoning">思考 %1$dトークン（本文は返されません）</string>
-    <string name="mcp_lemon_panel">ツールカタログパネル</string>
-    <string name="mcp_lemon_panel_sub">%1$d 個のデバイスツール（システム・ファイル・アプリ・ネットワーク・カーネル・デバッグ）がこのサーバーとセキュリティゲートを経由して実行されます</string>
+<!-- Tool detail sheet labels -->
+<!-- [T-tool-detail-i18n] -->
+<!-- [T-a11y-cd-labels] -->
+<string name="tool_detail_title">Minis Computer</string>
+<string name="tool_detail_open_full_output">出力全体を開く</string>
+<string name="tool_detail_open_in_terminal">ターミナルで開く</string>
+<string name="tool_detail_open_in_session_browser">セッションブラウザで開く</string>
+<string name="chat_menu_session_resources">セッションリソース</string>
+<string name="session_res_title">セッションリソース</string>
+<string name="session_res_subtitle">このセッションのみに適用</string>
+<string name="session_res_skills">スキル</string>
+<string name="session_res_skills_sub">このセッションで利用可能なスキルパック</string>
+<string name="session_res_mcp">MCP</string>
+<string name="session_res_mcp_sub">接続済みの MCP サーバーとツール</string>
+<string name="session_res_memory">メモリ</string>
+<string name="session_res_memory_sub">このセッションで書き込んだ日記と回想</string>
+<string name="session_res_tokens">トークン使用量</string>
+<string name="session_res_tokens_sub">このセッションの入出力とキャッシュヒット</string>
+<string name="session_res_lemon">レモンツールパネル</string>
+<string name="session_res_lemon_sub">363 個のデバイスツール · パネル</string>
+<string name="session_res_experimental">実験的</string>
+<string name="session_res_perm_title">権限モード：%1$s</string>
+<string name="session_res_perm_ask">毎回確認</string>
+<string name="session_res_perm_auto">一部許可</string>
+<string name="session_res_perm_full">完全許可</string>
+<string name="session_res_perm_hint">タップで切替：確認 → 一部許可 → 完全許可</string>
+<string name="session_res_cache_title">拡張キャッシュ</string>
+<string name="session_res_cache_sub">Anthropic のみ有効。会話のプレフィックスでキャッシュします</string>
+<string name="session_res_fast_title">高速モード</string>
+<string name="session_res_fast_sub">priority processing 対応プロバイダのみ（OpenAI / xAI）</string>
+<string name="session_res_compact_title">自動圧縮</string>
+<string name="session_res_compact_sub">コンテキストが上限に近づくと古いメッセージを折りたたみます</string>
+<string name="session_res_close">閉じる</string>
+<string name="mcp_lemon_panel">ツールカタログパネル</string>
+<string name="mcp_lemon_panel_sub">%1$d 個のデバイスツール（システム・ファイル・アプリ・ネットワーク・カーネル・デバッグ）がこのサーバーとセキュリティゲートを経由して実行されます</string>
+<string name="slash_thinking_unsupported_detail">このモデルには思考レベルがないため、/thinking は効果がありません</string>
+<string name="slash_unknown_command">不明なコマンド: %1$s（使用可能なコマンドは / パネルを参照）</string>
+<string name="cd_browser_screenshot">ブラウザのスクリーンショット</string>
+<string name="cd_withdraw_queued_message">送信待ちメッセージを取り消す</string>
+<string name="cd_image_attachment">画像の添付ファイル</string>
+<string name="cd_play_video">動画を再生</string>
+<string name="cd_copy_code">コードをコピー</string>
+<string name="chat_usage_footer_reasoning">思考 %1$dトークン（本文は返されません）</string>
+    <string name="crash_recovery_snackbar">直前の生成が中断されました（モデル %1$s、開始 %2$s）。中断前に生成された内容は会話内に保持されています</string>
 </resources>

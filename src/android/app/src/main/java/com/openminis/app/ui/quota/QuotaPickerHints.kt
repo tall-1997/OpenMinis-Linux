@@ -41,6 +41,7 @@ import com.openminis.app.quota.QuotaTone
 import com.openminis.app.quota.QuotaToneRules
 import com.openminis.app.ui.theme.LocalChatPalette
 import com.openminis.app.ui.theme.m3Icon
+import com.openminis.app.ui.tokens.MinisTypography
 
 // [T-provider-quota P2] Lightweight quota hints for the model picker, the
 // Model Group rows and the chat nav bar. Port of iOS QuotaPickerHints.swift.
@@ -114,8 +115,8 @@ fun QuotaSectionHeaderBadge(instanceId: String, onTap: (() -> Unit)?) {
     ) {
         Text(
             text,
-            fontSize = 11.sp,
-            lineHeight = 13.sp,
+            fontSize = MinisTypography.cap,
+            lineHeight = MinisTypography.type.lineHeightTight(11f).sp,
             fontWeight = FontWeight.Medium,
             color = fg,
             maxLines = 1,
@@ -163,8 +164,8 @@ fun ModelQuotaMemberPill(instanceId: String, modelId: String, onTap: () -> Unit)
     ) {
         Text(
             pill.text,
-            fontSize = 9.sp,
-            lineHeight = 11.sp,
+            fontSize = MinisTypography.cap2,
+            lineHeight = MinisTypography.lineBadge,
             fontWeight = FontWeight.Medium,
             color = fg,
             maxLines = 1,
@@ -208,15 +209,15 @@ fun ModelQuotaHintView(instanceId: String, modelId: String) {
         modifier = Modifier.semantics(mergeDescendants = true) { contentDescription = spoken },
     ) {
         Icon(
-            if (hint.status == QuotaStatus.rateLimited) m3Icon(Icons.Filled.Timer) else m3Icon(Icons.Filled.Error),
+            m3Icon(if (hint.status == QuotaStatus.rateLimited) Icons.Filled.Timer else Icons.Filled.Error),
             contentDescription = null,
             tint = color,
             modifier = Modifier.size(10.dp),
         )
         Text(
             word,
-            fontSize = 9.sp,
-            lineHeight = 11.sp,
+            fontSize = MinisTypography.cap2,
+            lineHeight = MinisTypography.lineBadge,
             fontWeight = FontWeight.Medium,
             color = color,
             maxLines = 1,

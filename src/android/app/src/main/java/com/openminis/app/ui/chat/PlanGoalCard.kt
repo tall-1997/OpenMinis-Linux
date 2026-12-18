@@ -232,7 +232,7 @@ internal fun PlanGoalCard(viewModel: ChatViewModel, modifier: Modifier = Modifie
     ) {
         Surface(
             modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp),
-            shape = RoundedCornerShape(16.dp),
+            shape = Shapes.medium,
             color = MaterialTheme.colorScheme.surfaceContainer,
             border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
         ) {
@@ -320,7 +320,7 @@ private fun GoalHeaderRow(goal: SessionGoalEntity, onClick: () -> Unit) {
             // second full-height line. The token badge moved into the goal
             // sheet — the objective is the only thing worth a permanent row.
             .heightIn(min = 36.dp)
-            .clip(RoundedCornerShape(10.dp))
+            .clip(Shapes.field)
             .clickable(
                 role = Role.Button,
                 onClickLabel = stringResource(R.string.cd_goal_header),

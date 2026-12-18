@@ -2,15 +2,17 @@ package com.openminis.app.ui.chat
 
 // AssistantBlock lives in this package (ChatModels.kt); no import needed.
 
+// [T-shell-command-sentinel] The generic fallback label is BOTH the value
+// returned when nothing parseable was found AND the guard two call sites use
+// to mean "no real command". Naming it once keeps the two roles in sync — a
+// bare literal in the comparison silently broke when the label changed.
+internal const val SHELL_COMMAND_PLACEHOLDER = "Shell command"
+
 // Helper: extract shell command from args or content (mirrors iOS toolDescription logic).
 // Also tolerant of *partial* streaming JSON (JSONObject.optString returns "" for
 // truncated objects, so fall back to a streaming-safe substring scan).
 // Extracted from ChatToolDetailUI to keep that file under its line ceiling;
 // both helpers are detail-sheet render support used only within this package.
-/** [T-tool-detail-i18n] Placeholder command text, kept as ONE constant so the
- * comparison site cannot drift from the producer (was a bare literal twice). */
-internal const val SHELL_COMMAND_PLACEHOLDER = "Shell command"
-
 internal fun extractShellCommand(args: org.json.JSONObject, block: AssistantBlock): String {
     // 1. Try toolArgs "command" field (works once JSON is complete)
     val fromArgs = args.optString("command", "")

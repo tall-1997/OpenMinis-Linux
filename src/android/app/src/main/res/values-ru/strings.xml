@@ -326,6 +326,18 @@
     <string name="token_usage_context_used">Использовано контекста</string>
     <string name="token_usage_context_window">Окно контекста</string>
     <string name="token_usage_max_output">Макс. вывод</string>
+    <string name="token_usage_section_breakdown">Состав</string>
+    <string name="token_usage_breakdown_hint">Оценка ±10% — что содержит следующий запрос</string>
+    <string name="token_usage_block_system_tools">Система и инструменты</string>
+    <string name="token_usage_block_skills_mcps">Навыки и MCP</string>
+    <string name="token_usage_block_memory">Память</string>
+    <string name="token_usage_block_runtime_tail">Контекст на ход</string>
+    <string name="token_usage_block_goal_plan">Цель и план</string>
+    <string name="token_usage_block_tool_schemas">Схемы инструментов</string>
+    <string name="token_usage_block_history">Диалог</string>
+    <string name="token_usage_block_pending">Неотправленные вложения</string>
+    <string name="token_usage_breakdown_estimated">Оценка</string>
+    <string name="token_usage_breakdown_measured">Измерено</string>
     <string name="token_usage_section_thinking">Размышление</string>
     <string name="token_usage_thinking_label">Размышление</string>
     <string name="token_usage_thinking_level">Уровень</string>
@@ -605,6 +617,7 @@
     <string name="appearance_context_glow_subtitle">Край поля ввода светится вращающимся бегунком, когда контекст близок к лимиту</string>
     <string name="chat_usage_footer_tokens">↑ %1$s ↓ %2$s</string>
     <string name="chat_usage_footer_cache">кэш %1$d%%</string>
+    <string name="chat_usage_footer_speed">%1$d tok/s</string>
     <string name="appearance_section_grouping">Группировка</string>
     <string name="appearance_auto_grouping">Автогруппировка</string>
     <string name="appearance_auto_grouping_subtitle">Помещать новые чаты в подходящую группу</string>
@@ -1051,6 +1064,13 @@
     <string name="model_group_detail_name">Имя</string>
     <string name="model_group_detail_the_label_shown_in_the_model_picker_save">Метка, отображаемая в выборе моделей. Сохраняется автоматически при нажатии в другом месте.</string>
     <string name="model_group_detail_routing_strategy">Стратегия маршрутизации</string>
+    <string name="model_group_detail_more_strategies">Ещё стратегии</string>
+    <string name="model_group_detail_fewer_strategies">Свернуть стратегии</string>
+    <string name="model_connection_title">Модель и подключение</string>
+    <string name="model_connection_providers_count">%1$d провайдеров · %2$d моделей</string>
+    <string name="model_connection_groups_count">%1$d групп</string>
+    <string name="model_connection_auto_groups">Автогруппы</string>
+    <string name="model_connection_not_set">Не задано</string>
     <string name="model_group_detail_routing_quota_window_footer">Основной участник обрабатывает запросы, пока не исчерпана квота окна, затем до сброса его сменяет следующий.</string>
     <string name="model_group_detail_routing_round_robin_footer">Перебирает участников по кругу — один вызов за раз, по порядку.</string>
     <string name="model_group_detail_routing_smart_footer">Лёгкие запросы идут последнему (дешёвому) участнику; длинные и сложные — первому (мощному).</string>
@@ -2149,6 +2169,9 @@
     <string name="cot_translate_settings_language">Целевой язык</string>
     <string name="cot_translate_privacy_notice">Развёрнутые рассуждения отправляются в выбранный сервис перевода. Они могут содержать частный код или детали разговора.</string>
     <string name="cot_translate_anonymous_notice">Bing и Google не требуют входа или ключа API. Их анонимные endpoints могут отклонять или ограничивать запросы.</string>
+    <string name="cot_translate_retry">Повторить</string>
+    <string name="cot_translate_privacy_accept">Включить</string>
+    <string name="cot_translate_privacy_decline">Отмена</string>
     <string name="git_panel_staged">Индексировано</string>
     <string name="git_panel_changes_section">Изменения</string>
     <string name="git_panel_stats_files">Изменено файлов: %1$d</string>
@@ -2553,7 +2576,6 @@
     <string name="config_affects_later">Это может повлиять на последующие вызовы инструментов.</string>
     <string name="config_reversible">Обратимо, но стоит взглянуть.</string>
     <!-- backfill: strings_chat.xml -->
-    <string name="crash_recovery_snackbar">Последняя генерация была прервана (модель %1$s, начало %2$s) — содержимое, созданное до прерывания, сохранено в разговоре</string>
     <!-- backfill: strings.xml -->
     <string name="db_quarantine_body">Локальная база данных %1$s не прошла проверку целостности при запуске и не могла быть безопасно открыта. Ваши чаты и настройки НЕ удалены: повреждённые файлы отложены в сторону, приложение запустилось с новой пустой базой.</string>
     <string name="db_quarantine_copy_at">Повреждённая копия сохранена в:\n%1$s</string>
@@ -3074,6 +3096,7 @@
     <string name="quota_unsupported_no_api">У этого провайдера нет запроса баланса или квоты.</string>
     <string name="quota_unsupported_passive">Этот провайдер сообщает квоту только вместе с ответами; показ пока не поддерживается.</string>
     <string name="quota_unsupported_probe_failed">Эндпоинт не ответил на запрос баланса. Minis проверит завтра, или нажмите «Обновить», чтобы проверить сейчас.</string>
+    <string name="quota_unsupported_insecure">Проверка баланса отключена для этой конечной точки: она использует незашифрованный http. Чат продолжает работать.</string>
     <string name="quota_unsupported_type">Запрос баланса для этого провайдера пока не поддерживается.</string>
     <string name="quota_unsupported_unknown_endpoint">Запрос баланса для этого эндпоинта недоступен.</string>
     <string name="quota_updated">Обновлено</string>
@@ -3367,8 +3390,6 @@
  <string name="perm_full_access_confirm">Включить</string>
  <string name="perm_guarded_risk_reason">Подтвердить рискованную команду</string>
  <string name="perm_guarded_risk_message">Автономный режим счёл эту команду рискованной. Подтвердите один раз, чтобы выполнить её.</string>
-    <string name="model_connection_title">Модель и подключение</string>
-    <string name="quota_unsupported_insecure">Проверка баланса отключена для этой конечной точки, так как она использует незашифрованный http. Чат продолжает работать.</string>
  <!-- Sub-agent phase & tool labels -->
  <string name="subagent_phase_thinking">Думает…</string>
  <string name="subagent_phase_calling">Вызов инструмента…</string>
@@ -3384,18 +3405,48 @@
  <string name="subagent_tool_browser">Браузер</string>
  <string name="subagent_tool_memory">Память</string>
  <string name="subagent_tool_spawn">Субагент</string>
- <!-- [T-tool-detail-i18n] -->
- <string name="tool_detail_title">Minis Computer</string>
- <string name="tool_detail_open_full_output">Открыть весь вывод</string>
- <string name="tool_detail_open_in_terminal">Открыть в терминале</string>
- <string name="tool_detail_open_in_session_browser">Открыть в браузере сеанса</string>
- <!-- [T-a11y-cd-labels] -->
- <string name="cd_browser_screenshot">Снимок браузера</string>
- <string name="cd_withdraw_queued_message">Отозвать сообщение из очереди</string>
- <string name="cd_image_attachment">Вложение-изображение</string>
- <string name="cd_play_video">Воспроизвести видео</string>
- <string name="cd_copy_code">Копировать код</string>
- <string name="chat_usage_footer_reasoning">%1$d токенов размышления (текст не передан)</string>
-    <string name="mcp_lemon_panel">Панель каталога инструментов</string>
-    <string name="mcp_lemon_panel_sub">%1$d инструментов устройства (система, файлы, приложения, сеть, ядро, отладка) работают через этот сервер и шлюз безопасности</string>
+<!-- Tool detail sheet labels -->
+<!-- [T-tool-detail-i18n] -->
+<!-- [T-a11y-cd-labels] -->
+<string name="tool_detail_title">Minis Computer</string>
+<string name="tool_detail_open_full_output">Открыть весь вывод</string>
+<string name="tool_detail_open_in_terminal">Открыть в терминале</string>
+<string name="tool_detail_open_in_session_browser">Открыть в браузере сеанса</string>
+<string name="chat_menu_session_resources">Ресурсы сеанса</string>
+<string name="session_res_title">Ресурсы сеанса</string>
+<string name="session_res_subtitle">Действует только в этом сеансе</string>
+<string name="session_res_skills">Навыки</string>
+<string name="session_res_skills_sub">Наборы навыков, доступные в этом сеансе</string>
+<string name="session_res_mcp">MCP</string>
+<string name="session_res_mcp_sub">Подключённые серверы и инструменты MCP</string>
+<string name="session_res_memory">Память</string>
+<string name="session_res_memory_sub">Записи дневника и recall этого сеанса</string>
+<string name="session_res_tokens">Расход токенов</string>
+<string name="session_res_tokens_sub">Ввод/вывод и попадания в кеш этого сеанса</string>
+<string name="session_res_lemon">Панель инструментов Lemon</string>
+<string name="session_res_lemon_sub">363 инструмента устройства · панель</string>
+<string name="session_res_experimental">Экспериментально</string>
+<string name="session_res_perm_title">Режим разрешений: %1$s</string>
+<string name="session_res_perm_ask">Спрашивать каждый раз</string>
+<string name="session_res_perm_auto">Частичный доступ</string>
+<string name="session_res_perm_full">Полный доступ</string>
+<string name="session_res_perm_hint">Нажмите для переключения: спрашивать → частичный → полный</string>
+<string name="session_res_cache_title">Расширенный кеш</string>
+<string name="session_res_cache_sub">Только Anthropic; кеширование по префиксу диалога</string>
+<string name="session_res_fast_title">Быстрый режим</string>
+<string name="session_res_fast_sub">Только провайдеры с priority processing (OpenAI / xAI)</string>
+<string name="session_res_compact_title">Автосжатие</string>
+<string name="session_res_compact_sub">Сворачивать ранние сообщения при приближении к лимиту контекста</string>
+<string name="session_res_close">Закрыть</string>
+<string name="mcp_lemon_panel">Панель каталога инструментов</string>
+<string name="mcp_lemon_panel_sub">%1$d инструментов устройства (система, файлы, приложения, сеть, ядро, отладка) работают через этот сервер и шлюз безопасности</string>
+<string name="slash_thinking_unsupported_detail">У этой модели нет уровней рассуждения; /thinking не действует</string>
+<string name="slash_unknown_command">Неизвестная команда: %1$s (доступные команды — в панели /)</string>
+<string name="cd_browser_screenshot">Снимок браузера</string>
+<string name="cd_withdraw_queued_message">Отозвать сообщение из очереди</string>
+<string name="cd_image_attachment">Вложение-изображение</string>
+<string name="cd_play_video">Воспроизвести видео</string>
+<string name="cd_copy_code">Копировать код</string>
+<string name="chat_usage_footer_reasoning">%1$d токенов размышления (текст не передан)</string>
+    <string name="crash_recovery_snackbar">Последняя генерация была прервана (модель %1$s, начало %2$s) — содержимое, созданное до прерывания, сохранено в разговоре</string>
 </resources>

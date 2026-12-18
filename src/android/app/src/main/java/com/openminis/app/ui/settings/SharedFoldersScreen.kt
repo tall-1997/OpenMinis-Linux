@@ -1,9 +1,13 @@
 package com.openminis.app.ui.settings
 
+import com.openminis.app.ui.tokens.Minis
+import com.openminis.app.ui.tokens.MinisShape
 import com.openminis.app.ui.theme.IosBlue
 import com.openminis.app.ui.theme.IosGreen
 import com.openminis.app.ui.theme.IosOrange
 import com.openminis.app.ui.theme.IosPurple
+import com.openminis.app.ui.theme.m3Icon
+import com.openminis.app.ui.theme.monetIconTint
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -20,6 +24,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.Folder
+import androidx.compose.material.icons.outlined.FolderShared
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -39,6 +44,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.openminis.app.R
+import com.openminis.app.ui.components.EmptyStateCard
 
 /**
  * Settings → Shared Folders. Mirrors iOS SharedFoldersView.
@@ -67,6 +73,17 @@ fun SharedFoldersScreen(
                 .padding(padding),
         ) {
             InfoBanner()
+            // [T-empty-state-unify] 之前这里直接 items() 渲染，空列表时整屏
+            // 只剩一条说明横幅，用户无法判断是「还没有」还是「加载失败」。
+            if (SharedFolderRegistry.entries.isEmpty()) {
+                EmptyStateCard(
+                    icon = m3Icon(Icons.Outlined.FolderShared),
+                    text = stringResource(R.string.shared_folders_empty),
+                    subText = stringResource(R.string.shared_folders_empty_desc),
+                    modifier = Modifier.padding(horizontal = Minis.dimens.spaceXl.dp, vertical = Minis.dimens.spaceMd.dp),
+                )
+                return@Column
+            }
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -74,7 +91,7 @@ fun SharedFoldersScreen(
                 items(SharedFolderRegistry.entries, key = { it.id }) { folder ->
                     Surface(
                         color = MaterialTheme.colorScheme.surfaceContainerLow,
-                        shape = RoundedCornerShape(12.dp),
+                        shape = MinisShape.card,
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(horizontal = 16.dp),
@@ -94,7 +111,7 @@ private fun InfoBanner() {
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 12.dp)
-            .clip(RoundedCornerShape(12.dp)),
+            .clip(MinisShape.card),
     ) {
         Text(
             text = stringResource(R.string.shared_folders_info_banner),
@@ -118,9 +135,9 @@ private fun SharedFolderRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
-            imageVector = folder.icon,
+            imageVector = m3Icon(folder.icon),
             contentDescription = null,
-            tint = folder.iconColor,
+            tint = monetIconTint(folder.iconColor),
             modifier = Modifier.size(28.dp),
         )
         Spacer(Modifier.width(12.dp))
@@ -152,12 +169,12 @@ private fun SharedFolderRow(
 @Composable
 private fun AccessBadge(writable: Boolean) {
     val (textRes, color) = if (writable) {
-        R.string.mount_badge_rw to IosGreen
+        R.string.mount_badge_rw to monetIconTint(IosGreen)
     } else {
-        R.string.mount_badge_readonly to IosOrange
+        R.string.mount_badge_readonly to monetIconTint(IosOrange)
     }
     Surface(
-        shape = RoundedCornerShape(8.dp),
+        shape = MinisShape.small,
         color = color.copy(alpha = 0.12f),
         contentColor = color,
     ) {

@@ -48,6 +48,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.openminis.app.R
+import com.openminis.app.ui.components.BreadcrumbBar
 import com.openminis.app.backup.remote.RcloneChunkedUpload
 import com.openminis.app.backup.remote.RcloneRemoteStore
 import com.openminis.app.ui.components.MinisOutlinedButton
@@ -108,9 +109,12 @@ fun RestoreBrowseScreen(
         // Pinned, NOT part of the scrolling list: as a list section it scrolled
         // away with the content, so a user deep in a long folder could no
         // longer see — or tap — the way back up.
+        // [T-breadcrumb-unify] 共享组件；需要根节点标签与底部分隔线。
         BreadcrumbBar(
             rootLabel = remote.name,
             segments = segments,
+            showDivider = true,
+            autoScrollToEnd = true,
             onNavigate = { depth ->
                 val target = if (depth == 0) root
                 else (listOf(root) + segments.take(depth)).filter { it.isNotEmpty() }.joinToString("/")
@@ -208,40 +212,6 @@ fun RestoreBrowseScreen(
  * horizontally and sits at its end, because on a deep path the levels nearest
  * the user are the ones worth showing.
  */
-@Composable
-private fun BreadcrumbBar(
-    rootLabel: String,
-    segments: List<String>,
-    onNavigate: (Int) -> Unit,
-) {
-    val scroll = rememberScrollState()
-    LaunchedEffect(segments.size) { scroll.animateScrollTo(scroll.maxValue) }
-    Column {
-        Row(
-            Modifier
-                .fillMaxWidth()
-                .horizontalScroll(scroll)
-                .padding(horizontal = 16.dp, vertical = 10.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Crumb(rootLabel, enabled = segments.isNotEmpty()) { onNavigate(0) }
-            segments.forEachIndexed { i, seg ->
-                Icon(
-                    m3Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight),
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.size(16.dp),
-                )
-                Crumb(seg, enabled = i < segments.lastIndex) { onNavigate(i + 1) }
-            }
-        }
-        Box(
-            Modifier.fillMaxWidth().height(0.5.dp)
-                .background(MaterialTheme.colorScheme.outlineVariant),
-        )
-    }
-}
-
 @Composable
 private fun Crumb(text: String, enabled: Boolean, onClick: () -> Unit) {
     Text(

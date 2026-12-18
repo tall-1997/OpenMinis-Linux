@@ -115,8 +115,10 @@
     <string name="mic_permission_message">语音输入需要麦克风权限。点击「打开设置」以为 Minis Ultra 授权。</string>
     <string name="mic_permission_open_settings">打开设置</string>
     <string name="mic_permission_cancel">取消</string>
+    <string name="settings_section_runtime">运行与诊断</string>
     <string name="bg_section_header">后台与通知</string>
-    <string name="bg_section_subtitle">电池优化与 OEM 自启动</string>
+    <string name="bg_section_subtitle">任务通知与悬浮状态层</string>
+    <string name="bg_keepalive_moved_footer">电池优化与 OEM 自启动已统一到「权限」页，与其它系统授权放在一起。</string>
     <string name="bg_section_footer">长时间运行的 Agent 任务需要权限以在屏幕熄灭时保持 CPU 唤醒。没有这些设置，系统可能会在后台几分钟后暂停推理。</string>
     <string name="bg_service_channel_name">Agent 状态</string>
     <string name="bg_service_channel_description">显示运行中 Agent 会话的状态。</string>
@@ -175,6 +177,7 @@
     <string name="settings_token_usage_subtitle">跨提供商追踪 API 使用情况</string>
     <string name="settings_section_appearance">外观</string>
     <string name="settings_appearance_subtitle">主题、字号与显示</string>
+    <string name="settings_section_agent_behavior">行为与扩展</string>
     <string name="settings_section_agent_runtime">Agent 运行时</string>
     <string name="settings_skills">技能</string>
     <string name="settings_skills_subtitle">管理 Minis Ultra Agent 的技能与指令</string>
@@ -287,6 +290,8 @@
     <string name="mcp_add">添加 MCP 服务器</string>
     <string name="mcp_edit">编辑 MCP 服务器</string>
     <string name="mcp_section_servers">服务器</string>
+    <string name="mcp_disk_unreadable_title">配置无法读取</string>
+    <string name="mcp_disk_unreadable_body">servers.json 读取失败，因此未列出任何服务器。修复该文件前，所有改动都会被拒绝——此时保存会用空列表覆盖原文件，删除全部 MCP 服务器。请检查 /var/minis/mcp-servers/servers.json，或删除它以重新开始。</string>
     <string name="mcp_section_footer">MCP 服务器让 AI 通过 minis-mcp-cli 调用外部工具。配置保存在 /var/minis/mcp-servers/servers.json（与 Claude Desktop 兼容）。预设默认关闭，打开开关即添加。</string>
     <string name="mcp_manage">管理</string>
     <string name="mcp_tools_refresh">刷新工具列表</string>
@@ -297,6 +302,7 @@
     <string name="mcp_transport_stdio">STDIO</string>
     <string name="mcp_tab_form">表单</string>
     <string name="mcp_tab_import">导入 JSON</string>
+    <string name="mcp_form_advanced_section">高级选项</string>
     <string name="mcp_form_name">名称</string>
     <string name="mcp_form_name_placeholder">例如 notion</string>
     <string name="mcp_form_note">备注（展示给 AI）</string>
@@ -486,6 +492,7 @@
     <string name="settings_env_vars_subtitle">注入到沙箱内的变量</string>
     <string name="settings_section_storage">存储</string>
     <string name="settings_storage_subtitle">管理 Ubuntu rootfs 并浏览文件</string>
+    <string name="settings_section_system">系统与网络</string>
     <string name="settings_section_permissions">权限</string>
     <string name="settings_permissions_subtitle">系统权限与逐工具访问：无障碍、Shizuku、主机 su、隐私档位；各工具的 Agent 权限在此页逐项配置。</string>
     <string name="chat_menu_perm_yoyo">完全访问</string>
@@ -548,6 +555,18 @@
     <string name="token_usage_context_window">上下文窗口</string>
     <string name="token_usage_context_percent">上下文占用</string>
     <string name="token_usage_max_output">最大输出</string>
+    <string name="token_usage_section_breakdown">构成</string>
+    <string name="token_usage_breakdown_hint">估计 ±10% — 下一次请求实际携带的内容</string>
+    <string name="token_usage_block_system_tools">系统与工具</string>
+    <string name="token_usage_block_skills_mcps">技能与 MCP</string>
+    <string name="token_usage_block_memory">记忆</string>
+    <string name="token_usage_block_runtime_tail">每轮上下文</string>
+    <string name="token_usage_block_goal_plan">目标与计划</string>
+    <string name="token_usage_block_tool_schemas">工具结构定义</string>
+    <string name="token_usage_block_history">对话</string>
+    <string name="token_usage_block_pending">尚未发送的附件</string>
+    <string name="token_usage_breakdown_estimated">估计</string>
+    <string name="token_usage_breakdown_measured">实测</string>
     <string name="token_usage_section_thinking">思考</string>
     <string name="token_usage_thinking_label">思考</string>
     <string name="token_usage_thinking_level">级别</string>
@@ -836,6 +855,7 @@
     <string name="appearance_context_glow_subtitle">上下文接近上限时输入框边缘跑马灯式发光</string>
     <string name="chat_usage_footer_tokens">↑ %1$s ↓ %2$s</string>
     <string name="chat_usage_footer_cache">缓存 %1$d%%</string>
+    <string name="chat_usage_footer_speed">%1$d tok/s</string>
     <string name="appearance_section_grouping">分组</string>
     <string name="appearance_auto_grouping">自动归类</string>
     <string name="appearance_auto_grouping_subtitle">新会话自动归入匹配的分组</string>
@@ -1353,6 +1373,13 @@
     <string name="model_group_detail_name">名称</string>
     <string name="model_group_detail_the_label_shown_in_the_model_picker_save">在模型选择器里显示的标签。点击其它位置时自动保存。</string>
     <string name="model_group_detail_routing_strategy">路由策略</string>
+    <string name="model_connection_title">模型与连接</string>
+    <string name="model_connection_providers_count">%1$d 个供应商 · %2$d 个模型</string>
+    <string name="model_connection_groups_count">%1$d 个组</string>
+    <string name="model_connection_auto_groups">自动组</string>
+    <string name="model_connection_not_set">未设置</string>
+    <string name="model_group_detail_more_strategies">更多策略</string>
+    <string name="model_group_detail_fewer_strategies">收起更多策略</string>
     <string name="model_group_detail_routing_quota_window_footer">主成员服务至窗口配额耗尽，之后由下一位成员接管，直到窗口重置。</string>
     <string name="model_group_detail_routing_round_robin_footer">按顺序轮流切换成员，每次调用轮换一位。</string>
     <string name="model_group_detail_routing_smart_footer">轻量请求发给最后一位（省钱）成员；长或复杂的请求发给第一位（性能强）成员。</string>
@@ -1523,6 +1550,7 @@
     </plurals>
     <string name="chat_menu_section_quick">快捷</string>
     <string name="chat_menu_section_session">会话</string>
+    <string name="chat_menu_session_resources">会话资源</string>
     <string name="chat_menu_section_tools">工具</string>
     <string name="chat_menu_section_settings">设置</string>
     <string name="chat_menu_open_terminal">打开终端</string>
@@ -1607,6 +1635,8 @@
     <string name="settings_shared_folders">共享文件夹</string>
     <string name="settings_shared_folders_subtitle">浏览 /var/minis 下的共享、技能、记忆目录</string>
     <string name="shared_folders_title">共享文件夹</string>
+    <string name="shared_folders_empty">暂无共享文件夹</string>
+    <string name="shared_folders_empty_desc">在沙箱中创建的目录会显示在这里。</string>
     <string name="shared_folders_info_banner">这些目录在 Linux 沙箱内可见，技能与记忆由 Minis Ultra Agent 工具自动维护，请勿手动修改。</string>
     <string name="shared_folder_name_shared">共享</string>
     <string name="shared_folder_name_skills">技能</string>
@@ -2179,6 +2209,8 @@
     <string name="settings_translate">翻译</string>
     <string name="settings_translate_subtitle">目标语言、调用模型、气泡开关和独立翻译</string>
     <string name="display_regex_pattern">正则</string>
+    <string name="display_regex_replacement">替换成</string>
+    <string name="display_regex_add">添加规则</string>
     <string name="high_refresh_title">高刷新率</string>
     <string name="high_refresh_sub">让窗口使用这块屏幕的最高刷新率</string>
     <string name="high_refresh_footer">关闭后窗口回到系统默认刷新率。</string>
@@ -2720,6 +2752,9 @@
     <string name="cot_translate_settings_language">目标语言</string>
     <string name="cot_translate_privacy_notice">展开的思考内容将发送至所选翻译服务，其中可能包含私有代码或对话细节。</string>
     <string name="cot_translate_anonymous_notice">Bing 与 Google 匿名接口无需登录或 API Key，但可能拒绝或限制请求。</string>
+    <string name="cot_translate_retry">重试</string>
+    <string name="cot_translate_privacy_accept">开启</string>
+    <string name="cot_translate_privacy_decline">取消</string>
     <string name="git_panel_staged">已暂存</string>
     <string name="git_panel_changes_section">更改</string>
     <string name="git_panel_stats_files">已更改 %1$d 个文件</string>
@@ -2994,7 +3029,6 @@
  <string name="perm_full_access_confirm">确认启用</string>
  <string name="perm_guarded_risk_reason">确认这条风险命令</string>
  <string name="perm_guarded_risk_message">自主模式判定这条命令有风险，确认一次后才会执行。</string>
-    <string name="model_connection_title">模型与连接</string>
  <!-- Sub-agent phase & tool labels -->
  <string name="subagent_phase_thinking">思考中…</string>
  <string name="subagent_phase_calling">调用工具中…</string>
@@ -3010,13 +3044,40 @@
  <string name="subagent_tool_browser">浏览器</string>
  <string name="subagent_tool_memory">记忆</string>
  <string name="subagent_tool_spawn">子代理</string>
- <!-- [T-a11y-cd-labels] -->
- <string name="cd_browser_screenshot">浏览器截图</string>
- <string name="cd_withdraw_queued_message">撤回排队中的消息</string>
- <string name="cd_image_attachment">图片附件</string>
- <string name="cd_play_video">播放视频</string>
- <string name="cd_copy_code">复制代码</string>
- <string name="chat_usage_footer_reasoning">思考 %1$d tokens（未返回正文）</string>
-    <string name="mcp_lemon_panel">工具目录面板</string>
-    <string name="mcp_lemon_panel_sub">%1$d 个设备工具（系统、文件、应用、网络、内核、调试）经由本服务器与安全门执行</string>
+<!-- [T-a11y-cd-labels] -->
+<string name="session_res_title">会话资源</string>
+<string name="session_res_subtitle">只作用于当前会话</string>
+<string name="session_res_skills">技能</string>
+<string name="session_res_skills_sub">当前会话可用的技能包</string>
+<string name="session_res_mcp">MCP</string>
+<string name="session_res_mcp_sub">已接入的 MCP 服务器与工具</string>
+<string name="session_res_memory">记忆</string>
+<string name="session_res_memory_sub">本会话写入的日记与召回</string>
+<string name="session_res_tokens">Token 用量</string>
+<string name="session_res_tokens_sub">本会话的输入/输出与缓存命中</string>
+<string name="session_res_lemon">小柠檬工具台</string>
+<string name="session_res_lemon_sub">363 个设备工具 · 面板</string>
+<string name="session_res_experimental">实验性</string>
+<string name="session_res_perm_title">权限模式：%1$s</string>
+<string name="session_res_perm_ask">逐次审批</string>
+<string name="session_res_perm_auto">部分授权</string>
+<string name="session_res_perm_full">全授权</string>
+<string name="session_res_perm_hint">点按切换：审批 → 部分授权 → 全授权</string>
+<string name="session_res_cache_title">增强缓存</string>
+<string name="session_res_cache_sub">仅对 Anthropic 供应商生效，按会话前缀缓存</string>
+<string name="session_res_fast_title">高速模式</string>
+<string name="session_res_fast_sub">仅对支持 priority processing 的供应商生效（OpenAI / xAI）</string>
+<string name="session_res_compact_title">自动压缩</string>
+<string name="session_res_compact_sub">上下文接近上限时自动折叠早期消息</string>
+<string name="session_res_close">关闭</string>
+<string name="mcp_lemon_panel">工具目录面板</string>
+<string name="mcp_lemon_panel_sub">%1$d 个设备工具（系统、文件、应用、网络、内核、调试）经由本服务器与安全门执行</string>
+<string name="slash_thinking_unsupported_detail">当前模型没有思考档位，/thinking 无效果</string>
+<string name="slash_unknown_command">未知命令：%1$s（可用命令见 / 面板）</string>
+<string name="cd_browser_screenshot">浏览器截图</string>
+<string name="cd_withdraw_queued_message">撤回排队中的消息</string>
+<string name="cd_image_attachment">图片附件</string>
+<string name="cd_play_video">播放视频</string>
+<string name="cd_copy_code">复制代码</string>
+<string name="chat_usage_footer_reasoning">思考 %1$d tokens（未返回正文）</string>
 </resources>

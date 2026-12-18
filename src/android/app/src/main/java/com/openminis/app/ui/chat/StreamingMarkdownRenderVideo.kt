@@ -37,11 +37,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.openminis.app.ui.theme.m3Icon
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import com.openminis.app.ui.theme.m3Icon
-import androidx.compose.ui.res.stringResource
-import com.openminis.app.R
+import com.openminis.app.ui.tokens.MinisTypography
 
 @Composable
 internal fun RenderMdVideo(block: MdBlock.Video) {
@@ -113,7 +112,7 @@ internal fun RenderMdVideo(block: MdBlock.Video) {
             }
             Icon(
                 imageVector = m3Icon(Icons.Filled.PlayCircleFilled),
-                contentDescription = stringResource(R.string.cd_play_video),
+                contentDescription = "Play video",
                 tint = Color.White.copy(alpha = 0.9f),
                 modifier = Modifier.size(56.dp),
             )
@@ -133,7 +132,7 @@ internal fun RenderMdVideo(block: MdBlock.Video) {
             Spacer(modifier = Modifier.width(4.dp))
             MdText(
                 text = AnnotatedString(filename),
-                fontSize = 12.sp,
+                fontSize = MinisTypography.foot,
                 color = colors.blockquote,
                 maxLines = 1,
             )

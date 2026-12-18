@@ -2,7 +2,6 @@ package com.openminis.app
 
 import android.app.LocaleManager
 import android.content.Intent
-import android.content.SharedPreferences
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -67,7 +66,7 @@ class MainActivity : ComponentActivity() {
      * [getAppearancePrefs] gained its process-wide cache, two listener
      * registrations per configuration change). One field, both readers.
      */
-    private val appearancePrefs: SharedPreferences by lazy {
+    private val appearancePrefs: com.openminis.app.config.PrefsHandle by lazy {
         getAppearancePrefs(this)
     }
 
@@ -127,10 +126,11 @@ class MainActivity : ComponentActivity() {
     // strings — including the labels of the system text-selection ActionMode
     // ("Cut" / "Copy" / "Paste"). Override the base Configuration so the
     // framework picks the right locale on those devices. No-op on 13+.
+    // [T-xml-first-frame-theme] ThemeModeWrap (outermost) additionally
+    // carries the in-app theme_mode into the uiMode the XML theme resolves
+    // against, so the pre-Compose first frame matches the in-app theme too.
     override fun attachBaseContext(newBase: android.content.Context) {
         super.attachBaseContext(com.openminis.app.i18n.ThemeModeWrap.wrap(com.openminis.app.i18n.LocaleWrap.wrap(newBase)))
-
-
     }
 
     /**
@@ -225,14 +225,16 @@ class MainActivity : ComponentActivity() {
         // setOnViewTreeOwnersAvailable). That crash wrote another crash-*.log, which re-tripped the burst detector on the next launch — a self-sustaining loop the user could not escape.
         //
         // `subsystemsInitialized` only goes true after every repository is
-        // assigned, so it stays false for exactly as long as composing is genuinely unsafe.
+        // assigned, so it stays false for exactly as long as composing is
+        // genuinely unsafe.
         val minisApp = application as? MinisApp
 
         // [T-android-downgrade-compat] A database written by a NEWER build is
         // not a crash — it is a recoverable state with a specific remedy, and
         // the file has deliberately been left untouched. Handle it before the
         // generic crash-share path below, which would otherwise ask the user to
-        // send a bug report for something that is not a bug and offer no way out.
+        // send a bug report for something that is not a bug and offer no way
+        // out.
         if (minisApp != null &&
             minisApp.dbVersionDecision ==
             com.openminis.app.data.db.DatabaseVersionGuard.Decision.SHOW_NEWER_DB_GUIDANCE
@@ -547,23 +549,22 @@ class MainActivity : ComponentActivity() {
             // `appearancePrefs` (one SharedPreferences handle per Activity,
             // not one per reader).
             val prefs = appearancePrefs
-            var themeMode by remember { mutableIntStateOf(prefs.getInt(KEY_THEME_MODE, 0)) }
-            var appBaseLevel by remember { mutableIntStateOf(prefs.getInt(KEY_FONT_APP_BASE, 0)) }
-            var dynamicColor by remember { mutableStateOf(prefs.getBoolean(KEY_DYNAMIC_COLOR, false)) }
+            var themeMode by remember { mutableIntStateOf(prefs.int(KEY_THEME_MODE, 0)) }
+            var appBaseLevel by remember { mutableIntStateOf(prefs.int(KEY_FONT_APP_BASE, 0)) }
+            var dynamicColor by remember { mutableStateOf(prefs.bool(KEY_DYNAMIC_COLOR, false)) }
 
             DisposableEffect(prefs) {
-                val listener = SharedPreferences.OnSharedPreferenceChangeListener { sp, key ->
+                val stopListening = prefs.observe { key ->
                     when (key) {
-                        KEY_THEME_MODE -> themeMode = sp.getInt(KEY_THEME_MODE, 0)
-                        KEY_FONT_APP_BASE -> appBaseLevel = sp.getInt(KEY_FONT_APP_BASE, 0)
-                        KEY_DYNAMIC_COLOR -> dynamicColor = sp.getBoolean(KEY_DYNAMIC_COLOR, false)
+                        KEY_THEME_MODE -> themeMode = prefs.int(KEY_THEME_MODE, 0)
+                        KEY_FONT_APP_BASE -> appBaseLevel = prefs.int(KEY_FONT_APP_BASE, 0)
+                        KEY_DYNAMIC_COLOR -> dynamicColor = prefs.bool(KEY_DYNAMIC_COLOR, false)
                         KEY_KEEP_SCREEN_AWAKE -> applyKeepScreenAwakeFlag(
                             SessionActivityTracker.activeSessions.value.isNotEmpty()
                         )
                     }
                 }
-                prefs.registerOnSharedPreferenceChangeListener(listener)
-                onDispose { prefs.unregisterOnSharedPreferenceChangeListener(listener) }
+                onDispose { stopListening() }
             }
 
             val darkTheme = when (themeMode) {
@@ -578,12 +579,11 @@ class MainActivity : ComponentActivity() {
                     SystemBarStyle.dark(Color.TRANSPARENT)
                 } else {
                     // `auto` reads icon polarity from the SYSTEM uiMode, not the
-                    // in-app theme_mode pref (in-app light on a dark system painted
-                    // WHITE icons on a light bar — reproduced on the TB365FC with
-                    // `cmd uimode night yes` + app浅色). Name the style explicitly.
-                    // The double-TRANSPARENT scrims stay: light() would otherwise
-                    // paint a ~30% black strip behind the status bar on Android13+,
-                    // and the screen paints its own background edge-to-edge.
+                    // in-app theme_mode pref (light app on a dark system = white
+                    // icons on a light bar), so name the style explicitly. The
+                    // double-TRANSPARENT scrims stay: light() would otherwise paint
+                    // a ~30% black strip behind the status bar on Android 13+, and
+                    // the screen paints its own background edge-to-edge.
                     SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
                 }
                 enableEdgeToEdge(statusBarStyle = barStyle, navigationBarStyle = barStyle)
@@ -684,7 +684,7 @@ class MainActivity : ComponentActivity() {
         // of calling getAppearancePrefs() again: getSharedPreferences returns
         // a cached impl, but the instance identity matters for the listener
         // contract and this keeps a single canonical handle per Activity.
-        val mode = appearancePrefs.getInt(KEY_LAUNCH_SESSION, 0)
+        val mode = appearancePrefs.int(KEY_LAUNCH_SESSION, 0)
         if (mode != 2) return
         val nav = navController ?: return
         val newRoute = Routes.chat("__new__${java.util.UUID.randomUUID()}")
@@ -728,7 +728,7 @@ class MainActivity : ComponentActivity() {
 
     private fun applySavedLanguage() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
-        val code = getSharedPreferences(PREF_APPEARANCE, MODE_PRIVATE).getString(KEY_LANGUAGE, "") ?: ""
+        val code = com.openminis.app.config.Prefs.file(PREF_APPEARANCE).string(KEY_LANGUAGE, "")
         val localeManager = getSystemService(LocaleManager::class.java) ?: return
         val desired = if (code.isEmpty()) LocaleList.getEmptyLocaleList() else LocaleList.forLanguageTags(code)
         if (localeManager.applicationLocales.toLanguageTags() != desired.toLanguageTags()) {

@@ -37,6 +37,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.openminis.app.ui.tokens.MinisShape
 import com.openminis.app.R
 import com.openminis.app.config.audit.ConfigAuditActor
 import com.openminis.app.config.audit.ConfigAuditEntry
@@ -50,6 +51,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
 import com.openminis.app.ui.theme.m3Icon
+import com.openminis.app.ui.tokens.MinisTypography
 
 /**
  * Logs → Config Changes tab. Lists every config write attempt
@@ -216,7 +218,7 @@ private fun AuditRow(entry: ConfigAuditEntry, onRevert: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(8.dp))
+            .background(MaterialTheme.colorScheme.surfaceVariant, MinisShape.small)
             .padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
@@ -325,13 +327,13 @@ private fun StatusBadge(status: ConfigAuditStatus) {
     }
     Box(
         modifier = Modifier
-            .background(color, RoundedCornerShape(8.dp))
+            .background(color, MinisShape.small)
             .padding(horizontal = 6.dp, vertical = 2.dp),
     ) {
         Text(
             text = label,
             style = MaterialTheme.typography.bodySmall.copy(
-                fontSize = 10.sp,
+                fontSize = MinisTypography.chip,
                 fontFamily = FontFamily.Monospace,
             ),
             color = Color.White,

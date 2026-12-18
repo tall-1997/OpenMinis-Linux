@@ -26,6 +26,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import com.openminis.app.ui.tokens.MinisShape
 import com.openminis.app.ui.components.MinisCenterTopBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -41,6 +42,8 @@ import androidx.compose.ui.unit.dp
 import com.openminis.app.R
 import com.openminis.app.ui.theme.m3Icon
 import com.openminis.app.ui.theme.monetIconTint
+import com.openminis.app.ui.theme.monetIconTileColor
+import com.openminis.app.ui.theme.monetIconTileContentColor
 import com.openminis.app.ui.theme.IosBlue
 import com.openminis.app.ui.theme.IosGreen
 import com.openminis.app.ui.theme.IosOrange
@@ -92,7 +95,7 @@ fun SharedFolderDetailScreen(
             Spacer(Modifier.height(20.dp))
             Surface(
                 color = MaterialTheme.colorScheme.surfaceContainerLow,
-                shape = RoundedCornerShape(12.dp),
+                shape = MinisShape.card,
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable(onClick = onBrowseFiles),
@@ -124,7 +127,7 @@ fun SharedFolderDetailScreen(
 private fun HeaderCard(folder: SharedFolderEntry) {
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainerLow,
-        shape = RoundedCornerShape(12.dp),
+        shape = MinisShape.card,
         modifier = Modifier.fillMaxWidth(),
     ) {
         Row(
@@ -134,14 +137,14 @@ private fun HeaderCard(folder: SharedFolderEntry) {
             Box(
                 modifier = Modifier
                     .size(36.dp)
-                    .clip(RoundedCornerShape(8.dp))
-                    .background(folder.iconColor),
+                    .clip(MinisShape.small)
+                    .background(monetIconTileColor(folder.iconColor)),
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    imageVector = folder.icon,
+                    imageVector = m3Icon(folder.icon),
                     contentDescription = null,
-                    tint = Color.White,
+                    tint = monetIconTileContentColor(folder.iconColor),
                     modifier = Modifier.size(20.dp),
                 )
             }
@@ -174,12 +177,12 @@ private fun HeaderCard(folder: SharedFolderEntry) {
 @Composable
 private fun AccessBadge(writable: Boolean) {
     val (textRes, color) = if (writable) {
-        R.string.mount_badge_rw to IosGreen
+        R.string.mount_badge_rw to monetIconTint(IosGreen)
     } else {
-        R.string.mount_badge_readonly to IosOrange
+        R.string.mount_badge_readonly to monetIconTint(IosOrange)
     }
     Surface(
-        shape = RoundedCornerShape(8.dp),
+        shape = MinisShape.small,
         color = color.copy(alpha = 0.12f),
         contentColor = color,
     ) {

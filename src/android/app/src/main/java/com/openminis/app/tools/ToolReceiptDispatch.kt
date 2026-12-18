@@ -142,14 +142,15 @@ internal class ToolReceiptDispatch(private val store: ToolReceiptStore) {
                     return pendingResult(delivery.state, result, resultRecorded = delivery.localCompletionRecorded)
                 }
                 if (result.success) result.copy(receiptProof = claim.proof) else result.copy(
-                    // [T-receipt-fact-not-order] A statement of fact, not an order: the old
-                    // "Do not repeat it automatically" plus NO_REPEAT made the model stop
-                    // mid-run to emit verification prose between tool calls (正文碎片化).
+                    // [T-receipt-fact-not-order] A statement of fact, not an order.
+                    // "Do not repeat it automatically" plus NO_REPEAT's "Verify
+                    // independently…" made the model stop and emit verification
+                    // prose ("验证✓") between tool calls.
                     output = "$TOOL_RECEIPT_NOTICE The tool accepted the call but reported no success; " +
                         "the result above may be incomplete.\n${result.output}",
                     recoveryHint = NO_REPEAT,
                     receiptProof = claim.proof,
-                    )
+                )
             }
         }
     }
@@ -240,11 +241,13 @@ internal class ToolReceiptDispatch(private val store: ToolReceiptStore) {
             ToolReceiptState.NOT_SENT -> return blocked("The adapter did not start this call.")
         }
         val attempt = if (duplicate) " This attempt was not sent." else ""
-        // [T-receipt-fact-not-order] Facts only. The old tail ordered the model to
- // act on the receipt; this states the SYSTEM rule instead, so a blind retry
- // is still blocked without telling the model to stop and verify.
- val output = "$TOOL_RECEIPT_NOTICE $status$attempt " +
- "An identical retry in this turn is rejected by the delivery gate." +
+        // [T-receipt-fact-not-order] Facts only — the old tail ("Do not repeat
+        // the operation automatically") ordered the model to act on the
+        // receipt. The replacement states the SYSTEM's rule, which still
+        // discourages a blind retry without telling the model to stop and
+        // verify.
+        val output = "$TOOL_RECEIPT_NOTICE $status$attempt " +
+            "An identical retry in this turn is rejected by the delivery gate." +
             if (original?.output.isNullOrBlank()) "" else "\n${original?.output}"
         return (original ?: ToolExecutionResult(output, false)).copy(
             output = output, success = false, errorCode = ToolErrorCode.RECEIPT_UNCONFIRMED,
@@ -255,6 +258,6 @@ internal class ToolReceiptDispatch(private val store: ToolReceiptStore) {
 
     private companion object {
         /** [T-receipt-fact-not-order] State, never a command — see pendingResult. */
- const val NO_REPEAT = "This delivery is uncertain or already accepted; treat its result as unconfirmed."
+        const val NO_REPEAT = "This delivery is uncertain or already accepted; treat its result as unconfirmed."
     }
 }

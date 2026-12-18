@@ -324,6 +324,18 @@
     <string name="token_usage_context_used">Konteks Digunakan</string>
     <string name="token_usage_context_window">Tetingkap Konteks</string>
     <string name="token_usage_max_output">Output Maksimum</string>
+    <string name="token_usage_section_breakdown">Komposisi</string>
+    <string name="token_usage_breakdown_hint">Anggaran ±10% — kandungan permintaan seterusnya</string>
+    <string name="token_usage_block_system_tools">Sistem &amp; alat</string>
+    <string name="token_usage_block_skills_mcps">Kemahiran &amp; MCP</string>
+    <string name="token_usage_block_memory">Memori</string>
+    <string name="token_usage_block_runtime_tail">Konteks setiap pusingan</string>
+    <string name="token_usage_block_goal_plan">Matlamat &amp; rancangan</string>
+    <string name="token_usage_block_tool_schemas">Skema alat</string>
+    <string name="token_usage_block_history">Perbualan</string>
+    <string name="token_usage_block_pending">Lampiran belum dihantar</string>
+    <string name="token_usage_breakdown_estimated">Anggaran</string>
+    <string name="token_usage_breakdown_measured">Diukur</string>
     <string name="token_usage_section_thinking">Penaakulan</string>
     <string name="token_usage_thinking_label">Penaakulan</string>
     <string name="token_usage_thinking_level">Tahap</string>
@@ -603,6 +615,7 @@
     <string name="appearance_context_glow_subtitle">Tepi kotak input berpendar berputar apabila konteks hampir had</string>
     <string name="chat_usage_footer_tokens">↑ %1$s ↓ %2$s</string>
     <string name="chat_usage_footer_cache">cache %1$d%%</string>
+    <string name="chat_usage_footer_speed">%1$d tok/s</string>
     <string name="appearance_section_grouping">Pengumpulan</string>
     <string name="appearance_auto_grouping">Pengumpulan Automatik</string>
     <string name="appearance_auto_grouping_subtitle">Masukkan sembang baharu ke kumpulan yang sepadan</string>
@@ -1049,6 +1062,13 @@
     <string name="model_group_detail_name">Nama</string>
     <string name="model_group_detail_the_label_shown_in_the_model_picker_save">Label yang dipaparkan dalam pemilih model. Disimpan secara automatik apabila anda mengetik di tempat lain.</string>
     <string name="model_group_detail_routing_strategy">Strategi Penghalaan</string>
+    <string name="model_group_detail_more_strategies">Lagi strategi</string>
+    <string name="model_group_detail_fewer_strategies">Kurangkan strategi</string>
+    <string name="model_connection_title">Model &amp; Sambungan</string>
+    <string name="model_connection_providers_count">%1$d pembekal · %2$d model</string>
+    <string name="model_connection_groups_count">%1$d kumpulan</string>
+    <string name="model_connection_auto_groups">Kumpulan automatik</string>
+    <string name="model_connection_not_set">Belum ditetapkan</string>
     <string name="model_group_detail_routing_quota_window_footer">Ahli utama melayan sehingga kuota tetingkap habis, kemudian ahli seterusnya mengambil alih sehingga diset semula.</string>
     <string name="model_group_detail_routing_round_robin_footer">Memusing ahli satu panggilan pada satu masa, mengikut urutan.</string>
     <string name="model_group_detail_routing_smart_footer">Permintaan ringan ke ahli terakhir (jimat); permintaan panjang atau kompleks ke ahli pertama (kuat).</string>
@@ -2141,6 +2161,9 @@
     <string name="cot_translate_settings_language">Bahasa sasaran</string>
     <string name="cot_translate_privacy_notice">Penaakulan yang diperluas dihantar ke perkhidmatan terjemahan yang dipilih. Ia mungkin mengandungi kod peribadi atau butiran perbualan.</string>
     <string name="cot_translate_anonymous_notice">Bing dan Google tidak memerlukan log masuk atau kunci API. Titik akhir tanpa nama mereka mungkin menolak atau mengehadkan permintaan.</string>
+    <string name="cot_translate_retry">Cuba semula</string>
+    <string name="cot_translate_privacy_accept">Dayakan</string>
+    <string name="cot_translate_privacy_decline">Batal</string>
     <string name="git_panel_staged">Dipentas</string>
     <string name="git_panel_changes_section">Perubahan</string>
     <string name="git_panel_stats_files">%1$d fail diubah</string>
@@ -2545,7 +2568,6 @@
     <string name="config_affects_later">Ini mungkin mempengaruhi panggilan alat seterusnya.</string>
     <string name="config_reversible">Boleh dibatalkan, tetapi berbaloi dilihat sekilas.</string>
     <!-- backfill: strings_chat.xml -->
-    <string name="crash_recovery_snackbar">Penjanaan terakhir terputus (model %1$s, mula %2$s) — kandungan yang dihasilkan sebelum gangguan kekal dipelihara dalam perbualan</string>
     <!-- backfill: strings.xml -->
     <string name="db_quarantine_body">Pangkalan data setempat gagal semakan integriti semasa permulaan pada %1$s dan tidak dapat dibuka dengan selamat. Sembang dan tetapan anda TIDAK dipadamkan: fail yang rosak dialihkan, dan aplikasi dimulakan dengan pangkalan data baharu yang kosong.</string>
     <string name="db_quarantine_copy_at">Salinan rosak disimpan di:\n%1$s</string>
@@ -3066,6 +3088,7 @@
     <string name="quota_unsupported_no_api">Pembekal ini tidak menawarkan semakan baki atau kuota.</string>
     <string name="quota_unsupported_passive">Pembekal ini hanya melaporkan kuota bersama balasan; paparannya belum disokong.</string>
     <string name="quota_unsupported_probe_failed">Hujung ini tidak menjawab semakan baki. Minis akan semak esok, atau ketuk segar semula untuk semak sekarang.</string>
+    <string name="quota_unsupported_insecure">Semakan baki dimatikan untuk titik akhir ini kerana menggunakan http tanpa penyulitan. Sembang masih berfungsi.</string>
     <string name="quota_unsupported_type">Semakan baki belum disokong untuk pembekal ini.</string>
     <string name="quota_unsupported_unknown_endpoint">Semakan baki tidak tersedia untuk hujung ini.</string>
     <string name="quota_updated">Dikemas kini</string>
@@ -3359,8 +3382,6 @@
  <string name="perm_full_access_confirm">Dayakan</string>
  <string name="perm_guarded_risk_reason">Sahkan arahan berisiko</string>
  <string name="perm_guarded_risk_message">Mod autonomi menilai arahan ini berisiko. Sahkan sekali untuk menjalankannya.</string>
-    <string name="model_connection_title">Model &amp; Sambungan</string>
-    <string name="quota_unsupported_insecure">Semakan baki dimatikan untuk titik akhir ini kerana ia menggunakan http biasa. Sembang masih berfungsi.</string>
  <!-- Sub-agent phase & tool labels -->
  <string name="subagent_phase_thinking">Sedang berfikir…</string>
  <string name="subagent_phase_calling">Memanggil alat…</string>
@@ -3376,18 +3397,48 @@
  <string name="subagent_tool_browser">Pelayar</string>
  <string name="subagent_tool_memory">Memori</string>
  <string name="subagent_tool_spawn">Sub-agen</string>
- <!-- [T-tool-detail-i18n] -->
- <string name="tool_detail_title">Minis Computer</string>
- <string name="tool_detail_open_full_output">Buka output penuh</string>
- <string name="tool_detail_open_in_terminal">Buka dalam terminal</string>
- <string name="tool_detail_open_in_session_browser">Buka dalam pelayar sesi</string>
- <!-- [T-a11y-cd-labels] -->
- <string name="cd_browser_screenshot">Tangkapan pelayar</string>
- <string name="cd_withdraw_queued_message">Tarik balik mesej beratur</string>
- <string name="cd_image_attachment">Lampiran imej</string>
- <string name="cd_play_video">Main video</string>
- <string name="cd_copy_code">Salin kod</string>
- <string name="chat_usage_footer_reasoning">%1$d token penaakulan (teks tidak dihantar)</string>
-    <string name="mcp_lemon_panel">Panel katalog alat</string>
-    <string name="mcp_lemon_panel_sub">%1$d alat peranti (sistem, fail, aplikasi, rangkaian, kernel, debug) berjalan melalui pelayan dan gerbang keselamatan ini</string>
+<!-- Tool detail sheet labels -->
+<!-- [T-tool-detail-i18n] -->
+<!-- [T-a11y-cd-labels] -->
+<string name="tool_detail_title">Minis Computer</string>
+<string name="tool_detail_open_full_output">Buka output penuh</string>
+<string name="tool_detail_open_in_terminal">Buka dalam terminal</string>
+<string name="tool_detail_open_in_session_browser">Buka dalam pelayar sesi</string>
+<string name="chat_menu_session_resources">Sumber sesi</string>
+<string name="session_res_title">Sumber sesi</string>
+<string name="session_res_subtitle">Hanya terpakai untuk sesi ini</string>
+<string name="session_res_skills">Kemahiran</string>
+<string name="session_res_skills_sub">Pek kemahiran tersedia untuk sesi ini</string>
+<string name="session_res_mcp">MCP</string>
+<string name="session_res_mcp_sub">Pelayan dan alat MCP yang disambungkan</string>
+<string name="session_res_memory">Memori</string>
+<string name="session_res_memory_sub">Diari ditulis dan ingatan digunakan dalam sesi ini</string>
+<string name="session_res_tokens">Penggunaan token</string>
+<string name="session_res_tokens_sub">Input/output dan cache sesi ini</string>
+<string name="session_res_lemon">Panel alat Lemon</string>
+<string name="session_res_lemon_sub">363 alat peranti · panel</string>
+<string name="session_res_experimental">Eksperimen</string>
+<string name="session_res_perm_title">Mod kebenaran: %1$s</string>
+<string name="session_res_perm_ask">Tanya setiap kali</string>
+<string name="session_res_perm_auto">Akses separa</string>
+<string name="session_res_perm_full">Akses penuh</string>
+<string name="session_res_perm_hint">Ketik untuk tukar: tanya → separa → penuh</string>
+<string name="session_res_cache_title">Cache dipertingkat</string>
+<string name="session_res_cache_sub">Anthropic sahaja; cache pada awalan perbualan</string>
+<string name="session_res_fast_title">Mod pantas</string>
+<string name="session_res_fast_sub">Penyedia dengan priority processing sahaja (OpenAI / xAI)</string>
+<string name="session_res_compact_title">Padat automatik</string>
+<string name="session_res_compact_sub">Lipat mesej awal apabila konteks menghampiri had</string>
+<string name="session_res_close">Tutup</string>
+<string name="mcp_lemon_panel">Panel katalog alat</string>
+<string name="mcp_lemon_panel_sub">%1$d alat peranti (sistem, fail, aplikasi, rangkaian, kernel, debug) berjalan melalui pelayan dan gerbang keselamatan ini</string>
+<string name="slash_thinking_unsupported_detail">Model ini tiada tahap pemikiran; /thinking tidak berkesan</string>
+<string name="slash_unknown_command">Perintah tidak dikenali: %1$s (lihat panel / untuk perintah tersedia)</string>
+<string name="cd_browser_screenshot">Tangkapan pelayar</string>
+<string name="cd_withdraw_queued_message">Tarik balik mesej beratur</string>
+<string name="cd_image_attachment">Lampiran imej</string>
+<string name="cd_play_video">Main video</string>
+<string name="cd_copy_code">Salin kod</string>
+<string name="chat_usage_footer_reasoning">%1$d token penaakulan (teks tidak dihantar)</string>
+    <string name="crash_recovery_snackbar">Penjanaan terakhir terputus (model %1$s, mula %2$s) — kandungan yang dihasilkan sebelum gangguan kekal dipelihara dalam perbualan</string>
 </resources>

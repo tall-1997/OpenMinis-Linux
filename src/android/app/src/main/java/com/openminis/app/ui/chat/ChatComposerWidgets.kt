@@ -67,6 +67,7 @@ import com.openminis.app.data.model.ThinkingLevel
 import com.openminis.app.R
 import com.openminis.app.ui.theme.ChatColors
 import com.openminis.app.ui.theme.m3Icon
+import com.openminis.app.ui.tokens.MinisTypography
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -81,7 +82,7 @@ internal fun AttachmentChip(
     // (a 20dp circle offset by -6dp / -6dp). The outer Box is sized 72dp
     // so the badge isn't clipped; the chip itself stays exactly 64dp,
     // padded into the Box at TopStart.
-    val chipShape = RoundedCornerShape(8.dp)
+    val chipShape = Shapes.small
     // Outer Box gives the badge room to "spill out" past the chip's
     // top-right corner without being clipped: chip is 64dp at TopStart,
     // badge is 20dp at TopEnd, so the outer needs 64 + half(badge) ≈ 72dp
@@ -137,7 +138,7 @@ internal fun AttachmentChip(
                     // extension visible, which is what identifies the file.
                     Text(
                         text = attachment.fileName,
-                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp),
+                        style = MaterialTheme.typography.labelSmall.copy(fontSize = MinisTypography.cap2),
                         color = MaterialTheme.colorScheme.onSurface,
                         maxLines = 1,
                         overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
@@ -227,7 +228,7 @@ internal fun MicButton(
         contentAlignment = Alignment.Center,
     ) {
         Icon(
-            if (isVoiceActive) m3Icon(Icons.Default.Keyboard) else m3Icon(Icons.Default.Mic),
+            m3Icon(if (isVoiceActive) Icons.Default.Keyboard else Icons.Default.Mic),
             contentDescription = if (isVoiceActive) "Switch to keyboard"
             else if (isRecording) "Stop recording" else "Voice input",
             tint = tint,
@@ -236,7 +237,7 @@ internal fun MicButton(
         if (!localeBadge.isNullOrEmpty()) {
             Text(
                 text = localeBadge,
-                fontSize = 8.sp,
+                fontSize = 8.sp,  // token-literal-ok: locale 徽章 Bold 8sp 是实现旁注，非排版档位
                 fontWeight = FontWeight.Bold,
                 color = Color.Red,
                 modifier = Modifier
@@ -295,7 +296,7 @@ internal fun ToolActivityPill(
         }
     }
     val elapsedText = toolActivityElapsedText(block, nowMs)
-    val pillShape = RoundedCornerShape(17.dp)
+    val pillShape = RoundedCornerShape(17.dp)  // 非档位值：34dp 胶囊的半径语义，16 会露 1dp 直角
 
     Row(
         modifier = modifier
@@ -337,7 +338,7 @@ internal fun ToolActivityPill(
         Spacer(modifier = Modifier.width(6.dp))
         Text(
             text = displayToolTitle(block.toolName, block.toolArgs, block.toolTitle),
-            fontSize = 13.sp,
+            fontSize = MinisTypography.body,
             fontWeight = FontWeight.Medium,
             color = ChatColors.primaryText,
             maxLines = 1,
@@ -348,7 +349,7 @@ internal fun ToolActivityPill(
             Spacer(modifier = Modifier.width(6.dp))
             Text(
                 text = elapsedText,
-                fontSize = 11.sp,
+                fontSize = MinisTypography.codeSm,
                 fontFamily = FontFamily.Monospace,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -409,9 +410,9 @@ internal fun ThinkingLevelPicker(
         modifier = Modifier
             .background(
                 ChatColors.secondaryText.copy(alpha = 0.12f),
-                RoundedCornerShape(6.dp),
+                Shapes.chip,
             )
-            .clip(RoundedCornerShape(6.dp))
+            .clip(Shapes.chip)
             .horizontalScroll(scrollState),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -430,9 +431,20 @@ internal fun ThinkingLevelPicker(
                 isHighlighted -> ChatColors.thinking
                 else -> Color.Transparent
             }
-            // White text on both the blue and orange fills (readable in both
-            // themes); grey when unselected.
-            val fg = if (isHighlighted) Color.White else ChatColors.secondaryText
+            // [T-thinking-on] Selected-capsule text. Two different fills need two
+            // different foregrounds: `thinkingOn` is paired with the BLUE accent
+            // (dynamic = onPrimary), while the clamped-orange fill needs ink —
+            // White on orange@0.75 measures 1.82:1 in light mode, ink 9.35:1.
+            // Grey when unselected.
+            val fg = when {
+                // RawColors.neutral800 is exactly this value; the token exists,
+                // so use it instead of a fresh literal.
+                isClampedHighlight -> com.openminis.app.ui.tokens.RawColors.neutral800.let {
+                    androidx.compose.ui.graphics.Color(it.toInt())
+                }
+                isHighlighted -> ChatColors.thinkingOn
+                else -> ChatColors.secondaryText
+            }
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier
@@ -445,7 +457,7 @@ internal fun ThinkingLevelPicker(
             ) {
                 Text(
                     text = level.localizedName(context),
-                    fontSize = 11.sp,
+                    fontSize = MinisTypography.codeSm,
                     fontWeight = if (isHighlighted) FontWeight.Bold else FontWeight.Normal,
                     color = fg,
                 )

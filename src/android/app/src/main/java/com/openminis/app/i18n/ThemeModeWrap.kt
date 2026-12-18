@@ -37,8 +37,8 @@ object ThemeModeWrap {
 
     fun wrap(base: Context): Context {
         val mode = runCatching {
-            base.getSharedPreferences(PREF_APPEARANCE, Context.MODE_PRIVATE)
-                .getInt(THEME_MODE_KEY, 0)
+            com.openminis.app.config.Prefs.file(PREF_APPEARANCE)
+                .int(THEME_MODE_KEY, 0)
         }.getOrDefault(0)
         if (mode == 0) return base
         val config = Configuration(base.resources.configuration)

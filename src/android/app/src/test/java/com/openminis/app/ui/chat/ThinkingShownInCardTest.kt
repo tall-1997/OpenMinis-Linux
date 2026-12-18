@@ -21,9 +21,10 @@ class ThinkingShownInCardTest {
  kind = kind,
  title = if (kind == "thinking") "" else "ls",
  status = null,
- durationMs =100L,
+ durationMs = 100L,
  running = false,
  block = AssistantBlock(id = id, kind = kind, content = content),
+ messageId = "m1",
  )
 
  private fun card(vararg steps: ProcessStepRef) = FlatChatItem.AssistantProcessSummary(

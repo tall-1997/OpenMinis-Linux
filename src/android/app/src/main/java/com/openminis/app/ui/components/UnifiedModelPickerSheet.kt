@@ -40,6 +40,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import com.openminis.app.ui.tokens.MinisShape
+import com.openminis.app.ui.theme.m3Icon
 import kotlinx.coroutines.launch
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -58,7 +60,7 @@ import com.openminis.app.data.model.SystemVoiceEntries
 import com.openminis.app.data.model.SystemVoiceIds
 import com.openminis.app.data.repository.ProviderRepository
 import com.openminis.app.speech.VoiceOutputState
-import com.openminis.app.ui.theme.m3Icon
+import com.openminis.app.ui.tokens.MinisTypography
 /**
  * [T-android-unified-model-picker] Android counterpart of iOS
  * UnifiedModelPicker: ONE single-select model picker sheet, parameterized the
@@ -292,7 +294,7 @@ fun UnifiedModelPickerSheet(
                                     modifier = Modifier
                                         .background(
                                             MaterialTheme.colorScheme.surfaceContainerHigh,
-                                            RoundedCornerShape(8.dp),
+                                            MinisShape.small,
                                         )
                                         .padding(horizontal = 5.dp, vertical = 1.dp),
                                 ) {
@@ -305,9 +307,9 @@ fun UnifiedModelPickerSheet(
                                     Spacer(Modifier.width(2.dp))
                                     Text(
                                         "FB",
-                                        fontSize = 9.sp,
+                                        fontSize = MinisTypography.cap2,
                                         fontWeight = FontWeight.Medium,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     )
                                 }
                             }
@@ -321,7 +323,7 @@ fun UnifiedModelPickerSheet(
                                     },
                                 ),
                                 style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
                         PickerCollapseChevron(
@@ -761,9 +763,9 @@ private fun PickerCardSegment(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val shape = when {
-        isFirst && isLast -> RoundedCornerShape(14.dp)
-        isFirst -> RoundedCornerShape(topStart = 14.dp, topEnd = 14.dp)
-        isLast -> RoundedCornerShape(bottomStart = 14.dp, bottomEnd = 14.dp)
+        isFirst && isLast -> MinisShape.tile
+        isFirst -> MinisShape.tileTop
+        isLast -> MinisShape.tileBottom
         else -> RoundedCornerShape(0.dp)
     }
     Column(

@@ -1,4 +1,5 @@
 package com.openminis.app.ui.settings
+import com.openminis.app.ui.tokens.MinisShape
 import com.openminis.app.ui.theme.m3Icon
 
 import com.openminis.app.R
@@ -56,6 +57,7 @@ import com.openminis.app.deeplink.DeepLinkCoordinator
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.withContext
+import com.openminis.app.ui.tokens.MinisTypography
 
 /**
  * Environment Variables \u2014 adopts the SettingsScaffold/SettingsSection
@@ -264,7 +266,7 @@ fun EnvironmentVariablesScreen(
                                         visibleKeys.value + entry.key
                                 }) {
                                     Icon(
-                                        if (isVisible) m3Icon(m3Icon(Icons.Default.Visibility)) else m3Icon(m3Icon(Icons.Default.VisibilityOff)),
+                                        if (isVisible) m3Icon(Icons.Default.Visibility) else m3Icon(Icons.Default.VisibilityOff),
                                         contentDescription = stringResource(R.string.env_var_toggle_visibility),
                                         modifier = Modifier.size(20.dp),
                                     )
@@ -536,7 +538,7 @@ private fun PlatformIntegrationCard(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(6.dp))
+                    .clip(MinisShape.chip)
                     .background(rowColor)
                     .clickable {
                         if (existingEntry != null) {
@@ -568,7 +570,7 @@ private fun PlatformIntegrationCard(
                         stringResource(R.string.env_var_platform_var_configured)
                     else
                         stringResource(R.string.env_var_platform_var_missing, varKey),
-                    fontSize = 11.sp,
+                    fontSize = MinisTypography.cap,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
@@ -585,11 +587,11 @@ private fun TierBadge(tier: Int) {
     }
     Text(
         text = label,
-        fontSize = 11.sp,
+        fontSize = MinisTypography.cap,
         fontWeight = FontWeight.Medium,
         color = color,
         modifier = Modifier
-            .background(color.copy(alpha = 0.10f), RoundedCornerShape(4.dp))
+            .background(color.copy(alpha = 0.10f), MinisShape.badge)
             .padding(horizontal = 6.dp, vertical = 2.dp),
     )
 }

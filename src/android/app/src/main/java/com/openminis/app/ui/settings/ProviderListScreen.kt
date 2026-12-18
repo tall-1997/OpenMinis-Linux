@@ -1,11 +1,15 @@
 package com.openminis.app.ui.settings
+import com.openminis.app.ui.tokens.MinisShape
 import com.openminis.app.ui.theme.m3Icon
+import com.openminis.app.ui.tokens.RawSpace
 
 import android.net.Uri
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -13,6 +17,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -34,21 +39,21 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
+import com.openminis.app.ui.components.SectionDesign
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.LaunchedEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.produceState
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.core.animateDpAsState
@@ -75,6 +80,7 @@ import com.openminis.app.ui.components.SwipeRowAction
 import com.openminis.app.ui.components.SwipeRowActions
 import com.openminis.app.logging.AppLogger
 import com.openminis.app.R
+import com.openminis.app.ui.components.EmptyStateCard
 
 
 
@@ -347,7 +353,7 @@ fun ProviderListScreen(
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp)
                     .padding(top = 12.dp)
-                    .clip(RoundedCornerShape(14.dp))
+                    .clip(MinisShape.tile)
                     .background(MaterialTheme.colorScheme.errorContainer)
                     .padding(horizontal = 14.dp, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -368,34 +374,16 @@ fun ProviderListScreen(
             Spacer(Modifier.height(8.dp))
         }
         if (instances.isEmpty()) {
-            Column(
+            // [T-empty-state-unify] 统一空态卡片：结构与 ModelGroups /
+            // SharedFolders 等处一致，间距由组件保证，不再各写一遍。
+            EmptyStateCard(
+                icon = m3Icon(Icons.Outlined.VpnKey),
+                text = stringResource(R.string.provider_list_no_providers_configured),
+                subText = stringResource(R.string.provider_list_add_a_provider_to_get_started),
                 modifier = Modifier
-                    .fillMaxWidth()
                     .padding(top = 20.dp)
-                    .padding(horizontal = 16.dp)
-                    .clip(RoundedCornerShape(14.dp))
-                    .background(MaterialTheme.colorScheme.surfaceContainerLow)
-                    .padding(vertical = 32.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                Icon(
-                    imageVector = m3Icon(Icons.Outlined.VpnKey),
-                    contentDescription = null,
-                    modifier = Modifier.size(36.dp),
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.3f),
-                )
-                Text(
-                    text = stringResource(R.string.provider_list_no_providers_configured),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                Text(
-                    text = stringResource(R.string.provider_list_add_a_provider_to_get_started),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
-                )
-            }
+                    .padding(horizontal = 16.dp),
+            )
         } else {
             val pinnedInstances = instances.filter { it.pinned }
             if (pinnedInstances.isNotEmpty()) {
@@ -487,14 +475,14 @@ fun ProviderListScreen(
                                     actions = listOf(
                                         SwipeRowAction(
                                             label = stringResource(R.string.common_edit),
-                                            icon = Icons.Filled.Edit,
+                                            icon = m3Icon(Icons.Filled.Edit),
                                             containerColor = MaterialTheme.colorScheme.secondaryContainer,
                                             contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
                                             onClick = { onProviderClick(instance.id) },
                                         ),
                                         SwipeRowAction(
                                             label = stringResource(R.string.common_delete),
-                                            icon = Icons.Filled.Delete,
+                                            icon = m3Icon(Icons.Filled.Delete),
                                             containerColor = MaterialTheme.colorScheme.errorContainer,
                                             contentColor = MaterialTheme.colorScheme.onErrorContainer,
                                             onClick = { instanceToDelete = instance },
@@ -693,6 +681,36 @@ fun ProviderListScreen(
             },
         )
     }
+
+    if (embedded) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(SectionDesign.screenBackgroundColor()),
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = RawSpace.xs.dp),
+                horizontalArrangement = Arrangement.End,
+            ) { listActions() }
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .verticalScroll(rememberScrollState()),
+            ) {
+                listBody()
+            }
+        }
+    } else {
+        SettingsScaffold(
+            title = stringResource(R.string.provider_list_providers),
+            onBack = null,
+            actions = listActions,
+        ) {
+            listBody()
+        }
+    }
 }
 
 @Composable
@@ -713,14 +731,14 @@ private fun ProviderSwipeableRow(
         actions = listOf(
             SwipeRowAction(
                 label = stringResource(R.string.common_edit),
-                icon = Icons.Filled.Edit,
+                icon = m3Icon(Icons.Filled.Edit),
                 containerColor = MaterialTheme.colorScheme.secondaryContainer,
                 contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
                 onClick = { onProviderClick(instance.id) },
             ),
             SwipeRowAction(
                 label = stringResource(R.string.common_delete),
-                icon = Icons.Filled.Delete,
+                icon = m3Icon(Icons.Filled.Delete),
                 containerColor = MaterialTheme.colorScheme.errorContainer,
                 contentColor = MaterialTheme.colorScheme.onErrorContainer,
                 onClick = onRequestDelete,

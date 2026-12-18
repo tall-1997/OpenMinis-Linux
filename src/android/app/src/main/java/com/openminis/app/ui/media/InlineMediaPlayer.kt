@@ -1,4 +1,5 @@
 package com.openminis.app.ui.media
+import com.openminis.app.ui.tokens.MinisShape
 import com.openminis.app.ui.theme.m3Icon
 
 import android.content.Intent
@@ -69,8 +70,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import java.io.File
 import kotlin.math.roundToInt
-import androidx.compose.ui.res.stringResource
-import com.openminis.app.R
+import com.openminis.app.ui.tokens.MinisTypography
 
 /**
  * Inline audio player composable for embedding in chat messages.
@@ -154,7 +154,7 @@ fun InlineAudioPlayer(
     Surface(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp)),
+            .clip(MinisShape.card),
         color = MaterialTheme.colorScheme.surfaceContainerHigh,
     ) {
         if (error != null) {
@@ -162,7 +162,7 @@ fun InlineAudioPlayer(
                 "Audio error: $error",
                 modifier = Modifier.padding(12.dp),
                 color = MaterialTheme.colorScheme.error,
-                fontSize = 12.sp,
+                fontSize = MinisTypography.foot,
             )
         } else {
             Column(
@@ -205,15 +205,15 @@ fun InlineAudioPlayer(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(4.dp)
-                                .clip(RoundedCornerShape(2.dp)),
+                                .clip(MinisShape.hairline),
                         )
                         Spacer(Modifier.height(4.dp))
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.SpaceBetween,
                         ) {
-                            Text(position, fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            Text(duration, fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(position, fontSize = MinisTypography.cap, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(duration, fontSize = MinisTypography.cap, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
 
@@ -232,7 +232,7 @@ fun InlineAudioPlayer(
                         ) {
                             Icon(
                                 m3Icon(Icons.Default.Stop),
-                                contentDescription = stringResource(R.string.cd_stop),
+                                contentDescription = "Stop",
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.size(18.dp),
                             )
@@ -244,7 +244,7 @@ fun InlineAudioPlayer(
                 val fileName = filePath.substringAfterLast("/")
                 Text(
                     fileName,
-                    fontSize = 11.sp,
+                    fontSize = MinisTypography.cap,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
                     modifier = Modifier.padding(top = 4.dp),
@@ -268,7 +268,7 @@ fun InlineVideoPlayer(
     Surface(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp)),
+            .clip(MinisShape.card),
         color = MaterialTheme.colorScheme.surfaceContainerHigh,
     ) {
         androidx.compose.ui.viewinterop.AndroidView(
@@ -529,7 +529,7 @@ private fun FullscreenVideoContent(file: File, onDismiss: () -> Unit) {
             ) {
                 CircleControlButton(
                     icon = m3Icon(Icons.Default.Close),
-                    contentDescription = stringResource(R.string.common_close),
+                    contentDescription = "Close",
                     onClick = {
                         try { videoView?.pause() } catch (_: Throwable) {}
                         onDismiss()
@@ -539,13 +539,13 @@ private fun FullscreenVideoContent(file: File, onDismiss: () -> Unit) {
                 Text(
                     text = file.name,
                     color = Color.White.copy(alpha = 0.9f),
-                    fontSize = 13.sp,
+                    fontSize = MinisTypography.body,
                     maxLines = 1,
                     modifier = Modifier.weight(1f),
                 )
                 CircleControlButton(
                     icon = m3Icon(Icons.Default.Share),
-                    contentDescription = stringResource(R.string.common_share),
+                    contentDescription = "Share",
                     onClick = { shareMediaFile(context, file, "video/*") },
                 )
             }
@@ -592,7 +592,7 @@ private fun FullscreenVideoContent(file: File, onDismiss: () -> Unit) {
                 Text(
                     text = formatDuration(if (scrubbing) scrubTarget.roundToInt() else positionMs),
                     color = Color.White.copy(alpha = 0.85f),
-                    fontSize = 11.sp,
+                    fontSize = MinisTypography.cap,
                     modifier = Modifier.padding(end = 8.dp),
                 )
                 Slider(
@@ -621,7 +621,7 @@ private fun FullscreenVideoContent(file: File, onDismiss: () -> Unit) {
                 Text(
                     text = formatDuration(durationMs),
                     color = Color.White.copy(alpha = 0.85f),
-                    fontSize = 11.sp,
+                    fontSize = MinisTypography.cap,
                     modifier = Modifier.padding(start = 8.dp),
                 )
             }

@@ -575,6 +575,49 @@ class AgentPlanToolTest {
         assertTrue(result.output, result.output.contains("(0/3 done)"))
     }
 
+    // ── [T-plan-verify-command] ──
+
+    @Test
+    fun verifyCommandRoundTripsThroughReplace() {
+        AgentPlanStore.clear(sidA, null)
+        val input = AgentPlanStore.PlanInput(
+            title = "build apk",
+            description = "assemble release",
+            status = "done",
+            verifyCommand = "test -f out.apk && unzip -t out.apk > /dev/null",
+        )
+        AgentPlanStore.replace(sidA, null, listOf(input))
+        val board = AgentPlanStore.list(sidA, null)
+        assertEquals(1, board.size)
+        assertEquals(input.verifyCommand, board[0].verifyCommand)
+    }
+
+    @Test
+    fun oldBoardsWithoutTheKeyDecodeWithEmptyVerifyCommand() {
+        // A pre-verifyCommand persisted board lacks the key entirely; the
+        // default must keep it semantically identical (no check to run).
+        val legacy = """[{"id":"p1","title":"old step","description":"","status":"done","position":0,"createdAt":1,"updatedAt":1}]"""
+        val plans = AgentPlanStore.decodePlans(legacy)
+        assertEquals(1, plans.size)
+        assertEquals("", plans[0].verifyCommand)
+    }
+
+    @Test
+    fun encodeDecodeKeepsVerifyCommand() {
+        val board = listOf(
+            AgentPlanStore.Plan(title = "s", verifyCommand = "grep -q ok out.txt"),
+        )
+        val round = AgentPlanStore.decodePlans(AgentPlanStore.encodePlans(board))
+        assertEquals("grep -q ok out.txt", round[0].verifyCommand)
+    }
+
+    @Test
+    fun addWithoutVerifyCommandStaysEmpty() {
+        AgentPlanStore.clear(sidA, null)
+        AgentPlanStore.add(sidA, null, "plain step")
+        assertEquals("", AgentPlanStore.list(sidA, null).single().verifyCommand)
+    }
+
     private companion object {
         const val FIXED_NOW = 1_700_000_000_000L
     }

@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ArrowDownward
@@ -44,6 +43,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.openminis.app.ui.tokens.MinisShape
 import com.openminis.app.R
 import com.openminis.app.ui.theme.m3Icon
 
@@ -135,7 +135,7 @@ internal fun GitPanelHeader(
                         .fillMaxWidth()
                         .background(
                             Color(0x33FF9500),
-                            RoundedCornerShape(8.dp),
+                            MinisShape.small,
                         )
                         .padding(horizontal = 10.dp, vertical = 6.dp),
                 ) {
@@ -164,8 +164,8 @@ private fun BranchPill(branch: String, onClick: () -> Unit) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
-            .clip(RoundedCornerShape(10.dp))
-            .background(GitHunkBlue, RoundedCornerShape(10.dp))
+            .clip(MinisShape.field)
+            .background(GitHunkBlue, MinisShape.field)
             .clickable(onClick = onClick)
             .padding(horizontal = 10.dp, vertical = 4.dp),
     ) {
@@ -259,7 +259,7 @@ internal fun BranchMenu(
                     .padding(horizontal = 16.dp),
                 placeholder = { Text(stringResource(R.string.git_panel_branch_search)) },
                 singleLine = true,
-                shape = RoundedCornerShape(10.dp),
+                shape = MinisShape.field,
                 colors = TextFieldDefaults.colors(
                     focusedContainerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
                     unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
@@ -431,11 +431,11 @@ private fun DivergenceBadge(up: Int, kind: String) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
-            .background(GitHairline, RoundedCornerShape(10.dp))
+            .background(GitHairline, MinisShape.field)
             .padding(horizontal = 8.dp, vertical = 2.dp),
     ) {
         Icon(
-            if (kind == "up") m3Icon(Icons.Filled.ArrowUpward) else m3Icon(Icons.Filled.ArrowDownward),
+            m3Icon(if (kind == "up") Icons.Filled.ArrowUpward else Icons.Filled.ArrowDownward),
             contentDescription = null,
             tint = if (kind == "up") GitAddGreen else GitDelRed,
             modifier = Modifier.size(12.dp),

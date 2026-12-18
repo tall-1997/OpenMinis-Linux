@@ -67,6 +67,67 @@ object GoalCompletionVerifier {
     }
 
     /**
+     * [T-plan-verify-command] One step's host-run acceptance check outcome,
+     * produced by the CALLER (the tool layer runs the command in the session
+     * sandbox); the verifier stays a pure function over outcomes. A step
+     * with no verifyCommand is confirmed by its board status alone.
+     */
+    data class StepVerification(
+        val title: String,
+        val command: String,
+        /** Exit code when the command actually ran; null = it never ran. */
+        val exitCode: Int?,
+        /** True when the sandbox watchdog (not the command) ended it. */
+        val timedOut: Boolean = false,
+        /** First lines of output, for the rejection reason (bounded by the caller). */
+        val outputTail: String = "",
+    ) {
+        val passed: Boolean get() = !timedOut && exitCode == 0
+    }
+
+    /**
+     * [T-plan-verify-command] Board-status pass PLUS machine verification:
+     * after every step is done (and none failed — [verifyCompletion] would
+     * reject those outright), each step that declared a `verify_command` must
+     * have run exit-0 in the sandbox. Any failure vetoes the completion and
+     * the reason names the failing step, its command, exit code and output
+     * tail — the model's channel back to what actually broke. This is the
+     * ZCode-parity layer the board-only verdict lacked: the model can flip a
+     * checkbox, but it cannot flip an exit code.
+     *
+     * [stepVerifications] contains an entry ONLY for steps that have a
+     * verifyCommand (the caller filters); an empty list = no machine checks.
+     */
+    fun verifyCompletion(planStatuses: List<String>, stepVerifications: List<StepVerification>): Verification {
+        val boardVerdict = verifyCompletion(planStatuses)
+        if (!boardVerdict.allowed) return boardVerdict
+        val failing = stepVerifications.filterNot { it.passed }
+        if (failing.isEmpty()) return Verification(allowed = true)
+        val first = failing.first()
+        val detail = buildString {
+            append("Host verification rejected the completion: acceptance check failed for " +
+                "step \"${first.title}\" — `${first.command}` ")
+            append(when {
+                first.timedOut -> "timed out"
+                first.exitCode != null -> "exited ${first.exitCode}"
+                else -> "did not run"
+            })
+            if (first.outputTail.isNotBlank()) {
+                append(".\ncommand output (tail):\n")
+                append(first.outputTail.trim().lines().take(6).joinToString("\n"))
+            }
+            append(".\n")
+            if (failing.size > 1) {
+                append("Also failing: ")
+                append(failing.drop(1).joinToString(", ") { "\"${it.title}\"" })
+                append(".\n")
+            }
+            append("Fix the step so its check passes, then report complete again.")
+        }
+        return Verification(allowed = false, reason = detail)
+    }
+
+    /**
      * The verdict text for a FORCED acceptance (the rejection limit was
      * reached): the model's call is accepted, and the transcript records
      * the verifier's standing objection so the disagreement stays visible.
@@ -79,5 +140,20 @@ object GoalCompletionVerifier {
             "$MAX_REJECTIONS attempts (plan board is $done/${planStatuses.size} done" +
             (if (failed > 0) ", $failed failed" else "") +
             ") — accepting the model's call anyway; the Goal is marked complete."
+    }
+
+    /**
+     * [T-plan-verify-command] Forced-acceptance text for the command layer:
+     * the standing objection names the failing acceptance check(s), so the
+     * transcript records WHAT the host could not confirm, not just that it
+     * could not. Empty checks → the board-only text above.
+     */
+    fun forcedAcceptanceReason(planStatuses: List<String>, stepVerifications: List<StepVerification>): String {
+        val base = forcedAcceptanceReason(planStatuses)
+        val failing = stepVerifications.filterNot { it.passed }
+        if (failing.isEmpty()) return base
+        return base.trimEnd('.') + "; acceptance checks still failing: " +
+            failing.joinToString(", ") { "\"${it.title}\" (`${it.command}` " +
+                "${if (it.timedOut) "timed out" else "exit ${it.exitCode}"})" } + "."
     }
 }

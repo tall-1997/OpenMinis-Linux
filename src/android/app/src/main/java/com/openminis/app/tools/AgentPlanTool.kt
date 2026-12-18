@@ -68,6 +68,16 @@ object AgentPlanStore {
         val position: Int = 0,
         val createdAt: Long = System.currentTimeMillis(),
         val updatedAt: Long = System.currentTimeMillis(),
+        /**
+         * [T-plan-verify-command] Optional host-verifiable acceptance check
+         * for THIS step, executed by [GoalCompletionVerifier] at completion
+         * time: the command runs in the session sandbox; exit 0 confirms the
+         * step, anything else (non-zero exit, timeout) rejects the completion
+         * naming the failing step. Empty = this step is verified by its
+         * status alone (the pre-verifyCommand contract). Old boards lack the
+         * key entirely — the default keeps them semantically identical.
+         */
+        val verifyCommand: String = "",
     )
 
     /**
@@ -370,7 +380,7 @@ object AgentPlanStore {
                 require(seenIds.add(raw)) { "duplicate plan id $raw" }
             } ?: UUID.randomUUID().toString()
             val old = existing.firstOrNull { it.id == id }
-            val changed = old == null || old.title != title || old.description != item.description.trim() || old.status != status
+            val changed = old == null || old.title != title || old.description != item.description.trim() || old.status != status || old.verifyCommand != item.verifyCommand.trim()
             Plan(
                 id = id,
                 title = title,
@@ -379,6 +389,10 @@ object AgentPlanStore {
                 position = i,
                 createdAt = old?.createdAt ?: now,
                 updatedAt = if (changed) now else old.updatedAt,
+                // [T-plan-verify-command] The host runs this at completion
+                // time (GoalCompletionVerifier); update/add keep an existing
+                // row's check untouched unless replace states a new one.
+                verifyCommand = item.verifyCommand.trim(),
             )
         }
         saveLocked(sessionId, context, built)
@@ -433,6 +447,7 @@ object AgentPlanStore {
         val title: String,
         val description: String = "",
         val status: String = "pending",
+        val verifyCommand: String = "",
     )
 }
 
@@ -479,6 +494,14 @@ object AgentPlanTool {
                         "description" to AgentToolParam("string", "Optional task details."),
                         "status" to AgentToolParam("string", "pending, active, done, or failed (aliases accepted).", enumValues = listOf("pending", "active", "done", "failed")),
                         "id" to AgentToolParam("string", "Optional: reuse a previous item's id to keep it stable."),
+                        "verify_command" to AgentToolParam(
+                            "string",
+                            // [T-plan-verify-command]
+                            "Optional acceptance check for this step: a shell command the host runs in the " +
+                                "sandbox when the model reports the Goal complete. Exit 0 confirms the step; " +
+                                "a non-zero exit or timeout rejects the completion naming this step. " +
+                                "Use it for machine-checkable outcomes (test -f out.apk, npm test, grep -q ...).",
+                        ),
                     ),
                     required = listOf("title"),
                 ),
@@ -556,7 +579,16 @@ object AgentPlanTool {
                     val items = mutableListOf<AgentPlanStore.PlanInput>()
                     for (i in 0 until plansArg.length()) {
                         val e = plansArg.optJSONObject(i) ?: continue
-                        items += AgentPlanStore.PlanInput(id = e.optString("id"), title = e.optString("title"), description = e.optString("description"), status = e.optString("status", "pending"))
+                        items += AgentPlanStore.PlanInput(
+                            id = e.optString("id"),
+                            title = e.optString("title"),
+                            description = e.optString("description"),
+                            status = e.optString("status", "pending"),
+                            // [T-plan-verify-command] Optional host-run
+                            // acceptance check: exit 0 lands the step at
+                            // completion verification, anything else vetoes.
+                            verifyCommand = e.optString("verify_command"),
+                        )
                     }
                     AgentPlanStore.replace(sessionId, context, items)
                     val titles = items.take(10).joinToString(", ") { it.title } + if (items.size > 10) " +${items.size - 10} more" else ""

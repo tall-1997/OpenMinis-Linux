@@ -24,7 +24,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.outlined.Folder
@@ -40,6 +39,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.SwipeToDismissBox
 import androidx.compose.material3.SwipeToDismissBoxValue
 import androidx.compose.material3.Text
+import com.openminis.app.ui.tokens.MinisShape
 import com.openminis.app.ui.components.MinisTextButton
 import com.openminis.app.ui.components.MinisCenterTopBar
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -268,7 +268,7 @@ fun MountedFoldersScreen(
                                 Box(
                                     modifier = Modifier
                                         .fillMaxSize()
-                                        .clip(RoundedCornerShape(12.dp))
+                                        .clip(MinisShape.card)
                                         .background(MaterialTheme.colorScheme.errorContainer)
                                         .padding(horizontal = 16.dp),
                                     contentAlignment = Alignment.CenterEnd,
@@ -284,7 +284,7 @@ fun MountedFoldersScreen(
                         ) {
                             Surface(
                                 color = MaterialTheme.colorScheme.surfaceContainerLow,
-                                shape = RoundedCornerShape(12.dp),
+                                shape = MinisShape.card,
                                 modifier = Modifier.fillMaxWidth(),
                             ) {
                                 MountRow(entry = entry, onClick = { onMountClick(entry.id) })
@@ -403,7 +403,7 @@ private fun InfoBanner() {
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 12.dp)
-            .clip(RoundedCornerShape(12.dp)),
+            .clip(MinisShape.card),
     ) {
         Text(
             text = stringResource(R.string.mount_folders_info_banner),
@@ -422,7 +422,7 @@ private fun AllFilesAccessBanner(onClick: () -> Unit) {
             .fillMaxWidth()
             .padding(horizontal = 16.dp)
             .padding(bottom = 12.dp)
-            .clip(RoundedCornerShape(12.dp))
+            .clip(MinisShape.card)
             .clickable(onClick = onClick),
     ) {
         Column(modifier = Modifier.padding(14.dp)) {
@@ -553,12 +553,12 @@ private fun MountRow(
 @Composable
 private fun AccessBadge(entry: MountedFoldersStore.Entry) {
     val (text, color) = when {
-        !entry.isWritable -> stringResource(R.string.mount_badge_readonly) to IosOrange
-        !entry.userAllowWrite -> stringResource(R.string.mount_badge_locked) to IosPurple
-        else -> stringResource(R.string.mount_badge_rw) to IosGreen
+        !entry.isWritable -> stringResource(R.string.mount_badge_readonly) to monetIconTint(IosOrange)
+        !entry.userAllowWrite -> stringResource(R.string.mount_badge_locked) to monetIconTint(IosPurple)
+        else -> stringResource(R.string.mount_badge_rw) to monetIconTint(IosGreen)
     }
     Surface(
-        shape = RoundedCornerShape(8.dp),
+        shape = MinisShape.small,
         color = color.copy(alpha = 0.12f),
         contentColor = color,
     ) {

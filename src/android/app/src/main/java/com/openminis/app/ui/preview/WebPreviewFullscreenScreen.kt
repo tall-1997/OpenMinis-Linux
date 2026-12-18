@@ -45,11 +45,12 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import com.openminis.app.R
+import com.openminis.app.ui.theme.m3Icon
+import com.openminis.app.ui.tokens.MinisMotion
 import com.openminis.app.logging.AppLogger
 import com.openminis.app.ui.components.DialogWindowImmersiveEffect
 import com.openminis.app.ui.theme.ChatColors
 import kotlinx.coroutines.delay
-import com.openminis.app.ui.theme.m3Icon
 
 /**
  * Fullscreen variant of the in-chat HTML preview. Hosts the same
@@ -203,8 +204,10 @@ fun WebPreviewFullscreenScreen(
 
             AnimatedVisibility(
                 visible = toolbarVisible,
+                // 进场快、退场慢：工具栏不该抢操作的注意力，但也不能「啪」地
+                // 消失得让人以为是卡了。SLOW=320ms 是这条节奏的唯一来源。
                 enter = fadeIn(animationSpec = tween(220)),
-                exit = fadeOut(animationSpec = tween(300)),
+                exit = fadeOut(animationSpec = tween(MinisMotion.SLOW)),
                 modifier = Modifier
                     .align(Alignment.BottomEnd)
                     .padding(end = 16.dp, bottom = navInset + 16.dp),
@@ -268,7 +271,7 @@ private fun FloatingMenuButton(
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                imageVector = com.openminis.app.ui.theme.m3Icon(androidx.compose.material.icons.Icons.Outlined.MoreHoriz),
+                imageVector = m3Icon(androidx.compose.material.icons.Icons.Outlined.MoreHoriz),
                 contentDescription = stringResource(R.string.webpreview_more),
                 tint = Color.White,
                 modifier = Modifier.size(24.dp),

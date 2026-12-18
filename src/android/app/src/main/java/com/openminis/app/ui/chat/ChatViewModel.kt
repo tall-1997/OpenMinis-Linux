@@ -613,30 +613,6 @@ class ChatViewModel(
     internal val _isLoadingHistory = MutableStateFlow(false)
     val isLoadingHistory: StateFlow<Boolean> = _isLoadingHistory.asStateFlow()
 
-    internal fun notePersistedUiRow(uiMessageId: String?, dbMessageId: String) {
-        if (uiMessageId != null) {
-            _messages.value = _messages.value.map { message ->
-                if (message.id == uiMessageId && dbMessageId !in message.sourceDbIds) {
-                    message.copy(sourceDbIds = message.sourceDbIds + dbMessageId)
-                } else message
-            }
-        }
-        viewModelScope.launch {
-            val sort = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-                chatRepository.dao.sortOrderOf(dbMessageId)
-            }
-            val newest = timeline.newestSortOrder
-            // count == 1 is this row alone. Anything larger is a gap under it.
-            // Jumping the cursor over that gap would hide the missing rows.
-            val skipped = newest != null && withContext(kotlinx.coroutines.Dispatchers.IO) {
-                chatRepository.dao.countMessagesAfterSort(sessionId, newest) > 1
-            }
-            if (!skipped && sort != null && (newest == null || sort > newest)) {
-                timeline.extendNewest(sort)
-            }
-            refreshHistoryEdges()
-        }
-    }
 
     // [T-android-split-chat-historypage] loadOlderMessages / loadOlderPage /
     // ensureSessionTailLoaded / drainMissingTail moved verbatim to
@@ -1871,8 +1847,7 @@ class ChatViewModel(
         _autoCompactEnabled.value = enabled
     }
 
-    internal fun groupChatPrefs() =
-        context.getSharedPreferences("minis_group_chat", android.content.Context.MODE_PRIVATE)
+    internal fun groupChatPrefs() = com.openminis.app.config.Prefs.file("minis_group_chat")
 
     /**
      * Prefs must not read [realSessionId] while properties above it initialize.
@@ -1889,18 +1864,18 @@ class ChatViewModel(
 
     internal fun roundStartKey() = "round:$groupChatPrefsId"
 
-    private val _groupChatEnabled = MutableStateFlow(groupChatPrefs().getBoolean(groupChatKey(), false))
+    private val _groupChatEnabled = MutableStateFlow(groupChatPrefs().bool(groupChatKey(), false))
     val groupChatEnabled: StateFlow<Boolean> = _groupChatEnabled.asStateFlow()
 
     @Volatile
     internal var groupChatCloseRequested = false
 
     @Volatile
-    internal var groupChatClosedAfterId: String? = groupChatPrefs().getString(closedKey(), null)
+    internal var groupChatClosedAfterId: String? = groupChatPrefs().stringOrNull(closedKey())
 
     /** Tail when this open began. Keeps an unfinished previous round out of the new one. */
     @Volatile
-    internal var groupChatRoundStartId: String? = groupChatPrefs().getString(roundStartKey(), null)
+    internal var groupChatRoundStartId: String? = groupChatPrefs().stringOrNull(roundStartKey())
 
     /** Set when group chat is opened before any message is loaded. */
     @Volatile
@@ -1909,30 +1884,29 @@ class ChatViewModel(
     internal fun migrateGroupChatPrefs(fromId: String, toId: String) {
         if (fromId == toId || fromId.isEmpty() || toId.isEmpty()) return
         val prefs = groupChatPrefs()
-        val editor = prefs.edit()
-        if (prefs.contains("enabled:$fromId")) {
-            editor.putBoolean("enabled:$toId", prefs.getBoolean("enabled:$fromId", false))
-            editor.remove("enabled:$fromId")
+        // 四个键一起搬。分四次事务会出现「新 id 有一半、旧 id 还有另一半」，
+        // 下次打开群聊就读到半套配置。
+        prefs.write {
+            if (prefs.contains("enabled:$fromId")) {
+                putBoolean("enabled:$toId", prefs.bool("enabled:$fromId", false))
+                remove("enabled:$fromId")
+            }
+            prefs.stringOrNull("closed:$fromId")?.let { closed ->
+                putString("closed:$toId", closed); remove("closed:$fromId")
+            }
+            prefs.stringOrNull("round:$fromId")?.let { round ->
+                putString("round:$toId", round); remove("round:$fromId")
+            }
+            prefs.stringOrNull("opening:$fromId")?.let { opening ->
+                putString("opening:$toId", opening); remove("opening:$fromId")
+            }
         }
-        prefs.getString("closed:$fromId", null)?.let { closed ->
-            editor.putString("closed:$toId", closed)
-            editor.remove("closed:$fromId")
-        }
-        prefs.getString("round:$fromId", null)?.let { round ->
-            editor.putString("round:$toId", round)
-            editor.remove("round:$fromId")
-        }
-        prefs.getString("opening:$fromId", null)?.let { opening ->
-            editor.putString("opening:$toId", opening)
-            editor.remove("opening:$fromId")
-        }
-        editor.apply()
         groupChatPrefsId = toId
     }
 
     fun setGroupChatEnabled(enabled: Boolean) {
         val opening = enabled && !_groupChatEnabled.value
-        groupChatPrefs().edit().putBoolean(groupChatKey(), enabled).apply()
+        groupChatPrefs().set(groupChatKey(), enabled)
         _groupChatEnabled.value = enabled
         if (!enabled) groupChatCloseRequested = false
         if (opening) groupChatAnchorPending = !anchorGroupRound()
@@ -1941,7 +1915,7 @@ class ChatViewModel(
 
     /** Prefs can outlive the in-memory flag after a restart. Do not dismiss the @ menu. */
     internal fun adoptStoredGroupChatEnabled() {
-        if (!_groupChatEnabled.value && groupChatPrefs().getBoolean(groupChatKey(), false)) {
+        if (!_groupChatEnabled.value && groupChatPrefs().bool(groupChatKey(), false)) {
             _groupChatEnabled.value = true
         }
     }
@@ -2321,33 +2295,8 @@ class ChatViewModel(
      * Japanese IMEs auto-substitute the full-width form when the user types
      * `/` while a CJK keyboard layout is active. We treat them identically.
      */
-    fun tryExecuteInputAsSlashCommand(text: String): Boolean {
-        val trimmed = text.trim()
-        if (trimmed.isEmpty()) return false
-        val first = trimmed[0]
-        if (first != '/' && first != '／') return false
-        val body = trimmed.drop(1)
-        if (body.equals("goal", ignoreCase = true) || body.startsWith("goal ", ignoreCase = true)) {
-            viewModelScope.launch { executeGoalCommand(body.removeRange(0, 4).trim()) }
-            return true
-        }
-        val name = body.lowercase()
-        val cmd = availableSlashCommands.firstOrNull { it.title.lowercase() == name }
-        if (cmd != null) {
-            executeSlashCommand(cmd)
-            return true
-        }
-        // [T-android-slash-literal-not-chat] A bare "/" or an unmatched
-        // "/xyz" is a slash-panel interaction, not a chat message. Sending
-        // it to the model made the assistant answer the literal string.
-        // Swallow it with a local notice instead; the composer's slash
-        // panel stays open so the user can pick a real command.
-        appendSystemInfo(
-            text = "未知命令: $trimmed（可用命令见 / 面板）",
-            iconKind = "info",
-        )
-        return true
-    }
+    fun tryExecuteInputAsSlashCommand(text: String): Boolean =
+        tryExecuteInputAsSlashCommandImpl(text)
 
     /**
      * Append a system-info block to the conversation. Not persisted — matches the
@@ -2374,7 +2323,7 @@ class ChatViewModel(
         ))
     }
 
-    /** Replace an assistant bubble's visible text with a translation. Tool cards stay. */
+    /** Replace the visible reply with its translation. */
     fun replaceAssistantOutput(messageId: String, translated: String) {
         val text = translated.trim()
         if (text.isEmpty()) return
@@ -2382,15 +2331,11 @@ class ChatViewModel(
         val idx = cur.indexOfFirst { it.id == messageId }
         if (idx < 0) return
         val msg = cur[idx]
-        val lastTextId = msg.toolBlocks.lastOrNull { it.kind == "text" }?.id
-        val newBlocks = if (lastTextId == null) {
-            msg.toolBlocks + AssistantBlock(id = "tr-${msg.id}", kind = "text", content = text)
-        } else {
-            msg.toolBlocks.map { block ->
-                if (block.kind != "text") block
-                else if (block.id == lastTextId) block.copy(content = text)
-                else block.copy(content = "")
-            }
+        val lastReply = msg.toolBlocks.indexOfLast { it.isReplyText && it.content.isNotBlank() }
+        if (lastReply < 0) return
+        val newBlocks = msg.toolBlocks.mapIndexed { index, block ->
+            if (!block.isReplyText || block.content.isBlank()) block
+            else block.copy(content = if (index == lastReply) text else "")
         }
         val updated = msg.copy(content = text, toolBlocks = newBlocks)
         _messages.value = cur.toMutableList().also { it[idx] = updated }
@@ -2410,7 +2355,7 @@ class ChatViewModel(
         }
     }
 
-    /** Replace one assistant text block. Other segments and tool cards stay. */
+    /** Replace one reply paragraph with its translation. */
     fun replaceAssistantTextBlock(messageId: String, blockId: String, translated: String) {
         val text = translated.trim()
         if (text.isEmpty()) return
@@ -2418,17 +2363,16 @@ class ChatViewModel(
         val idx = cur.indexOfFirst { it.id == messageId }
         if (idx < 0) return
         val msg = cur[idx]
-        val old = msg.toolBlocks.find { it.id == blockId }?.content
-        val newBlocks = msg.toolBlocks.map { block ->
-            if (block.id == blockId && block.kind == "text") block.copy(content = text) else block
-        }
-        val joined = newBlocks.filter { it.kind == "text" }.joinToString("\n\n") { it.content }.ifBlank { text }
-        val updated = msg.copy(content = joined, toolBlocks = newBlocks)
-        _messages.value = cur.toMutableList().also { it[idx] = updated }
-        val dbIds = msg.sourceDbIds
-        if (dbIds.isEmpty() || old == null) return
+        val old = msg.toolBlocks.find { it.id == blockId && it.isReplyText }?.content ?: return
         val occurrence = AssistantReplyText.textOccurrence(msg.toolBlocks, blockId, old)
         if (occurrence < 0) return
+        val newBlocks = msg.toolBlocks.map { block ->
+            if (block.id == blockId && block.isReplyText) block.copy(content = text) else block
+        }
+        val updated = msg.copy(content = AssistantReplyText.joined(newBlocks), toolBlocks = newBlocks)
+        _messages.value = cur.toMutableList().also { it[idx] = updated }
+        val dbIds = msg.sourceDbIds
+        if (dbIds.isEmpty()) return
         viewModelScope.launch {
             runCatching {
                 val rows = dbIds.mapNotNull { id ->
@@ -3567,7 +3511,7 @@ class ChatViewModel(
                             // so it doesn't keep text the renderer just dropped.
                             // The chat list renders ordering from toolBlocks, but
                             // `content` feeds previews / copy, so keep it in sync.
-                            val keptText = keptBlocks.filter { it.isText }
+                            val keptText = keptBlocks.filter { it.isReplyText }
                                 .joinToString("") { it.content }
                             val trimmed = cur[ai].copy(
                                 content = keptText,
@@ -4221,7 +4165,7 @@ class ChatViewModel(
                     TAG,
                     "cleanupIfEmptyOnExit: deleting empty session $sid (no persisted messages)",
                 )
-                chatRepository.deleteSession(sid)
+                chatRepository.deleteSession(sid).also { runCatching { SessionTeardown.onSessionDeleted(context, sid) } }
                 kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
                     ChatViewModelStore.release(sid)
                 }

@@ -1,4 +1,5 @@
 package com.openminis.app.ui.components
+import com.openminis.app.ui.tokens.MinisShape
 import com.openminis.app.ui.theme.m3Icon
 
 import android.widget.Toast
@@ -57,6 +58,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import coil.compose.AsyncImage
 import kotlinx.coroutines.launch
+import com.openminis.app.ui.tokens.MinisTypography
 
 /**
  * One image in an [ImageGalleryViewer]. [model] is anything Coil's
@@ -219,14 +221,14 @@ fun ImageGalleryViewer(
                                     .padding(bottom = 12.dp)
                                     .background(
                                         color = Color.Black.copy(alpha = 0.55f),
-                                        shape = RoundedCornerShape(14.dp),
+                                        shape = MinisShape.tile,
                                     )
                                     .padding(horizontal = 12.dp, vertical = 6.dp),
                             ) {
                                 Text(
                                     text = currentItem.caption,
                                     color = Color.White,
-                                    fontSize = 12.sp,
+                                    fontSize = MinisTypography.foot,
                                     fontWeight = FontWeight.Medium,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
@@ -234,7 +236,7 @@ fun ImageGalleryViewer(
                             }
                         }
 
-                        val pillShape = RoundedCornerShape(32.dp)
+                        val pillShape = MinisShape.huge
                         Row(
                             modifier = Modifier
                                 .background(color = Color(0xFF3A3A3C), shape = pillShape)
@@ -248,13 +250,13 @@ fun ImageGalleryViewer(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             ImageActionButton(
-                                icon = Icons.Outlined.ContentCopy,
+                                icon = m3Icon(Icons.Outlined.ContentCopy),
                                 label = stringResource(R.string.image_action_copy),
                                 onClick = { copyBitmapToClipboard(context, scope, currentItem.model) },
                             )
                             var sharing by remember { mutableStateOf(false) }
                             ImageActionButton(
-                                icon = Icons.Outlined.Share,
+                                icon = m3Icon(Icons.Outlined.Share),
                                 label = stringResource(R.string.image_action_share),
                                 onClick = onClick@{
                                     if (sharing) return@onClick
@@ -271,7 +273,7 @@ fun ImageGalleryViewer(
                             val savedToAlbumMsg = stringResource(R.string.image_saved_to_album_toast)
                             val saveFailedMsg = stringResource(R.string.image_save_failed_toast)
                             ImageActionButton(
-                                icon = Icons.Outlined.Download,
+                                icon = m3Icon(Icons.Outlined.Download),
                                 label = stringResource(R.string.image_action_save),
                                 onClick = {
                                     scope.launch {

@@ -11,15 +11,21 @@ import org.junit.Test
  * [P-process-card] Fold contracts under the process-card model.
  *
  * A round = one user message + the assistant/system messages after it up to
- * the next user message. Inside a round, reply text splits the process into
- * runs, and each run of ≥ 2 steps (thinking or tool, including a tool that
- * is still running) becomes one card. A single step stays inline.
+ * the next user message. Inside a round, consecutive steps (thinking or tool,
+ * including a tool that is still running) form ONE run of ≥ 2 steps → one
+ * card. A single step stays inline.
+ *
+ * [T-prose-does-not-split-process] Reply prose in the middle of a run is
+ * CONTENT, not a boundary: it renders outside the card and marks the run as no
+ * longer running, but it does not split the run. Only a round boundary (or a
+ * visible tool row that already had progress) closes it — splitting per
+ * sentence dropped runs below 2 steps and the card, with its thinking rows,
+ * disappeared.
  *
  * Cards own their steps: collapsed or expanded, the steps render inside the
  * card, never back in the list. The expansion key is the card's own key
  * (`<round key>--<first step id>`), not the message id, so opening one card
- * never opens another. A running card reports the live step; reply text ends
- * the card immediately.
+ * never opens another. Prose ends the card's RUNNING state immediately.
  */
 class ChatFlatItemsProcessFoldTest {
 
@@ -28,6 +34,9 @@ class ChatFlatItemsProcessFoldTest {
 
     private fun text(id: String = "tx1", content: String = "hello") =
         AssistantBlock(id = id, kind = "text", content = content)
+
+    private fun progress(id: String = "p1", content: String = "Checking the sample.") =
+        text(id, content).copy(isProcessText = true)
 
     private fun tool(
         id: String = "tool1",
@@ -64,6 +73,7 @@ class ChatFlatItemsProcessFoldTest {
             is FlatChatItem.AssistantHeader -> "header"
             is FlatChatItem.AssistantMarkdownBlock -> "md"
             is FlatChatItem.AssistantProcessSummary -> "summary"
+            is FlatChatItem.AssistantProcessText -> "processText"
             is FlatChatItem.AssistantThinking -> "thinking"
             is FlatChatItem.AssistantToolUse -> "tool:${item.block.toolName}"
             is FlatChatItem.AssistantPresentCard -> "present"
@@ -86,6 +96,69 @@ class ChatFlatItemsProcessFoldTest {
         assertTrue(kinds(items).contains("thinking"))
         assertTrue(kinds(items).contains("tool:bash"))
         assertTrue(kinds(items).contains("md"))
+    }
+
+    @Test
+    fun `progress is in one card in order and only the final reply feeds body actions`() {
+        val first = progress()
+        val second = progress("p2", "The sample has two items.")
+        val answer = text(content = "Both items match.")
+        val blocks = listOf(thinking(), first, tool("t1", "count_items"), second, tool("t2", "read_sample"), answer)
+        val messages = listOf(assistant(blocks = blocks).copy(content = blocks.joinToString("\n") { it.content }))
+        val collapsed = buildFlatChatItems(messages, foldAiProcess = true)
+        val collapsedCard = collapsed.filterIsInstance<FlatChatItem.AssistantProcessSummary>().single()
+        val expanded = buildFlatChatItems(messages, foldAiProcess = true, expandedProcessIds = setOf(collapsedCard.messageId))
+        for ((items, isExpanded) in listOf(collapsed to false, expanded to true)) {
+            assertEquals(listOf("header", "summary", "md"), kinds(items))
+            val card = items.filterIsInstance<FlatChatItem.AssistantProcessSummary>().single()
+            assertEquals(collapsedCard.key, card.key)
+            assertEquals(isExpanded, card.expanded)
+            assertEquals(1, card.thinkingCount)
+            assertEquals(2, card.toolCount)
+            assertEquals(blocks.dropLast(1), card.steps.map { it.block })
+            val reply = items.filterIsInstance<FlatChatItem.AssistantMarkdownBlock>().single()
+            assertEquals(answer.content, reply.rawText)
+            assertEquals(answer.content, reply.messageMarkdown)
+            assertEquals(answer.content, reply.segmentText)
+            assertTrue(reply.showTranslate)
+            assertTrue(reply.translateWholeReply)
+        }
+    }
+
+    @Test
+    fun `fold off renders progress once before its tool and keeps body translation separate`() {
+        val status = progress()
+        val answer = text(content = "The sample matches.")
+        val items = buildFlatChatItems(listOf(assistant(blocks = listOf(status, tool(name = "read_sample"), answer))))
+        assertEquals(listOf("header", "processText", "tool:read_sample", "md"), kinds(items))
+        assertEquals(status, items.filterIsInstance<FlatChatItem.AssistantProcessText>().single().block)
+        val reply = items.filterIsInstance<FlatChatItem.AssistantMarkdownBlock>().single()
+        assertEquals(answer.content, reply.messageMarkdown)
+        assertEquals(answer.content, reply.segmentText)
+        assertTrue(reply.showTranslate)
+        assertFalse(reply.translateWholeReply)
+    }
+
+    @Test
+    fun `lone progress stays inline in either fold mode and never falls back to body`() {
+        val status = progress()
+        val message = assistant(blocks = listOf(status)).copy(content = status.content)
+        for (fold in listOf(false, true)) {
+            val rows = buildFlatChatItems(listOf(message), foldAiProcess = fold)
+            assertEquals(listOf("header", "processText"), kinds(rows))
+            assertEquals(status, rows.filterIsInstance<FlatChatItem.AssistantProcessText>().single().block)
+        }
+    }
+
+    @Test
+    fun `question deliverable and error cards stay visible between progress rows`() {
+        val question = tool("q", "ask_user_question")
+        val deliverable = tool("d", "present_file").copy(content = "Path: /var/minis/shared/sample.txt")
+        val message = assistant(blocks = listOf(progress(), question, progress("p2"), deliverable, progress("p3")))
+            .copy(error = "The sample was incomplete.")
+        val items = buildFlatChatItems(listOf(message), showCompletedToolCards = false, foldAiProcess = true)
+        assertEquals(listOf("header", "processText", "tool:ask_user_question", "processText", "present", "processText", "error"), kinds(items))
+        assertEquals(listOf("p1", "p2", "p3"), items.filterIsInstance<FlatChatItem.AssistantProcessText>().map { it.block.id })
     }
 
     @Test
@@ -119,6 +192,38 @@ class ChatFlatItemsProcessFoldTest {
     }
 
     @Test
+    fun `reply prose between steps does not split the run`() {
+        // [T-prose-does-not-split-process] Regression from #434: once mid-turn
+        // prose became REPLY text (isProcessText = false), the flush branch ran
+        // on every sentence, cutting the run into one-step fragments below
+        // SEGMENT_MIN_STEPS. The card — and with it every thinking row — stopped
+        // rendering, while each sentence looked like its own reply. Prose is
+        // content, not a boundary: only a visible tool row may close a segment.
+        val items = buildFlatChatItems(
+            listOf(
+                assistant(
+                    blocks = listOf(
+                        thinking(id = "th1"),
+                        text(id = "tx1", content = "让我先看看这个文件。"),
+                        tool(id = "t1"),
+                        text(id = "tx2", content = "找到了，接下来修它。"),
+                        tool(id = "t2"),
+                    ),
+                ),
+            ),
+            showCompletedToolCards = false,
+            foldAiProcess = true,
+        )
+        val summary = items.filterIsInstance<FlatChatItem.AssistantProcessSummary>().single()
+        assertEquals("both thinking steps must survive the prose", 1, summary.thinkingCount)
+        assertEquals("both tools must join one card", 2, summary.toolCount)
+        // The prose itself still renders as reply text, outside the card.
+        val replyTexts = items.filterIsInstance<FlatChatItem.AssistantMarkdownBlock>()
+            .map { it.rawText }
+        assertEquals(listOf("让我先看看这个文件。", "找到了，接下来修它。"), replyTexts)
+    }
+
+    @Test
     fun `a lone thinking after a carded run stays inline`() {
         // [P-process-card-single-step] Regression: the visibility gate used
         // to be ROUND-level (`!roundFolded || in keepVisibleIds`), so once
@@ -144,12 +249,15 @@ class ChatFlatItemsProcessFoldTest {
             foldAiProcess = true,
         )
         val k = kinds(items)
-        // The carded run (3 steps) is a summary and its steps are inside it.
+        // The run (thinking, 2 tools, thinking) is ONE card: prose between steps
+        // no longer splits it, so th2 joins the same card instead of becoming a
+        // below-threshold lone run.
         assertTrue(k.contains("summary"))
         assertFalse(k.contains("tool:bash"))
-        // The lone thinking after the reply text stays inline — it belongs
-        // to no card.
-        assertTrue(k.contains("thinking"))
+        assertFalse("thinking must not leak out beside the card", k.contains("thinking"))
+        val summary = items.filterIsInstance<FlatChatItem.AssistantProcessSummary>().single()
+        assertEquals(2, summary.thinkingCount)
+        assertEquals(2, summary.toolCount)
     }
 
     @Test
@@ -250,7 +358,7 @@ class ChatFlatItemsProcessFoldTest {
     }
 
     @Test
-    fun `reply text settles the card while the message keeps streaming`() {
+    fun `reply text ends the running state while the message keeps streaming`() {
         // The card model drops "输出中": the run's reply text IS its end, so
         // the card reports settled even mid-stream and its steps stay inside.
         val items = buildFlatChatItems(
@@ -435,9 +543,10 @@ class ChatFlatItemsProcessFoldTest {
     }
 
     @Test
-    fun `reply text splits a round into one card per process run`() {
-        // a1 ends with reply text, so its run closes there; a2's tools are a
-        // second run closed by its own reply. Two cards, not one.
+    fun `prose and message boundaries keep one card per round`() {
+        // [T-prose-does-not-split-process] Neither prose nor an assistant-message
+        // boundary closes a run — only the round (user message) does. Both
+        // messages belong to one round, so all four steps fold into ONE card.
         val items = buildFlatChatItems(
             listOf(
                 user(),
@@ -448,11 +557,28 @@ class ChatFlatItemsProcessFoldTest {
             foldAiProcess = true,
         )
         val summaries = items.filterIsInstance<FlatChatItem.AssistantProcessSummary>()
-        assertEquals(2, summaries.size)
-        // First run: a1's thinking + one tool, closed by "part".
+        assertEquals("one round → one card", 1, summaries.size)
+        assertEquals(1, summaries.single().thinkingCount)
+        assertEquals(3, summaries.single().toolCount)
+    }
+
+    @Test
+    fun `a new user message closes the previous card`() {
+        // The round boundary is what splits runs now.
+        val items = buildFlatChatItems(
+            listOf(
+                user(),
+                assistant(id = "a1", blocks = listOf(thinking(), tool(id = "a1t1"))),
+                user("u2"),
+                assistant(id = "a2", blocks = listOf(tool(id = "a2t1"), tool(id = "a2t2"))),
+            ),
+            showCompletedToolCards = false,
+            foldAiProcess = true,
+        )
+        val summaries = items.filterIsInstance<FlatChatItem.AssistantProcessSummary>()
+        assertEquals("two rounds → two cards", 2, summaries.size)
         assertEquals(1, summaries[0].thinkingCount)
         assertEquals(1, summaries[0].toolCount)
-        // Second run: a2's two tools, closed by "done".
         assertEquals(0, summaries[1].thinkingCount)
         assertEquals(2, summaries[1].toolCount)
     }
@@ -539,6 +665,102 @@ class ChatFlatItemsProcessFoldTest {
         // The run's steps never leak back into the list beside the card.
         assertEquals(0, rows.count { it is FlatChatItem.AssistantThinking })
         assertEquals(0, rows.count { it is FlatChatItem.AssistantToolUse })
+    }
+
+    @Test
+    fun `frozen progress appears once when a live tool joins it and keeps its card key through the reply`() {
+        val status = progress()
+        val prefix = listOf(user(), assistant(id = "a1", blocks = listOf(status)))
+        val split = prefix.size
+        val frozen = boundaryBuild(prefix, fromIndex = 0, boundary = split)
+        val waiting = assistant(id = "a2", streaming = true, awaiting = true, blocks = emptyList())
+        val waitingRows = frozen + boundaryBuild(prefix + waiting, fromIndex = split, boundary = split)
+        assertEquals(status, waitingRows.filterIsInstance<FlatChatItem.AssistantProcessText>().single().block)
+
+        val runningTool = tool(id = "t1", name = "read_sample", status = ToolBlockStatus.RUNNING)
+        val running = waiting.copy(isAwaitingModelResponse = false, toolBlocks = listOf(runningTool))
+        val liveRows = frozen + boundaryBuild(prefix + running, fromIndex = split, boundary = split)
+        val liveCard = liveRows.filterIsInstance<FlatChatItem.AssistantProcessSummary>().single()
+        assertTrue(liveCard.running)
+        assertEquals(listOf(status, runningTool), liveCard.steps.map { it.block })
+        assertEquals(0, liveCard.thinkingCount)
+        assertEquals(1, liveCard.toolCount)
+        assertFalse(liveRows.any { it is FlatChatItem.AssistantProcessText || it is FlatChatItem.AssistantToolUse })
+
+        val answer = text(content = "The sample is ready.")
+        val done = running.copy(isStreaming = false, toolBlocks = listOf(runningTool.copy(toolStatus = ToolBlockStatus.SUCCESS), answer))
+        val settledRows = frozen + boundaryBuild(prefix + done, fromIndex = split, boundary = split)
+        val settledCard = settledRows.filterIsInstance<FlatChatItem.AssistantProcessSummary>().single()
+        val fullCard = buildFlatChatItems(prefix + done, foldAiProcess = true)
+            .filterIsInstance<FlatChatItem.AssistantProcessSummary>().single()
+        assertEquals(liveCard.key, settledCard.key)
+        assertEquals(fullCard.key, settledCard.key)
+        assertFalse(settledCard.running)
+        assertEquals(answer.content, settledRows.filterIsInstance<FlatChatItem.AssistantMarkdownBlock>().single().messageMarkdown)
+    }
+
+    @Test
+    fun `progress across assistant and system rows has one owner across the split`() {
+        val first = progress("p1", "Checking the sample.")
+        val second = progress("p1", "Checking the second part.")
+        val divider = assistant(id = "s1", role = "system", blocks = listOf(AssistantBlock("i1", "info", "notice")))
+        val prefix = listOf(
+            user(),
+            assistant(id = "a1", blocks = listOf(first)),
+            divider,
+            assistant(id = "a2", blocks = listOf(second)),
+            divider.copy(id = "s2"),
+            assistant(id = "a3", blocks = emptyList()),
+        )
+        val split = prefix.size
+        val frozen = boundaryBuild(prefix, fromIndex = 0, boundary = split)
+        val stagedReply = progress("p2", "The sample is ready.")
+        val live = assistant(id = "a4", streaming = true, blocks = listOf(stagedReply))
+        val streamingRows = frozen + boundaryBuild(prefix + live, fromIndex = split, boundary = split)
+        val runningCard = streamingRows.filterIsInstance<FlatChatItem.AssistantProcessSummary>().single()
+        assertEquals(listOf("a1" to first, "a2" to second, "a4" to stagedReply), runningCard.steps.map { it.messageId to it.block })
+        assertEquals(0, runningCard.toolCount)
+        assertEquals(0, runningCard.thinkingCount)
+        assertTrue(runningCard.running)
+        assertEquals(2, streamingRows.count { it is FlatChatItem.AssistantInfo })
+        assertFalse(streamingRows.any { it is FlatChatItem.AssistantProcessText || it is FlatChatItem.AssistantMarkdownBlock })
+
+        val answer = stagedReply.copy(isProcessText = false)
+        val done = live.copy(isStreaming = false, toolBlocks = listOf(answer))
+        val settledRows = frozen + boundaryBuild(prefix + done, fromIndex = split, boundary = split)
+        val settledCard = settledRows.filterIsInstance<FlatChatItem.AssistantProcessSummary>().single()
+        assertEquals(runningCard.key, settledCard.key)
+        assertFalse(settledCard.running)
+        assertEquals(listOf(first, second), settledCard.steps.map { it.block })
+        assertFalse(settledRows.any { it is FlatChatItem.AssistantProcessText })
+        assertEquals(answer.content, settledRows.filterIsInstance<FlatChatItem.AssistantMarkdownBlock>().single().messageMarkdown)
+    }
+
+    @Test
+    fun `lone frozen tool keeps its action target when live progress folds it`() {
+        val cancelled = tool("t1", status = ToolBlockStatus.CANCELLED)
+        val divider = assistant(id = "s1", role = "system", blocks = listOf(AssistantBlock("i1", "info", "notice")))
+        val prefix = listOf(user(), assistant(id = "a1", blocks = listOf(cancelled)), divider)
+        val split = prefix.size
+        val frozen = boundaryBuild(prefix, fromIndex = 0, boundary = split)
+        val waiting = assistant(id = "a2", streaming = true, awaiting = true, blocks = emptyList())
+        val waitingRows = frozen + boundaryBuild(prefix + waiting, fromIndex = split, boundary = split)
+        val pill = waitingRows.filterIsInstance<FlatChatItem.AssistantToolUse>().single()
+        assertTrue(pill.isLastCancelled)
+        assertFalse(waitingRows.any { it is FlatChatItem.AssistantProcessSummary })
+
+        val status = progress()
+        val resumed = waiting.copy(isAwaitingModelResponse = false, toolBlocks = listOf(status, progress("p2", "Checking again.")))
+        val resumedRows = frozen + boundaryBuild(prefix + resumed, fromIndex = split, boundary = split)
+        val card = resumedRows.filterIsInstance<FlatChatItem.AssistantProcessSummary>().single()
+        assertEquals(1, card.toolCount)
+        assertEquals(0, card.thinkingCount)
+        assertTrue(card.usesToolPill)
+        val toolStep = card.steps.single { it.kind == "tool_use" }
+        assertEquals(pill.messageId, toolStep.messageId)
+        assertEquals(pill.block, toolStep.block)
+        assertTrue(toolStep.isLastCancelled)
+        assertFalse(resumedRows.any { it is FlatChatItem.AssistantToolUse || it is FlatChatItem.AssistantProcessText })
     }
 
     @Test
@@ -808,6 +1030,9 @@ class ChatFlatItemsProcessFoldTest {
                         text(id = "tx1", content = "part"),
                     ),
                 ),
+                // [T-prose-does-not-split-process] A round boundary, not prose,
+                // separates the two runs now.
+                user("u2"),
                 assistant(
                     id = "a2",
                     blocks = listOf(
@@ -827,7 +1052,7 @@ class ChatFlatItemsProcessFoldTest {
         assertEquals(2, keys.toSet().size)
         assertEquals(
             "first run escapes ':', the literal-hyphen run stays verbatim: $keys",
-            listOf("u1--grep%3A121", "u1--grep-121"),
+            listOf("u1--grep%3A121", "u2--grep-121"),
             keys,
         )
     }
@@ -936,5 +1161,4 @@ class ChatFlatItemsProcessFoldTest {
             .filterIsInstance<FlatChatItem.AssistantMarkdownBlock>().map { it.key }
         assertEquals(3, keys.size)
     }
-
 }

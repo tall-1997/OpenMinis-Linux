@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -61,7 +62,7 @@ import com.openminis.app.ui.chat.MarkdownClipboard
 import com.openminis.app.ui.components.MinisCenterTopBar
 import com.openminis.app.ui.theme.m3Icon
 import kotlinx.coroutines.delay
-import androidx.compose.foundation.layout.imePadding
+import com.openminis.app.ui.tokens.MinisTypography
 
 /**
  * Live log panel (T-logcat-panel) — the in-app view of this process's own
@@ -143,7 +144,7 @@ fun LogcatPanelScreen(onBack: () -> Unit) {
                 actions = {
                     IconButton(onClick = { paused = !paused }) {
                         Icon(
-                            m3Icon(if (paused) m3Icon(Icons.Default.PlayArrow) else m3Icon(Icons.Default.Pause)),
+                            m3Icon(if (paused) Icons.Default.PlayArrow else Icons.Default.Pause),
                             contentDescription = stringResource(
                                 if (paused) R.string.logcat_panel_resume else R.string.logcat_panel_pause,
                             ),
@@ -189,9 +190,12 @@ fun LogcatPanelScreen(onBack: () -> Unit) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                // [T-android-ime-padding] edge-to-edge + API30+: adjustResize does not resize; consume the IME inset.
-                .imePadding()
-                .padding(padding),
+                .padding(padding)
+                // [T-android-ime-padding] Edge-to-edge + API 30+ means
+                // adjustResize no longer resizes the window; consume the IME
+                // inset so the filter box stays visible above the keyboard
+                // (same as SettingsScaffold T183).
+                .imePadding(),
         ) {
             // ── Filters ────────────────────────────────────────────────
             SingleChoiceSegmentedButtonRow(
@@ -225,7 +229,7 @@ fun LogcatPanelScreen(onBack: () -> Unit) {
                 trailingIcon = {
                     if (query.isNotEmpty()) {
                         IconButton(onClick = { query = "" }) {
-                            Icon(m3Icon(Icons.Default.Close), contentDescription = stringResource(R.string.common_close))
+                            Icon(m3Icon(Icons.Default.Close), contentDescription = null)
                         }
                     }
                 },
@@ -329,8 +333,8 @@ private fun LogcatRow(line: LogcatLine) {
         },
         style = MaterialTheme.typography.bodySmall.copy(
             fontFamily = FontFamily.Monospace,
-            fontSize = 11.sp,
-            lineHeight = 15.sp,
+            fontSize = MinisTypography.codeSm,
+            lineHeight = MinisTypography.lineCodeSm,
         ),
         maxLines = 4,
         overflow = TextOverflow.Ellipsis,

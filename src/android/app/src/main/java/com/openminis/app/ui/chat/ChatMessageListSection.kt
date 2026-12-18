@@ -1,19 +1,22 @@
 package com.openminis.app.ui.chat
 
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.SideEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.openminis.app.ui.settings.showTurnChangesCardEnabled
+import com.openminis.app.ui.settings.rememberShowTurnChangesCardEnabled
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.focus.FocusRequester
@@ -27,6 +30,8 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import com.openminis.app.R
 import com.openminis.app.logging.AppLogger
+import com.openminis.app.ui.tokens.Minis
+import com.openminis.app.ui.tokens.MinisTypography
 
 /**
  * One rendered chat row: the alpha/search-focus wrapper Box plus the
@@ -93,9 +98,15 @@ internal fun ChatFlatItemRow(
                         // Single-child Box → Column (layout-equivalent here) so
                         // the usage footer stacks BELOW the row content while
                         // sharing the search-focus background and alpha.
+                        // [T-fold-promote-animation] animateContentSize: when the
+                        // reply text is promoted from the process card to the
+                        // reply body at settle time, this row's height grows
+                        // smoothly instead of jumping (the process card shrinks
+                        // with its own animateContentSize in ChatProcessCards).
                         Column(
                             modifier = Modifier
                                 .padding(top = rhythmGap)
+                                .animateContentSize()
                                 .alpha(rowAlpha)
                                 .then(
                                     if (searchFocusAlpha > 0.01f) {
@@ -155,6 +166,8 @@ internal fun ChatFlatItemRow(
                                 ),
                         ) {
                         when (item) {
+
+                            // [T-port-fold-tools] A folded run of tool calls: one row, members behind a tap.
                             is FlatChatItem.UserBubble -> {
                                 // User bubbles intentionally don't register
                                 // MinisTextKit shards — long-press on a user
@@ -265,10 +278,7 @@ internal fun ChatFlatItemRow(
                             }
                             } // close UserBubble SideEffect + UserMessageBubble block
                             is FlatChatItem.AssistantHeader -> AssistantHeader(item.speakerName, item.speakerVendor)
-                            // Assistant text renders ONLY here: the
-                            // FlatChatItem.AssistantText row class was deleted
-                            // (nothing ever built one), and its branch below is
-                            // the one every text block reaches.
+                            // Reply text registers copy/selection and exposes translation here.
                             // T-android-gc-storm-issue17: LargeContentGuard
                             // collapses oversized frozen assistant text before
                             // feeding the markdown parser — the GC-storm hotspot
@@ -323,6 +333,10 @@ internal fun ChatFlatItemRow(
                                     }
                                 }
                             }
+                            is FlatChatItem.AssistantProcessText -> ProcessTextRow(
+                                text = item.block.content,
+                                modifier = Modifier.padding(horizontal = Minis.dimens.spaceLg.dp),
+                            )
                             is FlatChatItem.AssistantProcessSummary -> ProcessSummaryBar(
                                 thinkingCount = item.thinkingCount,
                                 toolCount = item.toolCount,
@@ -336,6 +350,20 @@ internal fun ChatFlatItemRow(
                                 startedAtMs = item.startedAtMs,
                                 onOpenStep = { viewModel.openToolDetail(it) },
                                 onToggle = { onToggleProcessCard(item.messageId) },
+                                singleToolContent = if (item.usesToolPill) ({ step ->
+                                    ChatToolPill(
+                                        messageId = step.messageId,
+                                        block = step.block,
+                                        isLastCancelled = step.isLastCancelled,
+                                        isStreaming = isStreaming,
+                                        canResume = canResume,
+                                        viewModel = viewModel,
+                                        coroutineScope = coroutineScope,
+                                        tracedScrollToItem = tracedScrollToItem,
+                                        safeMutate = safeMutate,
+                                        onOpenTerminalWithCommand = onOpenTerminalWithCommand,
+                                    )
+                                }) else null,
                             )
                             is FlatChatItem.AssistantThinking -> {
                                 // [T-android-thinking-forced-visible] Render
@@ -374,49 +402,18 @@ internal fun ChatFlatItemRow(
                                     )
                                 }
                             }
-                            is FlatChatItem.AssistantToolUse -> ToolCallPill(
+                            is FlatChatItem.AssistantToolUse -> ChatToolPill(
+                                messageId = item.messageId,
                                 block = item.block,
                                 allToolBlocks = item.allToolBlocks,
-                                onRetry = if (item.isLastCancelled && !isStreaming && !canResume) ({ safeMutate { viewModel.retryLast() } }) else null,
-                                // T14: route per-card stop to the global
-                                // cancelStream(). The button only renders
-                                // when the block is RUNNING/STREAMING — see
-                                // ToolCallPill `isRunning && onStop != null`
-                                // — so passing it unconditionally is safe.
-                                onStop = { viewModel.cancelStream() },
+                                isLastCancelled = item.isLastCancelled,
+                                isStreaming = isStreaming,
+                                canResume = canResume,
+                                viewModel = viewModel,
+                                coroutineScope = coroutineScope,
+                                tracedScrollToItem = tracedScrollToItem,
+                                safeMutate = safeMutate,
                                 onOpenTerminalWithCommand = onOpenTerminalWithCommand,
-                                // T261: route detail open through ViewModel so
-                                // the sheet is hoisted out of LazyColumn item
-                                // scope (otherwise the sheet snaps shut when
-                                // the pill scrolls off-screen and Compose
-                                // disposes the item).
-                                onOpenDetail = { viewModel.openToolDetail(it) },
-                                // [T-android-rerun-from-tool-block-position]
-                                // Re-run cuts at THIS tool_use block: keep the
-                                // blocks before it in the same turn, drop it +
-                                // everything after, then regenerate. The block
-                                // id (== tool_use id for a tool_use block) is
-                                // the stable anchor. Gated off while streaming
-                                // (mutating an in-flight turn corrupts agent
-                                // state, same rule as Retry on the user bubble).
-                                // safeMutate tears down the selection toolbar
-                                // before the truncation reshuffles the list.
-                                onRerunFromHere = if (!isStreaming) ({
-                                    coroutineScope.launch {
-                                        tracedScrollToItem("RERUN-FROM-TOOL", 0, 0)
-                                    }
-                                    safeMutate { viewModel.rerunFromToolBlock(item.messageId, item.block.id) }
-                                }) else null,
-                                onCopyDetails = {
-                                    val text = formatToolDetailsForClipboard(item.block)
-                                    val cb = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
-                                    cb.setPrimaryClip(android.content.ClipData.newPlainText("tool", text))
-                                    android.widget.Toast.makeText(
-                                        context,
-                                        context.getString(R.string.tool_longpress_copied_toast),
-                                        android.widget.Toast.LENGTH_SHORT,
-                                    ).show()
-                                },
                             )
                             is FlatChatItem.AssistantPresentCard ->
                                 // [T-android-present-tool] Deliverable card
@@ -457,10 +454,11 @@ internal fun ChatFlatItemRow(
                             is FlatChatItem.AssistantTurnChanges -> {
                                 // [T-turn-card-visibility-toggle] The card is
                                 // an opt-in surface (Appearance → Turn changes
-                                // card, default OFF): read the flag here so a
-                                // toggle takes effect on the next recomposition
-                                // without re-flatting the list.
-                                val showTurnCard = com.openminis.app.ui.settings.rememberShowTurnChangesCardEnabled()
+                                // card, default OFF). Reactive read: the helper
+                                // observes the prefs key, so flipping the
+                                // setting recomposes the card on the next
+                                // frame — no list rebuild needed.
+                                val showTurnCard = rememberShowTurnChangesCardEnabled()
                                 if (showTurnCard) {
                                     val reverted by viewModel.toolUndo.revertedKeys.collectAsStateWithLifecycle()
                                     val diffStats by viewModel.toolUndo.diffStats.collectAsStateWithLifecycle()
@@ -519,11 +517,55 @@ internal fun ChatFlatItemRow(
                         } // Column (alpha wrapper)
 }
 
+/** Shared actions for inline tools and tools newly folded alongside progress. */
+@Composable
+private fun ChatToolPill(
+    messageId: String,
+    block: AssistantBlock,
+    isLastCancelled: Boolean,
+    isStreaming: Boolean,
+    canResume: Boolean,
+    viewModel: ChatViewModel,
+    coroutineScope: CoroutineScope,
+    tracedScrollToItem: suspend (String, Int, Int) -> Unit,
+    safeMutate: (() -> Unit) -> Unit,
+    onOpenTerminalWithCommand: (String) -> Unit,
+    allToolBlocks: List<AssistantBlock> = listOf(block),
+) {
+    val context = LocalContext.current
+    ToolCallPill(
+        block = block,
+        allToolBlocks = allToolBlocks,
+        onRetry = if (isLastCancelled && !isStreaming && !canResume) ({ safeMutate { viewModel.retryLast() } }) else null,
+        onStop = { viewModel.cancelStream() },
+        onOpenTerminalWithCommand = onOpenTerminalWithCommand,
+        // Keep the detail sheet hoisted out of the row's composition.
+        onOpenDetail = { viewModel.openToolDetail(it) },
+        // [T-android-rerun-from-tool-block-position] Use the actual message id
+        // and tool id. A process card's composite key is only a UI anchor.
+        onRerunFromHere = if (!isStreaming) ({
+            coroutineScope.launch { tracedScrollToItem("RERUN-FROM-TOOL", 0, 0) }
+            safeMutate { viewModel.rerunFromToolBlock(messageId, block.id) }
+        }) else null,
+        onCopyDetails = {
+            val text = formatToolDetailsForClipboard(block)
+            val cb = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
+            cb.setPrimaryClip(android.content.ClipData.newPlainText("tool", text))
+            android.widget.Toast.makeText(
+                context,
+                context.getString(R.string.tool_longpress_copied_toast),
+                android.widget.Toast.LENGTH_SHORT,
+            ).show()
+        },
+    )
+}
+
 /**
  * [T-android-message-usage-footer] The small secondary line under an
- * assistant reply: `↑ 1.2k ↓ 340 · cache 87% · 45 tok/s`. The cache segment
+ * assistant reply: `↑ 1.2k ↓ 340 · cache 87% · 45 tok/s · 01:13`. The cache segment
  * is omitted when the provider reported no cache counters; tok/s is omitted
- * when the turn's streamed-text window was too short to be meaningful.
+ * when the turn's streamed-text window was too short to be meaningful; the
+ * time tier is omitted on in-memory rows without a DB row ([T-message-usage-footer-time]).
  */
 @Composable
 private fun MessageUsageFooterLine(stats: MessageUsageStats) {
@@ -535,19 +577,19 @@ private fun MessageUsageFooterLine(stats: MessageUsageStats) {
     val cachePart = if (stats.hasCacheData) {
         stringResource(R.string.chat_usage_footer_cache, (stats.cacheHitRatio * 100).toInt())
     } else null
-    val speedPart = stats.outputTokensPerSecond?.let { "$it tok/s" }
-    // [T-thinking-tokens-only] The gateway billed reasoning tokens but streamed
-    // no reasoning body, so the process card has nothing to show. Say it in the
-    // metadata line the user already reads for token counts, so "thinking is
-    // invisible" reads as a provider fact rather than as a broken app.
-    val reasoningPart = if (stats.hasReasoningWithoutText) {
-        stringResource(R.string.chat_usage_footer_reasoning, stats.reasoningTokens)
-    } else null
-    val parts = listOfNotNull(tokensPart, cachePart, speedPart, reasoningPart)
+    val speedPart = stats.outputTokensPerSecond?.let {
+        stringResource(R.string.chat_usage_footer_speed, it)
+    }
+    // [T-message-usage-footer-time] Three-tier display time — today `HH:mm`,
+    // this year `M/d HH:mm`, older `yyyy/M/d HH:mm`; absent without a DB row.
+    val timePart = stats.createdAtMs?.let {
+        com.openminis.app.util.IsoTime.formatMessageDisplayTime(it)
+    }
+    val parts = listOfNotNull(tokensPart, cachePart, speedPart, timePart)
     Text(
         text = parts.joinToString(" · "),
-        fontSize = 11.sp,
-        lineHeight = 14.sp,
+        fontSize = MinisTypography.cap,
+        lineHeight = MinisTypography.lineCap,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier.padding(start = 6.dp, top = 3.dp),
     )

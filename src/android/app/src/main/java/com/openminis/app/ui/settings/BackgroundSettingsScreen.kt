@@ -65,6 +65,9 @@ import com.openminis.app.MinisApp
 import com.openminis.app.R
 import com.openminis.app.power.PowerOptimizationManager
 import com.openminis.app.i18n.uppercaseForDisplay
+import com.openminis.app.ui.theme.m3Icon
+import com.openminis.app.ui.tokens.MinisShape
+import com.openminis.app.ui.tokens.MinisTypography
 
 /**
  * T50 settings screen — surfaces the two pieces of background-keep-alive
@@ -124,9 +127,6 @@ fun BackgroundSettingsScreen(onBack: () -> Unit) {
     }
     var askedNotificationPermission by remember { mutableStateOf(false) }
 
-    var ignoringOptimizations by remember {
-        mutableStateOf(PowerOptimizationManager.isIgnoringBatteryOptimizations(context))
-    }
     var canDrawOverlays by remember {
         mutableStateOf(
             Build.VERSION.SDK_INT < Build.VERSION_CODES.M ||
@@ -146,8 +146,6 @@ fun BackgroundSettingsScreen(onBack: () -> Unit) {
     LaunchedEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {
-                ignoringOptimizations =
-                    PowerOptimizationManager.isIgnoringBatteryOptimizations(context)
                 canDrawOverlays =
                     Build.VERSION.SDK_INT < Build.VERSION_CODES.M ||
                         Settings.canDrawOverlays(context)
@@ -170,7 +168,6 @@ fun BackgroundSettingsScreen(onBack: () -> Unit) {
     }
 
     val vendor = remember { PowerOptimizationManager.Vendor.current() }
-    val needsOemGuidance = remember { PowerOptimizationManager.needsOemAutostartGuidance() }
 
     Scaffold(
         topBar = {
@@ -193,7 +190,7 @@ fun BackgroundSettingsScreen(onBack: () -> Unit) {
             // BackgroundSettingsRepository.DEFAULT_TASK_NOTIFICATIONS).
             BgSectionTitle(stringResource(R.string.settings_section_notifications))
             BgToggleRow(
-                icon = Icons.Outlined.NotificationsActive,
+                icon = m3Icon(Icons.Outlined.NotificationsActive),
                 iconColor = IosBlue,
                 title = stringResource(R.string.settings_task_notifications),
                 checked = taskNotificationsEnabled,
@@ -236,7 +233,7 @@ fun BackgroundSettingsScreen(onBack: () -> Unit) {
             // immediately makes the UI reflect ready-to-use state.
             Spacer(Modifier.size(8.dp))
             BgToggleRow(
-                icon = Icons.Outlined.Layers,
+                icon = m3Icon(Icons.Outlined.Layers),
                 iconColor = IosIndigo,
                 title = stringResource(R.string.settings_bg_overlay),
                 // [T-android-overlay-toggle-reflects-intent] Reflect the user's
@@ -292,7 +289,7 @@ fun BackgroundSettingsScreen(onBack: () -> Unit) {
             // devices/versions that don't support it.
             Spacer(Modifier.size(8.dp))
             BgToggleRow(
-                icon = Icons.Outlined.Bolt,
+                icon = m3Icon(Icons.Outlined.Bolt),
                 iconColor = IosGreen,
                 title = stringResource(R.string.settings_dynamic_island),
                 checked = dynamicIslandEnabled && dynamicIslandCapable,
@@ -317,49 +314,13 @@ fun BackgroundSettingsScreen(onBack: () -> Unit) {
                 },
             )
 
+            // [T-bg-dup-removed] 电池优化与 OEM 自启动两段曾在此重复实现：
+            // 权限页的 SystemGrantSections 已经提供同样的两行（同样的
+            // PowerOptimizationManager 调用、同样的文案），同一个设置出现在
+            // 两个入口，用户不知道该信哪个。这里只保留本页独有的
+            // 「通知 / 悬浮窗」开关，保活相关统一指向权限页。
             Spacer(Modifier.size(16.dp))
-            BgSectionTitle(stringResource(R.string.battery_opt_section_title))
-            BgRow(
-                icon = Icons.Outlined.BatteryFull,
-                iconColor = if (ignoringOptimizations) IosGreen else IosOrange,
-                title = stringResource(R.string.battery_opt_row_title),
-                subtitle = if (ignoringOptimizations) {
-                    stringResource(R.string.battery_opt_already_exempt)
-                } else {
-                    stringResource(R.string.battery_opt_request_subtitle)
-                },
-                onClick = {
-                    if (!ignoringOptimizations && activity != null) {
-                        PowerOptimizationManager.requestBatteryOptimizationExemption(activity)
-                    }
-                },
-            )
-            BgFooter(stringResource(R.string.battery_opt_section_footer))
-
-            if (needsOemGuidance) {
-                Spacer(Modifier.size(16.dp))
-                BgSectionTitle(stringResource(R.string.rom_autostart_section_title))
-                BgRow(
-                    icon = Icons.Outlined.PhoneAndroid,
-                    iconColor = IosOrange,
-                    title = stringResource(R.string.rom_autostart_row_title),
-                    subtitle = stringResource(
-                        R.string.rom_autostart_row_subtitle,
-                        vendor.displayName,
-                    ),
-                    onClick = {
-                        if (activity != null) {
-                            val ok = PowerOptimizationManager.openOemAutostartSettings(activity)
-                            if (!ok) PowerOptimizationManager.openAppDetailsSettings(activity)
-                        }
-                    },
-                )
-                BgFooter(
-                    stringResource(R.string.rom_autostart_section_footer, vendor.displayName),
-                )
-            }
-
-            Spacer(Modifier.size(16.dp))
+            BgFooter(stringResource(R.string.bg_keepalive_moved_footer))
         }
     }
 }
@@ -368,7 +329,7 @@ fun BackgroundSettingsScreen(onBack: () -> Unit) {
 private fun BgSectionTitle(text: String) {
     Text(
         text = text.uppercaseForDisplay(),
-        fontSize = 12.sp,
+        fontSize = MinisTypography.foot,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier.padding(start = 4.dp, top = 4.dp, bottom = 6.dp),
     )
@@ -378,7 +339,7 @@ private fun BgSectionTitle(text: String) {
 private fun BgFooter(text: String) {
     Text(
         text = text,
-        fontSize = 12.sp,
+        fontSize = MinisTypography.foot,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier.padding(start = 4.dp, end = 4.dp, top = 6.dp),
     )
@@ -400,8 +361,8 @@ private fun BgToggleRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
-            .background(MaterialTheme.colorScheme.surfaceContainerHigh, RoundedCornerShape(12.dp))
+            .clip(MinisShape.card)
+            .background(MaterialTheme.colorScheme.surfaceContainerHigh, MinisShape.card)
             .clickable(enabled = enabled) { onCheckedChange(!checked) }
             .padding(horizontal = 12.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -409,7 +370,7 @@ private fun BgToggleRow(
         Box(
             modifier = Modifier
                 .size(28.dp)
-                .clip(RoundedCornerShape(6.dp))
+                .clip(MinisShape.chip)
                 .background(iconColor.copy(alpha = 0.15f * rowAlpha)),
             contentAlignment = Alignment.Center,
         ) {
@@ -423,7 +384,7 @@ private fun BgToggleRow(
         Spacer(Modifier.width(12.dp))
         Text(
             text = title,
-            fontSize = 15.sp,
+            fontSize = MinisTypography.title,
             fontWeight = FontWeight.Medium,
             color = MaterialTheme.colorScheme.onSurface.copy(alpha = rowAlpha),
             modifier = Modifier.weight(1f),
@@ -448,8 +409,8 @@ private fun BgRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
-            .background(MaterialTheme.colorScheme.surfaceContainerHigh, RoundedCornerShape(12.dp))
+            .clip(MinisShape.card)
+            .background(MaterialTheme.colorScheme.surfaceContainerHigh, MinisShape.card)
             .clickable(onClick = onClick)
             .padding(horizontal = 12.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -457,7 +418,7 @@ private fun BgRow(
         Box(
             modifier = Modifier
                 .size(28.dp)
-                .clip(RoundedCornerShape(6.dp))
+                .clip(MinisShape.chip)
                 .background(iconColor.copy(alpha = 0.15f)),
             contentAlignment = Alignment.Center,
         ) {
@@ -472,14 +433,14 @@ private fun BgRow(
         Column(modifier = Modifier.padding(end = 6.dp)) {
             Text(
                 text = title,
-                fontSize = 15.sp,
+                fontSize = MinisTypography.title,
                 fontWeight = FontWeight.Medium,
                 color = MaterialTheme.colorScheme.onSurface,
             )
             if (!subtitle.isNullOrEmpty()) {
                 Text(
                     text = subtitle,
-                    fontSize = 12.sp,
+                    fontSize = MinisTypography.foot,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }

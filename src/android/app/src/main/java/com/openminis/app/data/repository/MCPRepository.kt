@@ -214,41 +214,52 @@ class MCPRepository(private val context: Context) {
      * permanently deleting every MCP server definition, OAuth config included.
      * While this flag is set, persistence is refused until a clean read.
      */
-    @Volatile
-    private var diskUnreadable = false
+    // [T-mcp-unreadable-surfaced] StateFlow rather than a plain @Volatile var:
+    // the guard above already REFUSED the destructive save, but nothing told
+    // the user, so a corrupt servers.json rendered as an empty list and the
+    // next add/toggle failed silently. The screen needs to observe the flag to
+    // explain why its writes are being rejected.
+    private val _diskUnreadable = MutableStateFlow(false)
 
     /** True when the last read of servers.json could not be trusted. */
-    val isDiskUnreadable: Boolean get() = diskUnreadable
+    val isDiskUnreadable: Boolean get() = _diskUnreadable.value
+
+    /** Observable form of [isDiskUnreadable] for the settings screen. */
+    val diskUnreadable: StateFlow<Boolean> = _diskUnreadable.asStateFlow()
+
+    private fun setDiskUnreadable(value: Boolean) {
+        _diskUnreadable.value = value
+    }
 
     private fun readServersFile(): List<MCPServerConfig> {
         val file = serversFile
         if (!file.exists()) {
-            diskUnreadable = false
+            setDiskUnreadable(false)
             return emptyList()
         }
         val text = try { file.readText() } catch (e: Exception) {
             Log.e(TAG, "Failed to read servers.json, refusing to rewrite it: ${e.message}")
-            diskUnreadable = true
+            setDiskUnreadable(true)
             return emptyList()
         }
         if (text.isBlank()) {
             // An empty file is a torn write, not an empty config: the app always
             // writes the mcpServers object.
             Log.e(TAG, "servers.json is empty — treating it as unreadable")
-            diskUnreadable = true
+            setDiskUnreadable(true)
             return emptyList()
         }
         val root = try { JSONObject(text) } catch (e: Exception) {
             Log.e(TAG, "servers.json is not valid JSON, refusing to rewrite it: ${e.message}")
-            diskUnreadable = true
+            setDiskUnreadable(true)
             return emptyList()
         }
         val obj = root.optJSONObject("mcpServers") ?: run {
             Log.e(TAG, "servers.json has no mcpServers object — treating it as unreadable")
-            diskUnreadable = true
+            setDiskUnreadable(true)
             return emptyList()
         }
-        diskUnreadable = false
+        setDiskUnreadable(false)
         val out = mutableListOf<MCPServerConfig>()
         // [T-mcp-review-fixes-android] FIX 2: createdAt must be a STABLE recency
         // signal. Entries written by the CLI / JSON-import have no createdAt; we
@@ -289,7 +300,7 @@ class MCPRepository(private val context: Context) {
      * the write itself failed.
      */
     private fun save(list: List<MCPServerConfig> = _servers.value): Boolean {
-        if (diskUnreadable) {
+        if (isDiskUnreadable) {
             Log.e(
                 TAG,
                 "servers.json unreadable — refusing to overwrite it with ${list.size} " +

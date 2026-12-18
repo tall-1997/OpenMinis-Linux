@@ -5,6 +5,8 @@ package com.openminis.app.ui.chat
 // dispatcher executeSlashCommand stays in the class (entangled with compact/
 // thinking/memory). 7 slash-state fields flipped private->internal. Verbatim.
 
+import kotlinx.coroutines.launch
+import androidx.lifecycle.viewModelScope
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Compress
 import androidx.compose.material.icons.filled.Delete
@@ -273,3 +275,79 @@ internal fun ChatViewModel.endSlashSessionForSend() {
 internal fun ChatViewModel.slashMenuSetSelectedIndex(index: Int) {
     _slashMenuSelectedIndex.value = index
 }
+
+/**
+ * [T-slash-skill-passthrough] True when [name] (lowercased, leading slash
+ * already stripped) is an installed skill's handle. Skill rows only fill the
+ * composer, so the send path has to let the text reach runAgentLoop for the
+ * SKILL.md fragment injection — otherwise the literal "/<skill>" was
+ * swallowed by the unknown-command branch and a hand-typed skill could never
+ * run (the /lemon-tools dead end).
+ */
+internal fun ChatViewModel.isKnownSkillSlash(name: String): Boolean {
+    if (name.isBlank()) return false
+    val skills = runCatching { skillRepository?.skills?.value }.getOrNull() ?: return false
+    return skills.any { it.name.equals(name, ignoreCase = true) }
+}
+
+/**
+ * [T-slash-mcp-fill] True when [name] addresses an MCP server, either by the
+ * row's own handle ("/<server-id>") or the explicit "/mcp:<server-id>" form.
+ * Those rows are composer fillers as well: discovery and calls happen
+ * model-side through minis-mcp-cli.
+ */
+internal fun ChatViewModel.isKnownMcpSlash(name: String): Boolean {
+    if (name.isBlank()) return false
+    if (name.startsWith("mcp:")) return true
+    val servers = runCatching { mcpRepository?.servers?.value }.getOrNull() ?: return false
+    return servers.any { it.id.equals(name, ignoreCase = true) }
+}
+
+/** [T-slash-router] 路由本体从 ChatViewModel 迁出，守住架构策略的文件行数上限。 */
+internal fun ChatViewModel.tryExecuteInputAsSlashCommandImpl(text: String): Boolean {
+        val trimmed = text.trim()
+        if (trimmed.isEmpty()) return false
+        val first = trimmed[0]
+        if (first != '/' && first != '／') return false
+        val body = trimmed.drop(1)
+        if (body.equals("goal", ignoreCase = true) || body.startsWith("goal ", ignoreCase = true)) {
+            viewModelScope.launch { executeGoalCommand(body.removeRange(0, 4).trim()) }
+            return true
+        }
+        // [T-slash-router] Only the first whitespace-delimited token can be a
+        // command name. "/skill args", MCP rows and filesystem paths must fall
+        // through to the model instead of being answered with "未知命令".
+        val tokens = body.trim().split(Regex("\\s+"), limit = 2)
+        val name = tokens[0].lowercase()
+        val args = tokens.getOrElse(1) { "" }.trim()
+        val cmd = availableSlashCommands.firstOrNull { it.title.lowercase() == name }
+        if (cmd != null) {
+            executeSlashCommand(cmd)
+            return true
+        }
+        // [T-slash-skill-passthrough] A skill row fills "/<skill-name> " into
+        // the composer (executeSlashCommand → isSkill), so the very next Send
+        // landed here and was swallowed as an unknown command: skills could
+        // only ever be triggered from the / panel, never by hand. Let the text
+        // through so runAgentLoop injects the SKILL.md fragment.
+        if (isKnownSkillSlash(name)) return false
+        // Same for MCP rows ("/<server-id>" / "/mcp:<server-id>") — discovery
+        // and calls happen model-side through minis-mcp-cli.
+        if (isKnownMcpSlash(name)) return false
+        // A path (any further "/" in the body) is content, not a command:
+        // "/data/local/tmp 看一下" used to be eaten by the notice below.
+        if (body.contains('/')) return false
+        // [T-android-slash-literal-not-chat] A bare "/" or an unmatched
+        // "/xyz" is a slash-panel interaction, not a chat message. Sending
+        // it to the model made the assistant answer the literal string.
+        // Swallow it with a local notice instead; the composer's slash
+        // panel stays open so the user can pick a real command.
+        appendSystemInfo(
+            text = context.getString(
+                R.string.slash_unknown_command,
+                if (args.isEmpty()) trimmed else "/$name",
+            ),
+            iconKind = "info",
+        )
+        return true
+    }

@@ -324,6 +324,18 @@
     <string name="token_usage_context_used">Contexto usado</string>
     <string name="token_usage_context_window">Janela de contexto</string>
     <string name="token_usage_max_output">Saída máxima</string>
+    <string name="token_usage_section_breakdown">Composição</string>
+    <string name="token_usage_breakdown_hint">Estimado ±10% — o que a próxima requisição carrega</string>
+    <string name="token_usage_block_system_tools">Sistema e ferramentas</string>
+    <string name="token_usage_block_skills_mcps">Skills e MCP</string>
+    <string name="token_usage_block_memory">Memória</string>
+    <string name="token_usage_block_runtime_tail">Contexto por turno</string>
+    <string name="token_usage_block_goal_plan">Objetivo e plano</string>
+    <string name="token_usage_block_tool_schemas">Esquemas de ferramentas</string>
+    <string name="token_usage_block_history">Conversa</string>
+    <string name="token_usage_block_pending">Anexos não enviados</string>
+    <string name="token_usage_breakdown_estimated">Estimado</string>
+    <string name="token_usage_breakdown_measured">Medido</string>
     <string name="token_usage_section_thinking">Raciocínio</string>
     <string name="token_usage_thinking_label">Raciocínio</string>
     <string name="token_usage_thinking_level">Nível</string>
@@ -603,6 +615,7 @@
     <string name="appearance_context_glow_subtitle">A borda da caixa de entrada brilha em rotação quando o contexto se aproxima do limite</string>
     <string name="chat_usage_footer_tokens">↑ %1$s ↓ %2$s</string>
     <string name="chat_usage_footer_cache">cache %1$d%%</string>
+    <string name="chat_usage_footer_speed">%1$d tok/s</string>
     <string name="appearance_section_grouping">Agrupamento</string>
     <string name="appearance_auto_grouping">Agrupamento automático</string>
     <string name="appearance_auto_grouping_subtitle">Coloca novas conversas em um grupo compatível</string>
@@ -1049,6 +1062,13 @@
     <string name="model_group_detail_name">Nome</string>
     <string name="model_group_detail_the_label_shown_in_the_model_picker_save">O rótulo mostrado no seletor de modelos. Salvo automaticamente quando você toca em outro lugar.</string>
     <string name="model_group_detail_routing_strategy">Estratégia de roteamento</string>
+    <string name="model_group_detail_more_strategies">Mais estratégias</string>
+    <string name="model_group_detail_fewer_strategies">Menos estratégias</string>
+    <string name="model_connection_title">Modelo e conexão</string>
+    <string name="model_connection_providers_count">%1$d provedores · %2$d modelos</string>
+    <string name="model_connection_groups_count">%1$d grupos</string>
+    <string name="model_connection_auto_groups">Grupos automáticos</string>
+    <string name="model_connection_not_set">Não definido</string>
     <string name="model_group_detail_routing_quota_window_footer">O membro principal atende até a cota da janela acabar; depois o próximo membro assume até a reinicialização.</string>
     <string name="model_group_detail_routing_round_robin_footer">Alterna entre os membros uma chamada por vez, em ordem.</string>
     <string name="model_group_detail_routing_smart_footer">Solicitações leves vão para o último membro (econômico); as longas ou complexas para o primeiro (potente).</string>
@@ -2141,6 +2161,9 @@
     <string name="cot_translate_settings_language">Idioma de destino</string>
     <string name="cot_translate_privacy_notice">O raciocínio expandido é enviado ao serviço de tradução selecionado. Pode conter código privado ou detalhes da conversa.</string>
     <string name="cot_translate_anonymous_notice">Bing e Google não exigem login nem chave de API. Seus endpoints anônimos podem rejeitar ou limitar solicitações.</string>
+    <string name="cot_translate_retry">Tentar novamente</string>
+    <string name="cot_translate_privacy_accept">Ativar</string>
+    <string name="cot_translate_privacy_decline">Cancelar</string>
     <string name="git_panel_staged">Em staging</string>
     <string name="git_panel_changes_section">Alterações</string>
     <string name="git_panel_stats_files">%1$d arquivos alterados</string>
@@ -2545,7 +2568,6 @@
     <string name="config_affects_later">Isso pode afetar chamadas de ferramentas posteriores.</string>
     <string name="config_reversible">É reversível, mas vale uma olhada rápida.</string>
     <!-- backfill: strings_chat.xml -->
-    <string name="crash_recovery_snackbar">A última geração foi interrompida (modelo %1$s, iniciada às %2$s) — o conteúdo produzido antes da interrupção está preservado na conversa</string>
     <!-- backfill: strings.xml -->
     <string name="db_quarantine_body">O banco de dados local falhou na verificação de integridade na inicialização em %1$s e não pôde ser aberto com segurança. Seus chats e configurações NÃO foram apagados: os arquivos danificados foram afastados e o app iniciou com um banco novo e vazio.</string>
     <string name="db_quarantine_copy_at">Cópia danificada guardada em:\n%1$s</string>
@@ -3066,6 +3088,7 @@
     <string name="quota_unsupported_no_api">Este provedor não oferece consulta de saldo ou cota.</string>
     <string name="quota_unsupported_passive">Este provedor só informa a cota junto com as respostas; exibi-la ainda não é compatível.</string>
     <string name="quota_unsupported_probe_failed">Este endpoint não respondeu à consulta de saldo. O Minis confere amanhã, ou toque em atualizar para conferir agora.</string>
+    <string name="quota_unsupported_insecure">A consulta de saldo está desativada para este endpoint porque usa http sem criptografia. O chat continua funcionando.</string>
     <string name="quota_unsupported_type">A consulta de saldo ainda não é compatível com este provedor.</string>
     <string name="quota_unsupported_unknown_endpoint">A consulta de saldo não está disponível para este endpoint.</string>
     <string name="quota_updated">Atualizado</string>
@@ -3359,8 +3382,6 @@
  <string name="perm_full_access_confirm">Ativar</string>
  <string name="perm_guarded_risk_reason">Confirmar comando de risco</string>
  <string name="perm_guarded_risk_message">O modo autônomo considerou este comando arriscado. Confirme uma vez para executá-lo.</string>
-    <string name="model_connection_title">Modelo e conexão</string>
-    <string name="quota_unsupported_insecure">A consulta de saldo está desativada para este endpoint porque ele usa http sem criptografia. O chat continua funcionando.</string>
  <!-- Sub-agent phase & tool labels -->
  <string name="subagent_phase_thinking">Pensando…</string>
  <string name="subagent_phase_calling">Chamando ferramenta…</string>
@@ -3376,18 +3397,48 @@
  <string name="subagent_tool_browser">Navegador</string>
  <string name="subagent_tool_memory">Memória</string>
  <string name="subagent_tool_spawn">Subagente</string>
- <!-- [T-tool-detail-i18n] -->
- <string name="tool_detail_title">Minis Computer</string>
- <string name="tool_detail_open_full_output">Abrir saída completa</string>
- <string name="tool_detail_open_in_terminal">Abrir no terminal</string>
- <string name="tool_detail_open_in_session_browser">Abrir no navegador da sessão</string>
- <!-- [T-a11y-cd-labels] -->
- <string name="cd_browser_screenshot">Captura do navegador</string>
- <string name="cd_withdraw_queued_message">Retirar mensagem na fila</string>
- <string name="cd_image_attachment">Anexo de imagem</string>
- <string name="cd_play_video">Reproduzir vídeo</string>
- <string name="cd_copy_code">Copiar código</string>
- <string name="chat_usage_footer_reasoning">%1$d tokens de raciocínio (texto não enviado)</string>
-    <string name="mcp_lemon_panel">Painel do catálogo de ferramentas</string>
-    <string name="mcp_lemon_panel_sub">%1$d ferramentas do dispositivo (sistema, arquivos, apps, rede, kernel, depuração) passam por este servidor e portão de segurança</string>
+<!-- Tool detail sheet labels -->
+<!-- [T-tool-detail-i18n] -->
+<!-- [T-a11y-cd-labels] -->
+<string name="tool_detail_title">Minis Computer</string>
+<string name="tool_detail_open_full_output">Abrir saída completa</string>
+<string name="tool_detail_open_in_terminal">Abrir no terminal</string>
+<string name="tool_detail_open_in_session_browser">Abrir no navegador da sessão</string>
+<string name="chat_menu_session_resources">Recursos da sessão</string>
+<string name="session_res_title">Recursos da sessão</string>
+<string name="session_res_subtitle">Aplica-se apenas a esta sessão</string>
+<string name="session_res_skills">Habilidades</string>
+<string name="session_res_skills_sub">Pacotes de habilidades disponíveis nesta sessão</string>
+<string name="session_res_mcp">MCP</string>
+<string name="session_res_mcp_sub">Servidores e ferramentas MCP conectados</string>
+<string name="session_res_memory">Memória</string>
+<string name="session_res_memory_sub">Diários gravados e recuperações usadas nesta sessão</string>
+<string name="session_res_tokens">Uso de tokens</string>
+<string name="session_res_tokens_sub">Entrada/saída e acertos de cache desta sessão</string>
+<string name="session_res_lemon">Painel de ferramentas Lemon</string>
+<string name="session_res_lemon_sub">363 ferramentas do dispositivo · painel</string>
+<string name="session_res_experimental">Experimental</string>
+<string name="session_res_perm_title">Modo de permissão: %1$s</string>
+<string name="session_res_perm_ask">Perguntar sempre</string>
+<string name="session_res_perm_auto">Acesso parcial</string>
+<string name="session_res_perm_full">Acesso total</string>
+<string name="session_res_perm_hint">Toque para alternar: perguntar → parcial → total</string>
+<string name="session_res_cache_title">Cache aprimorado</string>
+<string name="session_res_cache_sub">Apenas Anthropic; armazena em cache pelo prefixo da conversa</string>
+<string name="session_res_fast_title">Modo rápido</string>
+<string name="session_res_fast_sub">Apenas provedores com priority processing (OpenAI / xAI)</string>
+<string name="session_res_compact_title">Compactação automática</string>
+<string name="session_res_compact_sub">Recolhe mensagens antigas quando o contexto se aproxima do limite</string>
+<string name="session_res_close">Fechar</string>
+<string name="mcp_lemon_panel">Painel do catálogo de ferramentas</string>
+<string name="mcp_lemon_panel_sub">%1$d ferramentas do dispositivo (sistema, arquivos, apps, rede, kernel, depuração) passam por este servidor e portão de segurança</string>
+<string name="slash_thinking_unsupported_detail">Este modelo nao tem niveis de raciocinio; /thinking nao tem efeito</string>
+<string name="slash_unknown_command">Comando desconhecido: %1$s (veja o painel / para comandos disponiveis)</string>
+<string name="cd_browser_screenshot">Captura do navegador</string>
+<string name="cd_withdraw_queued_message">Retirar mensagem na fila</string>
+<string name="cd_image_attachment">Anexo de imagem</string>
+<string name="cd_play_video">Reproduzir vídeo</string>
+<string name="cd_copy_code">Copiar código</string>
+<string name="chat_usage_footer_reasoning">%1$d tokens de raciocínio (texto não enviado)</string>
+    <string name="crash_recovery_snackbar">A última geração foi interrompida (modelo %1$s, iniciada às %2$s) — o conteúdo produzido antes da interrupção está preservado na conversa</string>
 </resources>

@@ -83,6 +83,7 @@ import com.openminis.app.ui.theme.ChatColors
 // this composable's chat caller (ChatSubAgentBar) is outside this wave and
 // would keep rendering with the default null. Report documents the retained
 // dependency.
+import com.openminis.app.ui.chat.BrokenImagePlaceholder
 import com.openminis.app.ui.chat.LocalMarkdownSessionId
 import com.openminis.app.ui.chat.resolveMdMediaFile
 import kotlinx.coroutines.Dispatchers
@@ -110,8 +111,8 @@ import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.res.stringResource
-import com.openminis.app.R
+import com.openminis.app.ui.tokens.MinisShape
+import com.openminis.app.ui.tokens.MinisTypography
 // ─── Media blocks (inline image / video / audio) ────────────────────────────
 
 // [T-minis-decode-unify] The old local resolver (resolveMediaFile) used the
@@ -159,43 +160,14 @@ private fun openMediaExternally(context: Context, file: File, mime: String) {
 // -- Image block --
 
 /**
- * Markdown-package stand-in for chat's internal BrokenImagePlaceholder
- * (#15 of the fix wave): the placeholder is a pure leaf visual, so it is
- * replicated here instead of importing chat's copy. Visual parity — toolBg
- * fill, broken-image glyph, alt text — is kept via the shared theme palette.
+ * 图片加载失败时的占位。
+ *
+ * 之前这里复制了一份 chat 包的同名实现（原注释：「replicated here instead of
+ * importing chat's copy」），两份逐行相同，只有全限定名与 import 的写法差异。
+ * chat 版已是 internal 且 markdown 包本就依赖 chat（LocalMarkdownSessionId、
+ * resolveMdMediaFile），复制没有任何收益，已改为直接引用。
  */
-@Composable
-private fun BrokenImagePlaceholder(alt: String?) {
-    val palette = LocalChatPalette.current
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .aspectRatio(4f / 3f)
-            .background(palette.toolBg),
-        contentAlignment = Alignment.Center,
-    ) {
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(4.dp),
-            modifier = Modifier.padding(12.dp),
-        ) {
-            Icon(
-                imageVector = m3Icon(Icons.Outlined.BrokenImage),
-                contentDescription = null,
-                modifier = Modifier.size(28.dp),
-                tint = palette.secondaryText,
-            )
-            Text(
-                text = alt?.takeIf { it.isNotBlank() } ?: "Image not available",
-                fontSize = 12.sp,
-                color = palette.secondaryText,
-                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-                maxLines = 2,
-                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
-            )
-        }
-    }
-}
+
 
 @Composable
 internal fun MinisImageBlock(block: MarkdownParser.Block.Image) {
@@ -230,9 +202,9 @@ internal fun MinisImageBlock(block: MarkdownParser.Block.Image) {
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(max = 360.dp)
-            .clip(RoundedCornerShape(8.dp))
+            .clip(MinisShape.small)
             .background(surfaceBg)
-            .border(0.5.dp, borderColor, RoundedCornerShape(8.dp))
+            .border(0.5.dp, borderColor, MinisShape.small)
             .padding(vertical = 4.dp),
     ) {
         when (painter.state) {
@@ -284,9 +256,9 @@ internal fun MinisVideoBlock(block: MarkdownParser.Block.Video) {
         modifier = Modifier
             .fillMaxWidth()
             .padding(vertical = 4.dp)
-            .clip(RoundedCornerShape(8.dp))
+            .clip(MinisShape.small)
             .background(surfaceBg)
-            .border(0.5.dp, borderColor, RoundedCornerShape(8.dp))
+            .border(0.5.dp, borderColor, MinisShape.small)
             .clickable {
                 file?.let { openMediaExternally(context, it, "video/*") }
             },
@@ -308,7 +280,7 @@ internal fun MinisVideoBlock(block: MarkdownParser.Block.Video) {
             }
             Icon(
                 imageVector = m3Icon(Icons.Filled.PlayCircleFilled),
-                contentDescription = stringResource(R.string.cd_play_video),
+                contentDescription = "Play video",
                 tint = Color.White.copy(alpha = 0.9f),
                 modifier = Modifier.width(56.dp).height(56.dp),
             )
@@ -414,9 +386,9 @@ internal fun MinisAudioBlock(block: MarkdownParser.Block.Audio) {
         modifier = Modifier
             .fillMaxWidth()
             .padding(vertical = 4.dp)
-            .clip(RoundedCornerShape(10.dp))
+            .clip(MinisShape.field)
             .background(cardBg)
-            .border(0.5.dp, borderColor, RoundedCornerShape(10.dp))
+            .border(0.5.dp, borderColor, MinisShape.field)
             .clickable(enabled = file != null) {
                 if (player == null) {
                     file?.let { openMediaExternally(context, it, "audio/*") }
@@ -472,7 +444,7 @@ internal fun MinisAudioBlock(block: MarkdownParser.Block.Audio) {
             }
         }
         Icon(
-            imageVector = if (isPlaying) m3Icon(Icons.Filled.Pause) else m3Icon(Icons.Filled.PlayArrow),
+            imageVector = m3Icon(if (isPlaying) Icons.Filled.Pause else Icons.Filled.PlayArrow),
             contentDescription = if (isPlaying) "Pause" else "Play",
             tint = tint,
             modifier = Modifier.width(28.dp).height(28.dp),

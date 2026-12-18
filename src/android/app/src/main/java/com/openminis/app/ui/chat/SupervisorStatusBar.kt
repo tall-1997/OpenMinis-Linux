@@ -45,8 +45,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.stringResource
 import com.openminis.app.R
-import kotlinx.coroutines.delay
 import com.openminis.app.ui.theme.m3Icon
+import kotlinx.coroutines.delay
 
 /**
  * Live status bar for a supervisor-worker session (spec §3, PR#3).
@@ -139,7 +139,7 @@ internal fun SupervisorStatusBar(
                 IconButton(onClick = onHalt, modifier = Modifier.size(32.dp)) {
                     Icon(
                         imageVector = m3Icon(Icons.Filled.Stop),
- contentDescription = stringResource(R.string.cd_stop),
+                        contentDescription = null,
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(18.dp),
                     )

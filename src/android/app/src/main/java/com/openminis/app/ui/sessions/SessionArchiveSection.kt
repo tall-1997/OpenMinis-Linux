@@ -64,7 +64,7 @@ internal fun ArchivedSectionHeader(
         )
         Spacer(modifier = Modifier.weight(1f))
         Icon(
-            imageVector = if (expanded) m3Icon(Icons.Default.KeyboardArrowUp) else m3Icon(Icons.Default.KeyboardArrowDown),
+            imageVector = m3Icon(if (expanded) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown),
             contentDescription = null,
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.size(16.dp),

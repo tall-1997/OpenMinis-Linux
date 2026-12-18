@@ -67,6 +67,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
+import com.openminis.app.ui.tokens.MinisTypography
 
 /**
  * Full-screen immersive image preview with pinch-to-zoom, pan, tap-to-toggle chrome,
@@ -232,7 +233,7 @@ fun FullscreenImageViewer(
                 ) {
                     // Copy
                     ImageActionButton(
-                        icon = Icons.Outlined.ContentCopy,
+                        icon = m3Icon(Icons.Outlined.ContentCopy),
                         label = stringResource(R.string.image_action_copy),
                         onClick = {
                             // T139: copyBitmapToClipboard is now self-contained —
@@ -245,7 +246,7 @@ fun FullscreenImageViewer(
                     // concurrent loadBitmap coroutines (OOM on big PNGs).
                     var sharing by remember { mutableStateOf(false) }
                     ImageActionButton(
-                        icon = Icons.Outlined.Share,
+                        icon = m3Icon(Icons.Outlined.Share),
                         label = stringResource(R.string.image_action_share),
                         onClick = onClick@{
                             if (sharing) return@onClick
@@ -263,7 +264,7 @@ fun FullscreenImageViewer(
                     val savedToAlbumMsg = stringResource(R.string.image_saved_to_album_toast)
                     val saveFailedMsg = stringResource(R.string.image_save_failed_toast)
                     ImageActionButton(
-                        icon = Icons.Outlined.Download,
+                        icon = m3Icon(Icons.Outlined.Download),
                         label = stringResource(R.string.image_action_save),
                         onClick = {
                             scope.launch {
@@ -313,7 +314,7 @@ internal fun ImageActionButton(
         Text(
             text = label,
             color = Color.White,
-            fontSize = 12.sp,
+            fontSize = MinisTypography.foot,
             fontWeight = FontWeight.Medium,
         )
     }

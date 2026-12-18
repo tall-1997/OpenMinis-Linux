@@ -5,9 +5,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
@@ -25,13 +25,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.openminis.app.ui.components.SectionDesign
 import com.openminis.app.R
 import com.openminis.app.data.repository.MCPRepository
 import com.openminis.app.plugins.LocalToolPluginStore
 import com.openminis.app.plugins.OnlinePluginStore
 import com.openminis.app.plugins.PluginRegistry
-import com.openminis.app.ui.components.SectionDesign
 import com.openminis.app.ui.theme.IosBlue
+import com.openminis.app.ui.theme.m3Icon
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -41,7 +42,7 @@ fun PluginMarketScreen(
     onBack: () -> Unit,
 ) {
     val context = LocalContext.current
-    var plugins by remember { mutableStateOf(PluginRegistry.cached(context)) }
+    var plugins by remember { mutableStateOf(PluginRegistry.cached()) }
     var loading by remember { mutableStateOf(true) }
     var status by remember { mutableStateOf("") }
     var keyTarget by remember { mutableStateOf<PluginRegistry.RemotePlugin?>(null) }
@@ -57,7 +58,7 @@ fun PluginMarketScreen(
 
     LaunchedEffect(Unit) {
         mcpRepository?.reloadFromDisk()
-        val result = withContext(Dispatchers.IO) { PluginRegistry.fetch(context) }
+        val result = withContext(Dispatchers.IO) { PluginRegistry.fetch() }
         plugins = result.first
         loading = false
         status = if (result.second) {
@@ -80,8 +81,8 @@ fun PluginMarketScreen(
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(
-                    start = SectionDesign.ScreenHorizontalPadding + SectionDesign.RowHorizontalPadding,
-                    end = SectionDesign.ScreenHorizontalPadding + SectionDesign.RowHorizontalPadding,
+                    start = SectionDesign.HeaderInset,
+                    end = SectionDesign.HeaderInset,
                     top = SectionDesign.HeaderToCardGap,
                     bottom = SectionDesign.CardToFooterGap,
                 ),
@@ -201,7 +202,7 @@ fun PluginMarketScreen(
                 )
             }
             SettingsRow(
-                icon = Icons.Default.Add,
+                icon = m3Icon(Icons.Default.Add),
                 iconColor = IosBlue,
                 title = stringResource(R.string.plugin_market_local_add),
                 subtitle = stringResource(R.string.plugin_market_local_add_hint),

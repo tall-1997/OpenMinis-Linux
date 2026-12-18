@@ -31,8 +31,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import kotlinx.coroutines.delay
 import com.openminis.app.ui.theme.m3Icon
+import kotlinx.coroutines.delay
+import com.openminis.app.ui.tokens.MinisTypography
 
 @Composable
 internal fun RenderMdAudio(block: MdBlock.Audio) {
@@ -105,7 +106,7 @@ internal fun RenderMdAudio(block: MdBlock.Audio) {
         ) {
             MdText(
                 text = AnnotatedString(block.alt.ifEmpty { filename }),
-                fontSize = 13.sp,
+                fontSize = MinisTypography.body,
                 color = colors.text,
                 maxLines = 1,
             )
@@ -122,13 +123,13 @@ internal fun RenderMdAudio(block: MdBlock.Audio) {
             if (durationMs > 0) {
                 MdText(
                     text = AnnotatedString("${formatMdMediaMs(positionMs)} / ${formatMdMediaMs(durationMs)}"),
-                    fontSize = 11.sp,
+                    fontSize = MinisTypography.cap,
                     color = colors.blockquote,
                 )
             }
         }
         Icon(
-            imageVector = if (isPlaying) m3Icon(Icons.Filled.Pause) else m3Icon(Icons.Filled.PlayArrow),
+            imageVector = m3Icon(if (isPlaying) Icons.Filled.Pause else Icons.Filled.PlayArrow),
             contentDescription = if (isPlaying) "Pause" else "Play",
             tint = tint,
             modifier = Modifier.size(28.dp),

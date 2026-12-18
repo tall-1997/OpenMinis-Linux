@@ -19,7 +19,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -1030,7 +1029,7 @@ fun MinisSelectionToolbarHost(
         Surface(
             // Cap the Surface width; the scrollable Row inside then clips to it.
             modifier = Modifier.widthIn(max = maxBarWidth),
-            shape = RoundedCornerShape(10.dp),
+            shape = Shapes.field,
             color = barColor,
             tonalElevation = 3.dp,
             shadowElevation = 8.dp,
@@ -1047,7 +1046,7 @@ fun MinisSelectionToolbarHost(
             val toolbarScroll = androidx.compose.foundation.rememberScrollState()
             Row(
                 modifier = Modifier
-                    .clip(RoundedCornerShape(10.dp))
+                    .clip(Shapes.field)
                     .background(barColor)
                     .height(40.dp)
                     .horizontalScroll(toolbarScroll),
@@ -1311,7 +1310,7 @@ fun MinisSelectionToolbarHost(
                                 properties = PopupProperties(focusable = false),
                             ) {
                                 Surface(
-                                    shape = RoundedCornerShape(10.dp),
+                                    shape = Shapes.field,
                                     color = MaterialTheme.colorScheme.surfaceContainerHigh,
                                     tonalElevation = 3.dp,
                                     shadowElevation = 8.dp,
@@ -1412,7 +1411,7 @@ fun MinisSelectionToolbarHost(
                             ),
                         ) {
                             Surface(
-                                shape = RoundedCornerShape(10.dp),
+                                shape = Shapes.field,
                                 color = MaterialTheme.colorScheme.surfaceContainerHigh,
                                 tonalElevation = 3.dp,
                                 shadowElevation = 8.dp,

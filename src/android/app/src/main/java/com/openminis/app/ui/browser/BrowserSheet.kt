@@ -85,6 +85,7 @@ import com.openminis.app.ui.chat.StandardChatSheet
 import kotlinx.coroutines.launch
 import com.openminis.app.ui.theme.decorPulse
 import com.openminis.app.ui.theme.decorRotationAngle
+import com.openminis.app.ui.tokens.MinisTypography
 
 /**
  * Bottom sheet presenting the browser tab pool with tab bar, URL bar,
@@ -230,10 +231,10 @@ fun BrowserSheet(
                     item {
                         Text(
                             "${tabs.size}/3",
-                            fontSize = 10.sp,
+                            fontSize = MinisTypography.chip,
                             fontWeight = FontWeight.Medium,
                             fontFamily = FontFamily.Monospace,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.padding(start = 4.dp),
                         )
                     }
@@ -402,7 +403,7 @@ fun BrowserSheet(
                             singleLine = true,
                             enabled = !isAgentBusy,
                             textStyle = LocalTextStyle.current.copy(
-                                fontSize = 13.sp,
+                                fontSize = MinisTypography.code,
                                 fontFamily = FontFamily.Monospace,
                                 color = MaterialTheme.colorScheme.onSurface,
                             ),
@@ -423,7 +424,7 @@ fun BrowserSheet(
                         if (urlInput.isEmpty()) {
                             Text(
                                 stringResource(R.string.browser_search_placeholder),
-                                fontSize = 13.sp,
+                                fontSize = MinisTypography.code,
                                 fontFamily = FontFamily.Monospace,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -453,13 +454,13 @@ fun BrowserSheet(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 ToolbarIcon(
-                    icon = Icons.AutoMirrored.Filled.ArrowBack,
+                    icon = m3Icon(Icons.AutoMirrored.Filled.ArrowBack),
                     contentDesc = stringResource(R.string.browser_nav_back),
                     enabled = canGoBack && !isAgentBusy,
                     onClick = { selectedTab?.manager?.goBack() },
                 )
                 ToolbarIcon(
-                    icon = Icons.AutoMirrored.Filled.ArrowForward,
+                    icon = m3Icon(Icons.AutoMirrored.Filled.ArrowForward),
                     contentDesc = stringResource(R.string.browser_nav_forward),
                     enabled = canGoForward && !isAgentBusy,
                     onClick = { selectedTab?.manager?.goForward() },
@@ -510,7 +511,7 @@ fun BrowserSheet(
                     onClick = { showSettings = true },
                 )
                 ToolbarIcon(
-                    icon = Icons.Default.OpenInBrowser,
+                    icon = m3Icon(Icons.Default.OpenInBrowser),
                     contentDesc = stringResource(R.string.browser_open_external),
                     enabled = currentURL.startsWith("http://") || currentURL.startsWith("https://"),
                     onClick = {
@@ -583,7 +584,7 @@ private fun TabChip(
     ) {
         Text(
             text = title,
-            fontSize = 12.sp,
+            fontSize = MinisTypography.foot,
             fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
             color = textColor,
             maxLines = 1,
@@ -680,7 +681,7 @@ private fun AgentBrowsingOverlay(accent: Color, onTakeover: () -> Unit) {
             Text(
                 stringResource(R.string.browser_minis_browsing),
                 color = Color.White.copy(alpha = 0.9f),
-                fontSize = 13.sp,
+                fontSize = MinisTypography.body,
                 fontWeight = FontWeight.Medium,
             )
             Spacer(Modifier.width(12.dp))
@@ -694,7 +695,7 @@ private fun AgentBrowsingOverlay(accent: Color, onTakeover: () -> Unit) {
             Text(
                 stringResource(R.string.browser_takeover),
                 color = accent,
-                fontSize = 13.sp,
+                fontSize = MinisTypography.body,
                 fontWeight = FontWeight.SemiBold,
                 modifier = Modifier.clickable(onClick = onTakeover),
             )

@@ -36,6 +36,7 @@ import androidx.compose.ui.unit.sp
 import com.openminis.app.R
 import com.openminis.app.automation.AutomationRunEntity
 import com.openminis.app.ui.components.MinisCenterTopBar
+import com.openminis.app.ui.theme.m3Icon
 import com.openminis.app.util.IsoTime
 import com.openminis.app.ui.theme.m3Icon
 

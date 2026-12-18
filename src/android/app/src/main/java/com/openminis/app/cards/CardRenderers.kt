@@ -54,6 +54,7 @@ import com.openminis.app.R
 import com.openminis.app.logging.AppLogger
 import com.openminis.app.ui.DisplayBitmapLimits
 import com.openminis.app.ui.theme.ChatColors
+import com.openminis.app.ui.theme.m3Icon
 import com.openminis.app.util.Format
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -406,7 +407,7 @@ private fun CardActionRow(card: ToolCard, callId: String?) {
         if (canUndo) {
             CardActionButton(
                 label = if (undoInFlight) "…" else stringResource(R.string.card_action_undo),
-                icon = Icons.AutoMirrored.Filled.Undo,
+                icon = m3Icon(Icons.AutoMirrored.Filled.Undo),
                 tint = ChatColors.link,
             ) {
                 val c = card as ToolCard.Change
@@ -436,7 +437,7 @@ private fun CardActionRow(card: ToolCard, callId: String?) {
         if (openable) {
             CardActionButton(
                 label = stringResource(R.string.card_action_open),
-                icon = Icons.Default.Launch,
+                icon = m3Icon(Icons.Default.Launch),
                 tint = ChatColors.secondaryText,
             ) {
                 scope.launch {
@@ -447,7 +448,7 @@ private fun CardActionRow(card: ToolCard, callId: String?) {
         }
         CardActionButton(
             label = stringResource(R.string.card_action_copy),
-            icon = Icons.Default.ContentCopy,
+            icon = m3Icon(Icons.Default.ContentCopy),
             tint = ChatColors.secondaryText,
         ) {
             clipboard.setText(AnnotatedString(copyText))
@@ -455,7 +456,7 @@ private fun CardActionRow(card: ToolCard, callId: String?) {
         if (card is ToolCard.Link || card is ToolCard.Media || card is ToolCard.FileCard) {
             CardActionButton(
                 label = stringResource(R.string.card_action_share),
-                icon = Icons.Default.Share,
+                icon = m3Icon(Icons.Default.Share),
                 tint = ChatColors.secondaryText,
             ) {
                 scope.launch {

@@ -64,6 +64,7 @@ import com.openminis.app.R
 import com.openminis.app.speech.VoiceOutputState
 import kotlinx.coroutines.delay
 import com.openminis.app.ui.theme.decorRotationAngle
+import com.openminis.app.ui.tokens.MinisTypography
 
 /**
  * [T-android-tts-capsule] Floating speech-player control for "Read replies"
@@ -418,8 +419,8 @@ private fun CompactSpeaker(
         if (speed > 1.0f) {
             Text(
                 VoiceOutputState.speedLabel(speed),
-                fontSize = 9.sp,
-                lineHeight = 11.sp,
+                fontSize = MinisTypography.cap2,
+                lineHeight = MinisTypography.lineBadge,
                 fontWeight = FontWeight.Bold,
                 color = Color.White,
                 maxLines = 1,
@@ -484,7 +485,7 @@ private fun ExpandedCapsule(
             Spacer(Modifier.width(4.dp))
             Text(
                 modelLabel,
-                fontSize = 12.sp,
+                fontSize = MinisTypography.foot,
                 fontWeight = FontWeight.Medium,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -525,9 +526,9 @@ private fun ExpandedCapsule(
                 else MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                 style = androidx.compose.ui.text.TextStyle(
-                    fontSize = 11.sp,
+                    fontSize = MinisTypography.cap,
                     fontWeight = FontWeight.Bold,
-                    lineHeight = 11.sp,
+                    lineHeight = MinisTypography.lineBadge,
                     platformStyle = androidx.compose.ui.text.PlatformTextStyle(
                         includeFontPadding = false,
                     ),
@@ -555,9 +556,9 @@ private fun ExpandedCapsule(
                 else MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                 style = androidx.compose.ui.text.TextStyle(
-                    fontSize = 11.sp,
+                    fontSize = MinisTypography.cap,
                     fontWeight = FontWeight.Bold,
-                    lineHeight = 11.sp,
+                    lineHeight = MinisTypography.lineBadge,
                     platformStyle = androidx.compose.ui.text.PlatformTextStyle(
                         includeFontPadding = false,
                     ),
@@ -580,7 +581,7 @@ private fun ExpandedCapsule(
 private fun SpeakerGlyph(muted: Boolean, synthesizing: Boolean, ring: androidx.compose.ui.unit.Dp) {
     Box(contentAlignment = Alignment.Center) {
         Icon(
-            if (muted) m3Icon(Icons.AutoMirrored.Filled.VolumeOff) else m3Icon(Icons.AutoMirrored.Filled.VolumeUp),
+            m3Icon(if (muted) Icons.AutoMirrored.Filled.VolumeOff else Icons.AutoMirrored.Filled.VolumeUp),
             contentDescription = null,
             tint = if (muted) MaterialTheme.colorScheme.onSurfaceVariant
             else MaterialTheme.colorScheme.primary,

@@ -169,7 +169,7 @@ private fun VoiceModelRow(entry: ModelEntry, isInput: Boolean, onClick: () -> Un
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
-            imageVector = if (isInput) m3Icon(Icons.Outlined.Mic) else m3Icon(Icons.AutoMirrored.Outlined.VolumeUp),
+            imageVector = m3Icon(if (isInput) Icons.Outlined.Mic else Icons.AutoMirrored.Outlined.VolumeUp),
             contentDescription = null,
             modifier = Modifier.size(18.dp),
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -184,7 +184,7 @@ private fun VoiceModelRow(entry: ModelEntry, isInput: Boolean, onClick: () -> Un
             Text(
                 text = entry.baseModel.id,
                 style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
             )
         }

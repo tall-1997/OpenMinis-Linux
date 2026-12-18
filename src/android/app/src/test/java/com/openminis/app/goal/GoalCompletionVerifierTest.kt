@@ -66,3 +66,99 @@ class GoalCompletionVerifierTest {
         org.junit.Assert.assertEquals("", GoalCompletionVerifier.forcedAcceptanceReason(emptyList()))
     }
 }
+
+/**
+ * [T-plan-verify-command] The command layer of the completion verifier:
+ * after the board reads all-done, each step's `verify_command` must have
+ * run exit-0 in the sandbox. The verifier is a pure function over the
+ * outcomes the tool layer produced.
+ */
+class GoalCompletionVerifierCommandTest {
+
+    private fun check(
+        exit: Int?,
+        timedOut: Boolean = false,
+        tail: String = "",
+    ) = GoalCompletionVerifier.StepVerification(
+        title = "build apk",
+        command = "ls -l out.apk",
+        exitCode = exit,
+        timedOut = timedOut,
+        outputTail = tail,
+    )
+
+    @Test fun `all-done board with no checks maintains the status quo`() {
+        val v = GoalCompletionVerifier.verifyCompletion(listOf("done", "done"), emptyList())
+        assertTrue(v.allowed)
+        assertNull(v.reason)
+    }
+
+    @Test fun `exit-0 check confirms the step`() {
+        val v = GoalCompletionVerifier.verifyCompletion(listOf("done"), listOf(check(0)))
+        assertTrue(v.allowed)
+    }
+
+    @Test fun `non-zero exit rejects and names step command and code with output tail`() {
+        val v = GoalCompletionVerifier.verifyCompletion(
+            listOf("done"),
+            listOf(check(2, tail = "ls: cannot access 'out.apk': No such file or directory")),
+        )
+        assertFalse(v.allowed)
+        val r = v.reason!!
+        assertTrue(r.contains("build apk"))
+        assertTrue(r.contains("ls -l out.apk"))
+        assertTrue(r.contains("exited 2"))
+        assertTrue(r.contains("No such file"))
+    }
+
+    @Test fun `timeout rejects naming the timeout`() {
+        val v = GoalCompletionVerifier.verifyCompletion(listOf("done"), listOf(check(null, timedOut = true)))
+        assertFalse(v.allowed)
+        assertTrue(v.reason!!.contains("timed out"))
+    }
+
+    @Test fun `did-not-run rejects — a broken gate is not a passed gate`() {
+        val v = GoalCompletionVerifier.verifyCompletion(
+            listOf("done"),
+            listOf(check(null, tail = "host runner unavailable — check did not run")),
+        )
+        assertFalse(v.allowed)
+        assertTrue(v.reason!!.contains("did not run"))
+    }
+
+    @Test fun `one failing check among several names the others`() {
+        val ok = GoalCompletionVerifier.StepVerification("tests", "npm test", 0)
+        val bad = check(1)
+        val v = GoalCompletionVerifier.verifyCompletion(listOf("done", "done"), listOf(ok, bad))
+        assertFalse(v.allowed)
+        assertTrue(v.reason!!.contains("build apk"))
+        assertTrue(v.reason!!.contains("Also failing") || v.reason!!.contains("tests").not())
+    }
+
+    @Test fun `pending board still rejects on statuses alone without running checks`() {
+        // The command layer never even sees a not-all-done board (the tool
+        // layer gates on statuses first) — but if it did, the board verdict
+        // wins and no check output is quoted.
+        val v = GoalCompletionVerifier.verifyCompletion(
+            listOf("done", "pending"),
+            listOf(check(0)),
+        )
+        assertFalse(v.allowed)
+        assertTrue(v.reason!!.contains("1/2 done"))
+    }
+
+    @Test fun `forced acceptance names the failing checks`() {
+        val r = GoalCompletionVerifier.forcedAcceptanceReason(
+            listOf("done"),
+            listOf(check(3)),
+        )
+        assertTrue(r.contains("build apk"))
+        assertTrue(r.contains("exit 3"))
+    }
+
+    @Test fun `forced acceptance with passing checks falls back to board text`() {
+        val r = GoalCompletionVerifier.forcedAcceptanceReason(listOf("done"), listOf(check(0)))
+        assertTrue(r.contains("1/1 done"))
+        assertTrue(!r.contains("acceptance checks still failing"))
+    }
+}

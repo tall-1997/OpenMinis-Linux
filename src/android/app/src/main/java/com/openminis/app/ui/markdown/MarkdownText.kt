@@ -84,10 +84,10 @@ import com.openminis.app.ui.theme.ChatColors
 // would keep rendering with the default null. Report documents the retained dependency.
 import com.openminis.app.ui.chat.LocalMarkdownSessionId
 import com.openminis.app.ui.chat.resolveMdMediaFile
+import com.openminis.app.ui.tokens.MinisTypography
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
-import java.io.File
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -109,8 +109,6 @@ import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.res.stringResource
-import com.openminis.app.R
 /**
  * Renders markdown text with full formatting support.
  * Supports: headings, bold, italic, strikethrough, inline code, code blocks (with copy),
@@ -135,9 +133,11 @@ fun MarkdownText(
     // text but was remembered per (markdown) INSIDE composition, so every
     // markdown mutation re-parsed synchronously on the frame the state landed
     // — for streaming-sized inputs that stalled the frame, and the un-keyed
-    // block loop then re-ran structural diff over every block (O(n²) in practice).
+    // block loop then re-ran structural diff over every block (O(n²) in
+    // practice).
     //
-    // Two-phase fix: a) Short documents (< [ASYNC_PARSE_THRESHOLD_CHARS], where a full
+    // Two-phase fix:
+    //  a) Short documents (< [ASYNC_PARSE_THRESHOLD_CHARS], where a full
     //     parse is single-digit ms — see MarkdownParser's BoundedText notes)
     //     still parse synchronously so the first frame never flashes empty.
     //     Longer documents parse on Dispatchers.Default and publish when
@@ -215,12 +215,12 @@ private fun HeadingBlock(
     mathSpans: List<MarkdownParser.MathSpan>,
 ) {
     val (fontSize, fontWeight) = when (heading.level) {
-        1 -> 24.sp to FontWeight.Bold
-        2 -> 20.sp to FontWeight.Bold
-        3 -> 18.sp to FontWeight.SemiBold
-        4 -> 16.sp to FontWeight.SemiBold
-        5 -> 15.sp to FontWeight.Medium
-        else -> 14.sp to FontWeight.Medium
+        1 -> MinisTypography.type.displayLg.sp to FontWeight.Bold
+        2 -> MinisTypography.type.display.sp to FontWeight.Bold
+        3 -> MinisTypography.type.head.sp to FontWeight.SemiBold
+        4 -> MinisTypography.type.titleLg.sp to FontWeight.SemiBold
+        5 -> MinisTypography.type.title.sp to FontWeight.Medium
+        else -> MinisTypography.type.bodyLg.sp to FontWeight.Medium
     }
     // (#4) Headings carry inline math through [MathFlowText] now — previously
     // the placeholder sentinel was stripped here and `$x^2$` inside a heading
@@ -346,7 +346,7 @@ private fun CodeBlockView(
             ) {
                 Icon(
                     m3Icon(Icons.Default.ContentCopy),
-                    contentDescription = stringResource(R.string.cd_copy_code),
+                    contentDescription = "Copy code",
                     modifier = Modifier.height(16.dp),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -365,9 +365,9 @@ private fun CodeBlockView(
                 text = highlighted,
                 style = TextStyle(
                     fontFamily = FontFamily.Monospace,
-                    fontSize = 13.sp,
+                    fontSize = MinisTypography.body,
                     color = codeColor,
-                    lineHeight = 18.sp,
+                    lineHeight = MinisTypography.lineCode,
                 ),
             )
         }
@@ -429,7 +429,7 @@ private fun BulletListView(
                 if (item.checked != null) {
                     // Task list item
                     Icon(
-                        imageVector = if (item.checked) m3Icon(Icons.Default.CheckBox) else m3Icon(Icons.Default.CheckBoxOutlineBlank),
+                        imageVector = m3Icon(if (item.checked) Icons.Default.CheckBox else Icons.Default.CheckBoxOutlineBlank),
                         contentDescription = null,
                         tint = color.copy(alpha = 0.6f),
                         modifier = Modifier
@@ -635,7 +635,7 @@ internal fun InlineContent(
     mathSlots: Map<String, InlineTextContent> = emptyMap(),
 ) {
     val inlineCodeBg = MaterialTheme.colorScheme.surfaceContainerHighest
-    val inlineCodeColor = MaterialTheme.colorScheme.primary
+    val inlineCodeColor = MaterialTheme.colorScheme.onSurfaceVariant
     val linkColor = MaterialTheme.colorScheme.primary
 
     // Strip any leftover math placeholders (U+FFFC MATH<n> U+FFFC). The

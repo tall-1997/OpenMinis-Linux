@@ -46,6 +46,7 @@ import com.openminis.app.automation.RuleSpec
 import com.openminis.app.automation.summarize
 import com.openminis.app.ui.components.MinisMenu
 import com.openminis.app.ui.settings.SettingsSwitch
+import com.openminis.app.ui.theme.m3Icon
 import com.openminis.app.util.IsoTime
 import com.openminis.app.ui.theme.m3Icon
 

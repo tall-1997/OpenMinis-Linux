@@ -30,6 +30,7 @@ import com.openminis.app.R
 import com.openminis.app.i18n.TranslationOutcome
 import com.openminis.app.i18n.TranslationPrefs
 import com.openminis.app.i18n.TranslationRunner
+import com.openminis.app.ui.theme.m3Icon
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import kotlin.math.ceil

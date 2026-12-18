@@ -46,7 +46,10 @@ internal suspend fun ChatViewModel.runGroupChat(provider: LLMProvider, closing: 
     val persistedUserId = agentHistorySnapshot().lastOrNull(::receiptUserRow)?.dbMessageId
         ?.takeIf { it == user?.sourceDbIds?.singleOrNull() }
     val receiptScope = ToolReceiptScope.userTurn(activeSessionId, persistedUserId)
-       val closingNow = closing || GroupChat.isCloseRequest(userText)
+    // [T-receipt-notice-removed] No request-level receipt nag (see
+    // ChatViewModelAgentLoopExt for the long form): duplicate-delivery
+    // protection lives at the tool gate and the per-result advisory.
+    val closingNow = closing || GroupChat.isCloseRequest(userText)
     val prior = if (closingNow) closeRecord() else groupTranscript()
     if (closingNow && prior.isEmpty()) {
         publishGroupNotice(context.getString(com.openminis.app.R.string.group_chat_nothing_to_close))
@@ -54,7 +57,7 @@ internal suspend fun ChatViewModel.runGroupChat(provider: LLMProvider, closing: 
         return
     }
     if (!closing && userText.isBlank()) return
-   
+
     val config = providerRepository.config.value
     val mainEntry = _activeEntryId.value?.let { id -> config.modelEntries.find { it.id == id } }
     val hostName = (mainEntry?.model?.displayName ?: currentModel?.displayName ?: "Host") +
@@ -236,7 +239,7 @@ internal suspend fun ChatViewModel.runGroupChat(provider: LLMProvider, closing: 
         if (!summary.isNullOrBlank()) {
             _messages.value.lastOrNull { it.speakerName == hostName }?.let { closed ->
                 groupChatClosedAfterId = stableGroupMessageId(closed)
-                groupChatPrefs().edit().putString(closedKey(), groupChatClosedAfterId).apply()
+                groupChatPrefs().set(closedKey(), groupChatClosedAfterId)
             }
             withContext(Dispatchers.Main) {
                 _promptQueue.update { emptyList() }
@@ -376,21 +379,21 @@ private fun ChatViewModel.groupTools(provider: LLMProvider) = AgentTools.makeAge
 private fun ChatViewModel.openingKey() = "opening:$groupChatPrefsId"
 
 private fun ChatViewModel.savedHostOpening(): String? =
-    groupChatPrefs().getString(openingKey(), null)?.trim()?.takeIf { it.isNotEmpty() }
+    groupChatPrefs().stringOrNull(openingKey())?.trim()?.takeIf { it.isNotEmpty() }
 
 private fun ChatViewModel.rememberHostOpening(text: String) {
-    groupChatPrefs().edit().putString(openingKey(), text).apply()
+    groupChatPrefs().set(openingKey(), text)
 }
 
 internal fun ChatViewModel.clearHostOpening() {
-    groupChatPrefs().edit().remove(openingKey()).apply()
+    groupChatPrefs().remove(openingKey())
 }
 
 private suspend fun ChatViewModel.speakMembers(
     members: List<GroupMember>,
     analyzing: String,
     receiptScope: ToolReceiptScope?,
-       receiptStage: Int,
+    receiptStage: Int,
     deferBubble: Boolean = false,
     allowPass: Boolean = false,
     bubbleIds: Map<String, String>? = null,
@@ -405,7 +408,7 @@ private suspend fun ChatViewModel.speakMembers(
                 speaker = member.name,
                 snapshot = member.snapshot,
                 provider = member.provider,
-                system = laneSystemWithRules(listOfNotNull(GroupChat.memberSystem(member.name)).joinToString("\n\n")),
+                system = laneSystemWithRules(GroupChat.memberSystem(member.name)),
                 receiptScope = member.entryId?.let { receiptScope?.lane("group-member", it)?.step("discussion", receiptStage) },
                 user = promptFor(member),
                 tools = groupTools(member.provider),
@@ -718,7 +721,7 @@ internal fun ChatViewModel.anchorGroupRound(): Boolean {
         ?.takeIf { it.isNotBlank() }
         ?: return false
     groupChatRoundStartId = anchor
-    groupChatPrefs().edit().putString(roundStartKey(), anchor).apply()
+    groupChatPrefs().set(roundStartKey(), anchor)
     clearHostOpening()
     groupChatAnchorPending = false
     return true

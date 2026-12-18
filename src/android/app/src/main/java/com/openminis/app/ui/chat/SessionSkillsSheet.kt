@@ -37,6 +37,8 @@ import com.openminis.app.ui.settings.SettingsSection
 import com.openminis.app.ui.settings.SkillRowItem
 import com.openminis.app.ui.components.MinisTextButton
 import com.openminis.app.ui.theme.m3Icon
+import com.openminis.app.ui.tokens.MinisType
+import com.openminis.app.ui.tokens.MinisTypography
 
 /**
  * Bottom sheet showing all skills with per-session enable/disable toggles.
@@ -125,7 +127,7 @@ fun SessionSkillsSheet(
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         fontWeight = FontWeight.Medium,
-                        letterSpacing = 0.5.sp,
+                        letterSpacing = MinisType().sectionLabelSpacing.sp,
                     )
                     Spacer(modifier = Modifier.weight(1f))
                     // Enable/Disable All operate on the FILTERED subset so a
@@ -141,7 +143,7 @@ fun SessionSkillsSheet(
                             horizontal = 8.dp, vertical = 0.dp,
                         ),
                     ) {
-                        Text(stringResource(R.string.session_skills_enable_all), fontSize = 12.sp)
+                        Text(stringResource(R.string.session_skills_enable_all), fontSize = MinisTypography.foot)
                     }
                     MinisTextButton(
                         onClick = {
@@ -154,7 +156,7 @@ fun SessionSkillsSheet(
                             horizontal = 8.dp, vertical = 0.dp,
                         ),
                     ) {
-                        Text(stringResource(R.string.session_skills_disable_all), fontSize = 12.sp)
+                        Text(stringResource(R.string.session_skills_disable_all), fontSize = MinisTypography.foot)
                     }
                 }
 
@@ -215,7 +217,7 @@ private fun EmptySkillsCard() {
                 m3Icon(Icons.Outlined.Description),
                 contentDescription = null,
                 modifier = Modifier.size(36.dp),
-                tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.3f),
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Text(
                 stringResource(R.string.session_skills_empty_title),
@@ -225,7 +227,7 @@ private fun EmptySkillsCard() {
             Text(
                 stringResource(R.string.session_skills_empty_subtitle),
                 style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
     }

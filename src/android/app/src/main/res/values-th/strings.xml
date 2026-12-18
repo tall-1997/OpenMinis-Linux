@@ -324,6 +324,18 @@
     <string name="token_usage_context_used">บริบทที่ใช้ไป</string>
     <string name="token_usage_context_window">ขนาดบริบท</string>
     <string name="token_usage_max_output">เอาต์พุตสูงสุด</string>
+    <string name="token_usage_section_breakdown">องค์ประกอบ</string>
+    <string name="token_usage_breakdown_hint">ประมาณการ ±10% — สิ่งที่คำขอถัดไปบรรจุ</string>
+    <string name="token_usage_block_system_tools">ระบบและเครื่องมือ</string>
+    <string name="token_usage_block_skills_mcps">สกิลและ MCP</string>
+    <string name="token_usage_block_memory">หน่วยความจำ</string>
+    <string name="token_usage_block_runtime_tail">บริบทต่อรอบ</string>
+    <string name="token_usage_block_goal_plan">เป้าหมายและแผน</string>
+    <string name="token_usage_block_tool_schemas">สคีมาเครื่องมือ</string>
+    <string name="token_usage_block_history">บทสนทนา</string>
+    <string name="token_usage_block_pending">ไฟล์แนบที่ยังไม่ส่ง</string>
+    <string name="token_usage_breakdown_estimated">ประมาณการ</string>
+    <string name="token_usage_breakdown_measured">วัดได้</string>
     <string name="token_usage_section_thinking">การคิด</string>
     <string name="token_usage_thinking_label">การคิด</string>
     <string name="token_usage_thinking_level">ระดับ</string>
@@ -603,6 +615,7 @@
     <string name="appearance_context_glow_subtitle">ขอบช่องพิมพ์ข้อความเรืองแสงหมุนรอบเมื่อบริบทใกล้ถึงขีดจำกัด</string>
     <string name="chat_usage_footer_tokens">↑ %1$s ↓ %2$s</string>
     <string name="chat_usage_footer_cache">แคช %1$d%%</string>
+    <string name="chat_usage_footer_speed">%1$d tok/s</string>
     <string name="appearance_section_grouping">การจัดกลุ่ม</string>
     <string name="appearance_auto_grouping">จัดกลุ่มอัตโนมัติ</string>
     <string name="appearance_auto_grouping_subtitle">จัดแชทใหม่เข้ากลุ่มที่ตรงกัน</string>
@@ -1049,6 +1062,13 @@
     <string name="model_group_detail_name">ชื่อ</string>
     <string name="model_group_detail_the_label_shown_in_the_model_picker_save">ป้ายกำกับที่แสดงในตัวเลือกโมเดล ระบบจะบันทึกอัตโนมัติเมื่อคุณแตะที่อื่น</string>
     <string name="model_group_detail_routing_strategy">กลยุทธ์การกำหนดเส้นทาง</string>
+    <string name="model_group_detail_more_strategies">กลยุทธ์เพิ่มเติม</string>
+    <string name="model_group_detail_fewer_strategies">ย่อกลยุทธ์</string>
+    <string name="model_connection_title">โมเดลและการเชื่อมต่อ</string>
+    <string name="model_connection_providers_count">%1$d ผู้ให้บริการ · %2$d โมเดล</string>
+    <string name="model_connection_groups_count">%1$d กลุ่ม</string>
+    <string name="model_connection_auto_groups">กลุ่มอัตโนมัติ</string>
+    <string name="model_connection_not_set">ยังไม่ตั้งค่า</string>
     <string name="model_group_detail_routing_quota_window_footer">สมาชิกหลักให้บริการจนโควตาหน้าต่างหมด แล้วสมาชิกถัดไปรับช่วงจนกว่าจะรีเซ็ต</string>
     <string name="model_group_detail_routing_round_robin_footer">วนสมาชิกทีละหนึ่งคำขอตามลำดับ</string>
     <string name="model_group_detail_routing_smart_footer">คำขอเบาไปที่สมาชิกสุดท้าย (ประหยัด) ส่วนคำขอยาวหรือซับซ้อนไปที่สมาชิกแรก (แรง)</string>
@@ -2141,6 +2161,9 @@
     <string name="cot_translate_settings_language">ภาษาเป้าหมาย</string>
     <string name="cot_translate_privacy_notice">กระบวนการคิดแบบขยายจะถูกส่งไปยังบริการแปลที่เลือก ซึ่งอาจมีโค้ดส่วนตัวหรือรายละเอียดบทสนทนา</string>
     <string name="cot_translate_anonymous_notice">Bing และ Google ไม่ต้องเข้าสู่ระบบหรือคีย์ API ปลายทางแบบไม่ระบุตัวตนอาจปฏิเสธหรือจำกัดคำขอ</string>
+    <string name="cot_translate_retry">ลองใหม่</string>
+    <string name="cot_translate_privacy_accept">เปิดใช้</string>
+    <string name="cot_translate_privacy_decline">ยกเลิก</string>
     <string name="git_panel_staged">สเตจแล้ว</string>
     <string name="git_panel_changes_section">การเปลี่ยนแปลง</string>
     <string name="git_panel_stats_files">ไฟล์ที่เปลี่ยนแปลง %1$d รายการ</string>
@@ -2545,7 +2568,6 @@
     <string name="config_affects_later">สิ่งนี้อาจมีผลกับการเรียกเครื่องมือครั้งต่อ ๆ ไป</string>
     <string name="config_reversible">ย้อนกลับได้ แต่ควรแวะดูสักหน่อย</string>
     <!-- backfill: strings_chat.xml -->
-    <string name="crash_recovery_snackbar">การสร้างครั้งล่าสุดถูกขัดจังหวะ (โมเดล %1$s เริ่มเมื่อ %2$s) — เนื้อหาที่สร้างก่อนการขัดจังหวะถูกเก็บไว้ในบทสนทนา</string>
     <!-- backfill: strings.xml -->
     <string name="db_quarantine_body">ฐานข้อมูลในเครื่องตรวจความสมบูรณ์ตอนเริ่มระบบไม่ผ่านเมื่อ %1$s และเปิดอย่างปลอดภัยไม่ได้ แชทและการตั้งค่าของคุณไม่ได้ถูกลบ: ไฟล์ที่เสียหายถูกย้ายออกไป และแอปเริ่มทำงานด้วยฐานข้อมูลใหม่ว่าง ๆ</string>
     <string name="db_quarantine_copy_at">สำเนาที่เสียหายเก็บไว้ที่:\n%1$s</string>
@@ -3066,6 +3088,7 @@
     <string name="quota_unsupported_no_api">ผู้ให้บริการนี้ไม่มีการสอบถามยอดคงเหลือหรือโควตา</string>
     <string name="quota_unsupported_passive">ผู้ให้บริการนี้รายงานโควตาพร้อมคำตอบเท่านั้น ยังไม่รองรับการแสดงผล</string>
     <string name="quota_unsupported_probe_failed">endpoint นี้ไม่ตอบการสอบถามยอดคงเหลือ Minis จะตรวจพรุ่งนี้ หรือแตะรีเฟรชเพื่อตรวจเดี๋ยวนี้</string>
+    <string name="quota_unsupported_insecure">การตรวจสอบยอดคงเหลือปิดใช้งานสำหรับปลายทางนี้เพราะใช้ http ที่ไม่เข้ารหัส แชทยังใช้งานได้</string>
     <string name="quota_unsupported_type">ยังไม่รองรับการสอบถามยอดคงเหลือของผู้ให้บริการนี้</string>
     <string name="quota_unsupported_unknown_endpoint">การสอบถามยอดคงเหลือใช้ไม่ได้กับ endpoint นี้</string>
     <string name="quota_updated">อัปเดตแล้ว</string>
@@ -3359,8 +3382,6 @@
  <string name="perm_full_access_confirm">เปิดใช้</string>
  <string name="perm_guarded_risk_reason">ยืนยันคำสั่งที่มีความเสี่ยง</string>
  <string name="perm_guarded_risk_message">โหมดอัตโนมัติเห็นว่าคำสั่งนี้มีความเสี่ยง ยืนยันหนึ่งครั้งเพื่อรัน</string>
-    <string name="model_connection_title">โมเดลและการเชื่อมต่อ</string>
-    <string name="quota_unsupported_insecure">การตรวจสอบยอดคงเหลือปิดใช้งานสำหรับปลายทางนี้เพราะใช้ http ที่ไม่เข้ารหัส แชทยังใช้งานได้</string>
  <!-- Sub-agent phase & tool labels -->
  <string name="subagent_phase_thinking">กำลังคิด…</string>
  <string name="subagent_phase_calling">กำลังเรียกใช้เครื่องมือ…</string>
@@ -3376,18 +3397,48 @@
  <string name="subagent_tool_browser">เบราว์เซอร์</string>
  <string name="subagent_tool_memory">หน่วยความจำ</string>
  <string name="subagent_tool_spawn">เอเจนต์ย่อย</string>
- <!-- [T-tool-detail-i18n] -->
- <string name="tool_detail_title">Minis Computer</string>
- <string name="tool_detail_open_full_output">เปิดผลลัพธ์ทั้งหมด</string>
- <string name="tool_detail_open_in_terminal">เปิดในเทอร์มินัล</string>
- <string name="tool_detail_open_in_session_browser">เปิดในเบราว์เซอร์ของเซสชัน</string>
- <!-- [T-a11y-cd-labels] -->
- <string name="cd_browser_screenshot">ภาพหน้าจอเบราว์เซอร์</string>
- <string name="cd_withdraw_queued_message">ถอนข้อความที่รอส่ง</string>
- <string name="cd_image_attachment">ไฟล์แนบรูปภาพ</string>
- <string name="cd_play_video">เล่นวิดีโอ</string>
- <string name="cd_copy_code">คัดลอกโค้ด</string>
- <string name="chat_usage_footer_reasoning">โทเค็นการคิด %1$d รายการ (ไม่ได้ส่งเนื้อหา)</string>
-    <string name="mcp_lemon_panel">แผงแคตตาล็อกเครื่องมือ</string>
-    <string name="mcp_lemon_panel_sub">เครื่องมืออุปกรณ์ %1$d รายการ (ระบบ ไฟล์ แอป เครือข่าย เคอร์เนล ดีบัก) ทำงานผ่านเซิร์ฟเวอร์และประตูความปลอดภัยนี้</string>
+<!-- Tool detail sheet labels -->
+<!-- [T-tool-detail-i18n] -->
+<!-- [T-a11y-cd-labels] -->
+<string name="tool_detail_title">Minis Computer</string>
+<string name="tool_detail_open_full_output">เปิดผลลัพธ์ทั้งหมด</string>
+<string name="tool_detail_open_in_terminal">เปิดในเทอร์มินัล</string>
+<string name="tool_detail_open_in_session_browser">เปิดในเบราว์เซอร์ของเซสชัน</string>
+<string name="chat_menu_session_resources">ทรัพยากรเซสชัน</string>
+<string name="session_res_title">ทรัพยากรเซสชัน</string>
+<string name="session_res_subtitle">ใช้กับเซสชันนี้เท่านั้น</string>
+<string name="session_res_skills">ทักษะ</string>
+<string name="session_res_skills_sub">ชุดทักษะที่ใช้ได้ในเซสชันนี้</string>
+<string name="session_res_mcp">MCP</string>
+<string name="session_res_mcp_sub">เซิร์ฟเวอร์และเครื่องมือ MCP ที่เชื่อมต่อ</string>
+<string name="session_res_memory">ความจำ</string>
+<string name="session_res_memory_sub">บันทึกไดอารี่และการเรียกคืนในเซสชันนี้</string>
+<string name="session_res_tokens">การใช้โทเคน</string>
+<string name="session_res_tokens_sub">อินพุต/เอาต์พุตและแคชของเซสชันนี้</string>
+<string name="session_res_lemon">แผงเครื่องมือ Lemon</string>
+<string name="session_res_lemon_sub">เครื่องมืออุปกรณ์ 363 รายการ · แผง</string>
+<string name="session_res_experimental">ทดลอง</string>
+<string name="session_res_perm_title">โหมดสิทธิ์: %1$s</string>
+<string name="session_res_perm_ask">ถามทุกครั้ง</string>
+<string name="session_res_perm_auto">เข้าถึงบางส่วน</string>
+<string name="session_res_perm_full">เข้าถึงเต็มที่</string>
+<string name="session_res_perm_hint">แตะเพื่อสลับ: ถาม → บางส่วน → เต็มที่</string>
+<string name="session_res_cache_title">แคชขั้นสูง</string>
+<string name="session_res_cache_sub">Anthropic เท่านั้น แคชตามคำนำหน้าบทสนทนา</string>
+<string name="session_res_fast_title">โหมดเร็ว</string>
+<string name="session_res_fast_sub">เฉพาะผู้ให้บริการที่รองรับ priority processing (OpenAI / xAI)</string>
+<string name="session_res_compact_title">บีบอัดอัตโนมัติ</string>
+<string name="session_res_compact_sub">พับข้อความเก่าเมื่อบริบทใกล้ขีดจำกัด</string>
+<string name="session_res_close">ปิด</string>
+<string name="mcp_lemon_panel">แผงแคตตาล็อกเครื่องมือ</string>
+<string name="mcp_lemon_panel_sub">เครื่องมืออุปกรณ์ %1$d รายการ (ระบบ ไฟล์ แอป เครือข่าย เคอร์เนล ดีบัก) ทำงานผ่านเซิร์ฟเวอร์และประตูความปลอดภัยนี้</string>
+<string name="slash_thinking_unsupported_detail">โมเดลนี้ไม่มีระดับการคิด /thinking จึงไม่มีผล</string>
+<string name="slash_unknown_command">ไม่รู้จักคำสั่ง: %1$s (ดูคำสั่งที่ใช้ได้ในแผง /)</string>
+<string name="cd_browser_screenshot">ภาพหน้าจอเบราว์เซอร์</string>
+<string name="cd_withdraw_queued_message">ถอนข้อความที่รอส่ง</string>
+<string name="cd_image_attachment">ไฟล์แนบรูปภาพ</string>
+<string name="cd_play_video">เล่นวิดีโอ</string>
+<string name="cd_copy_code">คัดลอกโค้ด</string>
+<string name="chat_usage_footer_reasoning">โทเค็นการคิด %1$d รายการ (ไม่ได้ส่งเนื้อหา)</string>
+    <string name="crash_recovery_snackbar">การสร้างครั้งล่าสุดถูกขัดจังหวะ (โมเดล %1$s เริ่มเมื่อ %2$s) — เนื้อหาที่สร้างก่อนการขัดจังหวะถูกเก็บไว้ในบทสนทนา</string>
 </resources>

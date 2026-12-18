@@ -46,6 +46,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.openminis.app.ui.tokens.MinisShape
 import com.openminis.app.R
 import com.openminis.app.ui.theme.ChatColors
 import com.openminis.app.ui.theme.m3Icon
@@ -57,6 +58,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import com.openminis.app.ui.theme.decorRotationAngle
+import com.openminis.app.ui.tokens.MinisTypography
 
 
 /*
@@ -238,7 +240,7 @@ internal fun InlineMiniWaveform(levels: List<Float>) {
                 modifier = Modifier
                     .width(3.dp)
                     .height((5 + animated * 21).dp.coerceAtMost(26.dp))
-                    .background(Color.Black.copy(alpha = 0.85f), RoundedCornerShape(50)),
+                    .background(Color.Black.copy(alpha = 0.85f), CircleShape),
             )
         }
     }
@@ -396,7 +398,7 @@ internal fun VoiceEngineUnavailableNotice(
 
             Text(
                 text = stringResource(R.string.voice_panel_no_engine_title),
-                style = TextStyle(fontSize = 14.sp, fontWeight = FontWeight.SemiBold),
+                style = TextStyle(fontSize = MinisTypography.bodyLg, fontWeight = FontWeight.SemiBold),
                 color = MaterialTheme.colorScheme.onSurface,
                 textAlign = TextAlign.Center,
                 modifier = Modifier
@@ -409,7 +411,7 @@ internal fun VoiceEngineUnavailableNotice(
 
         Text(
             text = stringResource(R.string.voice_panel_no_engine_body),
-            style = TextStyle(fontSize = 12.sp),
+            style = TextStyle(fontSize = MinisTypography.foot),
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp),
@@ -461,9 +463,9 @@ internal fun VoiceEngineUnavailableNotice(
 internal fun NoticeActionButton(label: String, onClick: () -> Unit) {
     Box(
         modifier = Modifier
-            .background(ChatColors.inputIconBg, RoundedCornerShape(14.dp))
-            .border(0.5.dp, ChatColors.inputIconBorder, RoundedCornerShape(14.dp))
-            .clip(RoundedCornerShape(14.dp))
+            .background(ChatColors.inputIconBg, MinisShape.tile)
+            .border(0.5.dp, ChatColors.inputIconBorder, MinisShape.tile)
+            .clip(MinisShape.tile)
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
@@ -473,7 +475,7 @@ internal fun NoticeActionButton(label: String, onClick: () -> Unit) {
     ) {
         Text(
             text = label,
-            style = TextStyle(fontSize = 12.sp),
+            style = TextStyle(fontSize = MinisTypography.foot),
             color = MaterialTheme.colorScheme.onSurface,
         )
     }

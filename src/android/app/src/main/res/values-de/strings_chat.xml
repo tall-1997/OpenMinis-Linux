@@ -12,7 +12,6 @@
     <string name="approval_action_allow_all_session">Für diese Sitzung immer erlauben (aktuelles Ziel)</string>
 
     <!-- Crash recovery (ChatScreen) -->
-    <string name="crash_recovery_snackbar">Die letzte Generierung wurde unterbrochen (Modell %1$s, gestartet um %2$s) — vor der Unterbrechung erzeugte Inhalte bleiben in der Unterhaltung erhalten</string>
 
     <!-- Attachment pick truncation (ChatScreen) -->
     <string name="attachment_pick_truncated_items">Nur die ersten %1$d Elemente wurden angehängt.</string>
@@ -44,9 +43,11 @@
     <!-- ToolCallPill long-press menu -->
     <string name="tool_longpress_retry">Erneut versuchen</string>
     <string name="tool_longpress_open_in_terminal">Im Terminal öffnen</string>
- <!-- [T-tool-detail-i18n] -->
- <string name="tool_detail_title">Minis Computer</string>
- <string name="tool_detail_open_full_output">Vollständige Ausgabe öffnen</string>
- <string name="tool_detail_open_in_terminal">Im Terminal öffnen</string>
- <string name="tool_detail_open_in_session_browser">Im Sitzungsbrowser öffnen</string>
+<!-- Tool detail sheet labels -->
+<!-- [T-tool-detail-i18n] -->
+<string name="tool_detail_title">Minis Computer</string>
+<string name="tool_detail_open_full_output">Vollständige Ausgabe öffnen</string>
+<string name="tool_detail_open_in_terminal">Im Terminal öffnen</string>
+<string name="tool_detail_open_in_session_browser">Im Sitzungsbrowser öffnen</string>
+    <string name="crash_recovery_snackbar">Die letzte Generierung wurde unterbrochen (Modell %1$s, gestartet um %2$s) — vor der Unterbrechung erzeugte Inhalte bleiben in der Unterhaltung erhalten</string>
 </resources>

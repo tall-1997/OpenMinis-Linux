@@ -42,6 +42,7 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import com.openminis.app.ui.theme.m3Icon
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import androidx.compose.ui.Alignment
@@ -52,7 +53,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.openminis.app.data.model.ModelGroup
 import com.openminis.app.data.repository.ProviderRepository
-import com.openminis.app.ui.theme.m3Icon
+import com.openminis.app.ui.tokens.MinisTypography
 
 /**
  * Onboarding step 2: pick 1-3 models from configured providers
@@ -192,7 +193,7 @@ fun OnboardingModelSelectionScreen(
                                         Text(
                                             "${selectionIndex + 1}",
                                             color = MaterialTheme.colorScheme.onPrimary,
-                                            fontSize = 12.sp,
+                                            fontSize = MinisTypography.foot,
                                             fontWeight = FontWeight.SemiBold,
                                         )
                                     }

@@ -137,8 +137,10 @@
     <string name="mic_permission_cancel">Cancel</string>
 
     <!-- T50: Background & notifications -->
+    <string name="settings_section_runtime">Runtime &amp; diagnostics</string>
     <string name="bg_section_header">Background &amp; notifications</string>
-    <string name="bg_section_subtitle">Battery optimisation and OEM autostart</string>
+    <string name="bg_section_subtitle">Task notifications and the floating status overlay</string>
+    <string name="bg_keepalive_moved_footer">Battery optimisation and OEM autostart live on the Permissions page, together with the other system grants.</string>
     <string name="bg_section_footer">Long-running Agent tasks need permission to keep the CPU awake while the screen is off. Without these settings, the system may pause inference after a few minutes in the background.</string>
     <string name="bg_service_channel_name">Agent Status</string>
     <string name="bg_service_channel_description">Shows status of running Agent sessions.</string>
@@ -208,6 +210,7 @@
     <string name="settings_token_usage_subtitle">Track API usage across providers</string>
     <string name="settings_section_appearance">Appearance</string>
     <string name="settings_appearance_subtitle">Theme, font size, and display</string>
+    <string name="settings_section_agent_behavior">Behaviour &amp; extensions</string>
     <string name="settings_section_agent_runtime">Agent Runtime</string>
     <string name="settings_skills">Skills</string>
     <string name="settings_skills_subtitle">Manage Minis Ultra Agent skills and instructions</string>
@@ -322,6 +325,8 @@
     <string name="mcp_add">Add MCP Server</string>
     <string name="mcp_edit">Edit MCP Server</string>
     <string name="mcp_section_servers">Servers</string>
+    <string name="mcp_disk_unreadable_title">Configuration unreadable</string>
+    <string name="mcp_disk_unreadable_body">servers.json could not be read, so no servers are listed. Changes are rejected until the file is fixed — saving now would overwrite it with an empty list and delete every MCP server. Check /var/minis/mcp-servers/servers.json, or delete it to start fresh.</string>
     <string name="mcp_section_footer">MCP servers let the Agent call external tools via minis-mcp-cli. Configs are stored in /var/minis/mcp-servers/servers.json (Claude Desktop compatible). Presets start off — flip a switch to add one.</string>
     <string name="mcp_manage">Manage</string>
     <string name="mcp_tools_refresh">Refresh tools</string>
@@ -332,6 +337,7 @@
     <string name="mcp_transport_stdio">STDIO</string>
     <string name="mcp_tab_form">Form</string>
     <string name="mcp_tab_import">Import JSON</string>
+    <string name="mcp_form_advanced_section">Advanced options</string>
     <string name="mcp_form_name">Name</string>
     <string name="mcp_form_name_placeholder">e.g. notion</string>
     <string name="mcp_form_note">Note (shown to the Agent)</string>
@@ -531,6 +537,7 @@
     <string name="settings_env_vars_subtitle">Variables injected into the sandbox</string>
     <string name="settings_section_storage">Storage</string>
     <string name="settings_storage_subtitle">Manage Ubuntu Linux rootfs and browse files</string>
+    <string name="settings_section_system">System &amp; network</string>
     <string name="settings_section_permissions">Permissions</string>
     <string name="settings_permissions_subtitle">System privileges and per-tool access: accessibility, Shizuku, host su, privacy level. Agent permission for each tool is set on this page.</string>
     <!-- [#31] Four-tier session tool gate (cycle order ASK → SAFE_AUTO → YOLO → OFF). -->
@@ -602,6 +609,18 @@
     <string name="token_usage_context_window">Context Window</string>
     <string name="token_usage_context_percent">Context Used</string>
     <string name="token_usage_max_output">Max Output</string>
+    <string name="token_usage_section_breakdown">Composition</string>
+    <string name="token_usage_breakdown_hint">Estimated ±10% — what the next request carries</string>
+    <string name="token_usage_block_system_tools">System &amp; tools</string>
+    <string name="token_usage_block_skills_mcps">Skills &amp; MCP</string>
+    <string name="token_usage_block_memory">Memory</string>
+    <string name="token_usage_block_runtime_tail">Per-turn context</string>
+    <string name="token_usage_block_goal_plan">Goal &amp; plan</string>
+    <string name="token_usage_block_tool_schemas">Tool schemas</string>
+    <string name="token_usage_block_history">Conversation</string>
+    <string name="token_usage_block_pending">Unsent attachments</string>
+    <string name="token_usage_breakdown_estimated">Estimated</string>
+    <string name="token_usage_breakdown_measured">Measured</string>
     <string name="token_usage_section_thinking">Thinking</string>
     <string name="token_usage_thinking_label">Thinking</string>
     <string name="token_usage_thinking_level">Level</string>
@@ -918,6 +937,7 @@
     <string name="appearance_context_glow_subtitle">A rotating glow traces the composer edge as context approaches the limit</string>
     <string name="chat_usage_footer_tokens">↑ %1$s ↓ %2$s</string>
     <string name="chat_usage_footer_cache">cache %1$d%%</string>
+    <string name="chat_usage_footer_speed">%1$d tok/s</string>
     <string name="appearance_section_grouping">Grouping</string>
     <string name="appearance_auto_grouping">Auto-Grouping</string>
     <string name="appearance_auto_grouping_subtitle">File new chats into a matching group</string>
@@ -1476,6 +1496,13 @@
     <string name="model_group_detail_name">Name</string>
     <string name="model_group_detail_the_label_shown_in_the_model_picker_save">The label shown in the model picker. Saved automatically when you tap elsewhere.</string>
     <string name="model_group_detail_routing_strategy">Routing Strategy</string>
+    <string name="model_connection_title">Model &amp; Connection</string>
+    <string name="model_connection_providers_count">%1$d providers · %2$d models</string>
+    <string name="model_connection_groups_count">%1$d groups</string>
+    <string name="model_connection_auto_groups">Auto groups</string>
+    <string name="model_connection_not_set">Not set</string>
+    <string name="model_group_detail_more_strategies">More strategies</string>
+    <string name="model_group_detail_fewer_strategies">Fewer strategies</string>
     <string name="model_group_detail_routing_quota_window_footer">Primary member serves until the window quota runs out, then the next member takes over until it resets.</string>
     <string name="model_group_detail_routing_round_robin_footer">Rotates through members one call at a time, in order.</string>
     <string name="model_group_detail_routing_smart_footer">Light requests go to the last (budget) member; long or complex requests go to the first (strong) member.</string>
@@ -1672,6 +1699,7 @@
     </plurals>
     <string name="chat_menu_section_quick">Quick</string>
     <string name="chat_menu_section_session">Session</string>
+    <string name="chat_menu_session_resources">Session resources</string>
     <string name="chat_menu_section_tools">Tools</string>
     <string name="chat_menu_section_settings">Settings</string>
     <string name="chat_menu_open_terminal">Open Terminal</string>
@@ -1796,6 +1824,8 @@
     <string name="settings_shared_folders">Shared Folders</string>
     <string name="settings_shared_folders_subtitle">Browse /var/minis shared, skills, and memory</string>
     <string name="shared_folders_title">Shared Folders</string>
+    <string name="shared_folders_empty">No shared folders yet</string>
+    <string name="shared_folders_empty_desc">Directories created in the sandbox appear here.</string>
     <string name="shared_folders_info_banner">These directories are visible inside the Linux sandbox. Skills and Memory are maintained by Minis Ultra Agent tools — do not edit manually.</string>
     <string name="shared_folder_name_shared">Shared</string>
     <string name="shared_folder_name_skills">Skills</string>
@@ -2056,6 +2086,33 @@
     <string name="slash_memory_writes_off">Writes off — tap to toggle</string>
     <string name="slash_thinking_subtitle">Thinking %1$s — tap to toggle</string>
     <string name="slash_thinking_unsupported">Not supported by current model</string>
+    <string name="slash_thinking_unsupported_detail">This model has no thinking levels; /thinking has no effect</string>
+    <string name="slash_unknown_command">Unknown command: %1$s (see the / panel for available commands)</string>
+    <string name="session_res_title">Session resources</string>
+    <string name="session_res_subtitle">Applies to this session only</string>
+    <string name="session_res_skills">Skills</string>
+    <string name="session_res_skills_sub">Skill packs available to this session</string>
+    <string name="session_res_mcp">MCP</string>
+    <string name="session_res_mcp_sub">Connected MCP servers and tools</string>
+    <string name="session_res_memory">Memory</string>
+    <string name="session_res_memory_sub">Diaries written and recalls used in this session</string>
+    <string name="session_res_tokens">Token usage</string>
+    <string name="session_res_tokens_sub">Input / output and cache hits for this session</string>
+    <string name="session_res_lemon">Lemon tool panel</string>
+    <string name="session_res_lemon_sub">363 on-device tools · panel</string>
+    <string name="session_res_experimental">Experimental</string>
+    <string name="session_res_perm_title">Permission mode: %1$s</string>
+    <string name="session_res_perm_ask">Ask each time</string>
+    <string name="session_res_perm_auto">Partial access</string>
+    <string name="session_res_perm_full">Full access</string>
+    <string name="session_res_perm_hint">Tap to cycle: ask → partial → full</string>
+    <string name="session_res_cache_title">Enhanced cache</string>
+    <string name="session_res_cache_sub">Anthropic only; caches on the conversation prefix</string>
+    <string name="session_res_fast_title">Fast mode</string>
+    <string name="session_res_fast_sub">Providers with priority processing only (OpenAI / xAI)</string>
+    <string name="session_res_compact_title">Auto-compact</string>
+    <string name="session_res_compact_sub">Fold early messages when context nears the limit</string>
+    <string name="session_res_close">Close</string>
     <string name="slash_clear_subtitle">Clear all messages in this session</string>
     <string name="thinking_level_off">Off</string>
     <string name="thinking_level_low">Low</string>
@@ -3127,7 +3184,6 @@
  <string name="perm_full_access_confirm">Enable</string>
  <string name="perm_guarded_risk_reason">Confirm this risky command</string>
  <string name="perm_guarded_risk_message">Autonomous mode rated this command as risky. Approve once to let it run.</string>
-    <string name="model_connection_title">Model &amp; Connection</string>
  <!-- Sub-agent phase & tool labels -->
  <string name="subagent_phase_thinking">Thinking…</string>
  <string name="subagent_phase_calling">Calling tool…</string>
@@ -3143,11 +3199,11 @@
  <string name="subagent_tool_browser">Browser</string>
  <string name="subagent_tool_memory">Memory</string>
  <string name="subagent_tool_spawn">Sub-agent</string>
- <!-- [T-a11y-cd-labels] -->
- <string name="cd_browser_screenshot">Browser screenshot</string>
- <string name="cd_withdraw_queued_message">Withdraw queued message</string>
- <string name="cd_image_attachment">Image attachment</string>
- <string name="cd_play_video">Play video</string>
- <string name="cd_copy_code">Copy code</string>
- <string name="chat_usage_footer_reasoning">Thinking %1$d tokens (body not returned)</string>
+<!-- [T-a11y-cd-labels] -->
+<string name="cd_browser_screenshot">Browser screenshot</string>
+<string name="cd_withdraw_queued_message">Withdraw queued message</string>
+<string name="cd_image_attachment">Image attachment</string>
+<string name="cd_play_video">Play video</string>
+<string name="cd_copy_code">Copy code</string>
+<string name="chat_usage_footer_reasoning">Thinking %1$d tokens (body not returned)</string>
 </resources>

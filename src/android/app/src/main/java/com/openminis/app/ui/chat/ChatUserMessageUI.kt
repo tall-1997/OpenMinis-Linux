@@ -36,7 +36,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.InsertDriveFile
 import androidx.compose.material.icons.filled.Close
@@ -84,6 +83,8 @@ import coil.request.ImageRequest
 import com.openminis.app.ui.DisplayBitmapLimits.limitDisplaySize
 import com.openminis.app.ui.theme.ChatColors
 import com.openminis.app.ui.theme.m3Icon
+import com.openminis.app.ui.tokens.MinisShape
+import com.openminis.app.ui.tokens.MinisTypography
 
 // ─── User Message (right-aligned, iOS: tertiarySystemFill bubble, 18dp radius) ─
 
@@ -190,7 +191,7 @@ internal fun UserMessageBubble(
                     ) {
                         val textColor = if (isQueued) secondaryTextColor else MaterialTheme.colorScheme.onSurface
                         val bubbleBg = if (isQueued) Color.Transparent else userBubbleColor
-                        val shape = RoundedCornerShape(18.dp)
+                        val shape = MinisShape.large
                         val dashedStroke = if (isQueued) {
                             Modifier.drawBehind {
                                 val stroke = androidx.compose.ui.graphics.drawscope.Stroke(
@@ -245,7 +246,12 @@ internal fun UserMessageBubble(
                                         com.openminis.app.agent.DisplayRegex.Scope.USER,
                                     ),
                                     color = textColor,
-                                    style = MaterialTheme.typography.bodyMedium.copy(fontSize = 16.5.sp),
+                                    style = MaterialTheme.typography.bodyMedium.copy(
+                                        fontSize = MinisTypography.type.bodyInput.sp,
+                                        lineHeight = MinisTypography.type.lineHeight(
+                                            MinisTypography.type.bodyInput
+                                        ).sp,
+                                    ),
                                     modifier = bubbleModifier
                                         .background(bubbleBg, shape)
                                         .clip(shape)
@@ -267,7 +273,7 @@ internal fun UserMessageBubble(
                             ) {
                                 Icon(
                                     imageVector = m3Icon(Icons.Filled.Cancel),
-                                    contentDescription = stringResource(R.string.cd_withdraw_queued_message),
+                                    contentDescription = "Withdraw queued message",
                                     tint = Color(0xFFFF3B30),
                                     modifier = Modifier.size(24.dp),
                                 )
@@ -285,7 +291,7 @@ internal fun UserMessageBubble(
                             ) {
                                 Icon(
                                     imageVector = m3Icon(Icons.Filled.Edit),
-                                    contentDescription = stringResource(R.string.chat_queued_edit_title),
+                                    contentDescription = "Edit queued message",
                                     tint = ChatColors.secondaryText,
                                     modifier = Modifier.size(24.dp),
                                 )
@@ -480,13 +486,13 @@ internal fun UserAttachmentList(
                     .data(uri)
                     .limitDisplaySize()
                     .build(),
-                contentDescription = stringResource(R.string.cd_image_attachment),
+                contentDescription = "Image attachment",
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
                     .size(tileSize)
-                    .clip(RoundedCornerShape(8.dp))
+                    .clip(MinisShape.small)
                     .background(ChatColors.secondaryBg)
-                    .border(0.5.dp, ChatColors.thumbnailBorder, RoundedCornerShape(8.dp))
+                    .border(0.5.dp, ChatColors.thumbnailBorder, MinisShape.small)
                     .clickable { previewImageIndex = idx },
             )
         }
@@ -537,7 +543,7 @@ private fun FileAttachmentTile(
         verticalArrangement = Arrangement.Center,
         modifier = Modifier
             .size(tileSize)
-            .clip(RoundedCornerShape(8.dp))
+            .clip(MinisShape.small)
             .background(ChatColors.secondaryBg)
             .clickable(onClick = onClick)
             .padding(horizontal = 4.dp, vertical = 6.dp),
@@ -553,8 +559,8 @@ private fun FileAttachmentTile(
         Spacer(modifier = Modifier.height(2.dp))
         Text(
             text = fileName,
-            fontSize = 9.sp,
-            lineHeight = 11.sp,
+            fontSize = MinisTypography.cap2,
+            lineHeight = MinisTypography.lineBadge,
             color = ChatColors.primaryText,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
@@ -624,8 +630,8 @@ private fun ImageGalleryDialog(
                     .padding(8.dp),
             ) {
                 Icon(
-                    com.openminis.app.ui.theme.m3Icon(androidx.compose.material.icons.Icons.Default.Close),
-                    contentDescription = stringResource(R.string.common_close),
+                    m3Icon(androidx.compose.material.icons.Icons.Default.Close),
+                    contentDescription = "Close",
                     tint = Color.White,
                 )
             }
@@ -633,11 +639,11 @@ private fun ImageGalleryDialog(
                 Text(
                     text = "${pagerState.currentPage + 1} / ${uris.size}",
                     color = Color.White,
-                    fontSize = 12.sp,
+                    fontSize = MinisTypography.foot,
                     modifier = Modifier
                         .align(Alignment.TopCenter)
                         .padding(top = 16.dp)
-                        .background(Color.Black.copy(alpha = 0.5f), RoundedCornerShape(10.dp))
+                        .background(Color.Black.copy(alpha = 0.5f), MinisShape.field)
                         .padding(horizontal = 10.dp, vertical = 4.dp),
                 )
             }

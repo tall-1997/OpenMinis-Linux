@@ -324,6 +324,18 @@
     <string name="token_usage_context_used">Nagamit na Konteksto</string>
     <string name="token_usage_context_window">Bintana ng context</string>
     <string name="token_usage_max_output">Max na Output</string>
+    <string name="token_usage_section_breakdown">Komposisyon</string>
+    <string name="token_usage_breakdown_hint">Tantya ±10% — ang dala ng susunod na kahilingan</string>
+    <string name="token_usage_block_system_tools">System at mga tool</string>
+    <string name="token_usage_block_skills_mcps">Mga skill at MCP</string>
+    <string name="token_usage_block_memory">Memorya</string>
+    <string name="token_usage_block_runtime_tail">Konteksto kada turno</string>
+    <string name="token_usage_block_goal_plan">Layunin at plano</string>
+    <string name="token_usage_block_tool_schemas">Mga schema ng tool</string>
+    <string name="token_usage_block_history">Pag-uusap</string>
+    <string name="token_usage_block_pending">Mga hindi pa naipadalang attachment</string>
+    <string name="token_usage_breakdown_estimated">Tantya</string>
+    <string name="token_usage_breakdown_measured">Sinukat</string>
     <string name="token_usage_section_thinking">Pag-iisip</string>
     <string name="token_usage_thinking_label">Pag-iisip</string>
     <string name="token_usage_thinking_level">Antas</string>
@@ -603,6 +615,7 @@
     <string name="appearance_context_glow_subtitle">Umiikot na glow sa gilid ng input box kapag lumalapit sa limit ang context</string>
     <string name="chat_usage_footer_tokens">↑ %1$s ↓ %2$s</string>
     <string name="chat_usage_footer_cache">cache %1$d%%</string>
+    <string name="chat_usage_footer_speed">%1$d tok/s</string>
     <string name="appearance_section_grouping">Pag-grupo</string>
     <string name="appearance_auto_grouping">Awtomatikong Pag-grupo</string>
     <string name="appearance_auto_grouping_subtitle">Ilagay ang bagong chat sa tugmang group</string>
@@ -1049,6 +1062,13 @@
     <string name="model_group_detail_name">Pangalan</string>
     <string name="model_group_detail_the_label_shown_in_the_model_picker_save">Ang label na ipinapakita sa model picker. Awtomatikong nase-save kapag nag-tap ka sa ibang bahagi.</string>
     <string name="model_group_detail_routing_strategy">Estratehiya sa Pagruruta</string>
+    <string name="model_group_detail_more_strategies">Higit pang estratehiya</string>
+    <string name="model_group_detail_fewer_strategies">Mas kaunting estratehiya</string>
+    <string name="model_connection_title">Model at Koneksyon</string>
+    <string name="model_connection_providers_count">%1$d provider · %2$d modelo</string>
+    <string name="model_connection_groups_count">%1$d grupo</string>
+    <string name="model_connection_auto_groups">Mga awtomatikong grupo</string>
+    <string name="model_connection_not_set">Hindi nakatakda</string>
     <string name="model_group_detail_routing_quota_window_footer">Nagseserbisyo ang pangunahing miyembro hanggang maubos ang quota ng window, pagkatapos ay papalit ang susunod na miyembro hanggang mag-reset.</string>
     <string name="model_group_detail_routing_round_robin_footer">Iikot sa mga miyembro nang paisa-isang tawag, ayon sa pagkakasunod-sunod.</string>
     <string name="model_group_detail_routing_smart_footer">Ang magagaan na kahilingan ay sa huling (murang) miyembro; ang mahahaba o kumplikado ay sa unang (malakas) na miyembro.</string>
@@ -2141,6 +2161,9 @@
     <string name="cot_translate_settings_language">Target na wika</string>
     <string name="cot_translate_privacy_notice">Ang pinalawak na pangangatwiran ay ipinapadala sa napiling serbisyo ng pagsasalin. Maaari itong maglaman ng pribadong code o mga detalye ng pag-uusap.</string>
     <string name="cot_translate_anonymous_notice">Hindi kailangan ng Bing at Google ng pag-login o API key. Maaaring tanggihan o limitahan ng kanilang mga anonymous na endpoint ang mga kahilingan.</string>
+    <string name="cot_translate_retry">Subukan muli</string>
+    <string name="cot_translate_privacy_accept">I-on</string>
+    <string name="cot_translate_privacy_decline">Kanselahin</string>
     <string name="git_panel_staged">Naka-stage</string>
     <string name="git_panel_changes_section">Mga pagbabago</string>
     <string name="git_panel_stats_files">%1$d na file ang nabago</string>
@@ -2545,7 +2568,6 @@
     <string name="config_affects_later">Maaaring makaapekto ito sa mga susunod na tool call.</string>
     <string name="config_reversible">Nababawi, pero sulit na tingnan agad.</string>
     <!-- backfill: strings_chat.xml -->
-    <string name="crash_recovery_snackbar">Nahinto ang huling generation (model %1$s, nagsimula %2$s) — ang nilalamang nabuo bago ang paghinto ay naka-save sa pag-uusap</string>
     <!-- backfill: strings.xml -->
     <string name="db_quarantine_body">Nabigo ang local database sa integrity check nito sa pag-start noong %1$s at hindi mabuksan nang ligtas. HINDI binura ang mga chat at setting mo: inilipat ang mga sirang file at nagsimula ang app gamit ang sariwa at walang lamang database.</string>
     <string name="db_quarantine_copy_at">Nakatago ang sirang kopya sa:\n%1$s</string>
@@ -3066,6 +3088,7 @@
     <string name="quota_unsupported_no_api">Walang balance o quota lookup ang provider na ito.</string>
     <string name="quota_unsupported_passive">Nire-report lang ng provider na ito ang quota kasama ng mga reply; hindi pa suportado ang pagpapakita nito.</string>
     <string name="quota_unsupported_probe_failed">Hindi sumagot sa balance lookup ang endpoint na ito. Titingnan ulit ng Minis bukas, o pindutin ang refresh para tingnan ngayon.</string>
+    <string name="quota_unsupported_insecure">Naka-off ang pagtingin ng balanse para sa endpoint na ito dahil gumagamit ito ng plain http. Gumagana pa rin ang chat.</string>
     <string name="quota_unsupported_type">Hindi pa suportado ang balance lookup para sa provider na ito.</string>
     <string name="quota_unsupported_unknown_endpoint">Hindi available ang balance lookup para sa endpoint na ito.</string>
     <string name="quota_updated">Na-update</string>
@@ -3359,8 +3382,6 @@
  <string name="perm_full_access_confirm">I-enable</string>
  <string name="perm_guarded_risk_reason">Kumpirmahin ang delikadong utos</string>
  <string name="perm_guarded_risk_message">Itinuring ng autonomous mode na delikado ang utos na ito. Kumpirmahin isang beses para patakbuhin.</string>
-    <string name="model_connection_title">Model at Koneksyon</string>
-    <string name="quota_unsupported_insecure">Nakapatay ang pagtingin ng balanse para sa endpoint na ito dahil gumagamit ito ng plain http. Gumagana pa rin ang chat.</string>
  <!-- Sub-agent phase & tool labels -->
  <string name="subagent_phase_thinking">Nag-iisip…</string>
  <string name="subagent_phase_calling">Tumatawag sa tool…</string>
@@ -3376,18 +3397,48 @@
  <string name="subagent_tool_browser">Browser</string>
  <string name="subagent_tool_memory">Memorya</string>
  <string name="subagent_tool_spawn">Sub-agent</string>
- <!-- [T-tool-detail-i18n] -->
- <string name="tool_detail_title">Minis Computer</string>
- <string name="tool_detail_open_full_output">Buksan ang buong output</string>
- <string name="tool_detail_open_in_terminal">Buksan sa terminal</string>
- <string name="tool_detail_open_in_session_browser">Buksan sa browser ng session</string>
- <!-- [T-a11y-cd-labels] -->
- <string name="cd_browser_screenshot">Screenshot ng browser</string>
- <string name="cd_withdraw_queued_message">Bawiin ang naka-queue na mensahe</string>
- <string name="cd_image_attachment">Kalakip na larawan</string>
- <string name="cd_play_video">I-play ang video</string>
- <string name="cd_copy_code">Kopyahin ang code</string>
- <string name="chat_usage_footer_reasoning">%1$d reasoning tokens (hindi ibinalik ang teksto)</string>
-    <string name="mcp_lemon_panel">Panel ng katalogo ng tool</string>
-    <string name="mcp_lemon_panel_sub">%1$d tool ng device (system, file, app, network, kernel, debug) ay tumatakbo sa server at security gate na ito</string>
+<!-- Tool detail sheet labels -->
+<!-- [T-tool-detail-i18n] -->
+<!-- [T-a11y-cd-labels] -->
+<string name="tool_detail_title">Minis Computer</string>
+<string name="tool_detail_open_full_output">Buksan ang buong output</string>
+<string name="tool_detail_open_in_terminal">Buksan sa terminal</string>
+<string name="tool_detail_open_in_session_browser">Buksan sa browser ng session</string>
+<string name="chat_menu_session_resources">Mga mapagkukunan ng sesyon</string>
+<string name="session_res_title">Mga mapagkukunan ng sesyon</string>
+<string name="session_res_subtitle">Nalalapat lamang sa sesyong ito</string>
+<string name="session_res_skills">Mga kasanayan</string>
+<string name="session_res_skills_sub">Mga pakete ng kasanayang magagamit sa sesyong ito</string>
+<string name="session_res_mcp">MCP</string>
+<string name="session_res_mcp_sub">Mga konektadong MCP server at tool</string>
+<string name="session_res_memory">Memory</string>
+<string name="session_res_memory_sub">Mga talaarawan at recall sa sesyong ito</string>
+<string name="session_res_tokens">Paggamit ng token</string>
+<string name="session_res_tokens_sub">Input/output at cache ng sesyong ito</string>
+<string name="session_res_lemon">Panel ng tool na Lemon</string>
+<string name="session_res_lemon_sub">363 tool ng device · panel</string>
+<string name="session_res_experimental">Eksperimental</string>
+<string name="session_res_perm_title">Mode ng pahintulot: %1$s</string>
+<string name="session_res_perm_ask">Itanong kada beses</string>
+<string name="session_res_perm_auto">Bahagyang access</string>
+<string name="session_res_perm_full">Buong access</string>
+<string name="session_res_perm_hint">I-tap para magpalit: itanong → bahagya → buo</string>
+<string name="session_res_cache_title">Pinahusay na cache</string>
+<string name="session_res_cache_sub">Anthropic lang; nag-cache sa prefix ng usapan</string>
+<string name="session_res_fast_title">Mabilis na mode</string>
+<string name="session_res_fast_sub">Mga provider na may priority processing lang (OpenAI / xAI)</string>
+<string name="session_res_compact_title">Awtomatikong compaction</string>
+<string name="session_res_compact_sub">Tiklupin ang mga lumang mensahe kapag malapit na sa limit ang konteksto</string>
+<string name="session_res_close">Isara</string>
+<string name="mcp_lemon_panel">Panel ng katalogo ng tool</string>
+<string name="mcp_lemon_panel_sub">%1$d tool ng device (system, file, app, network, kernel, debug) ay tumatakbo sa server at security gate na ito</string>
+<string name="slash_thinking_unsupported_detail">Walang antas ng pag-iisip ang modelong ito; walang epekto ang /thinking</string>
+<string name="slash_unknown_command">Hindi kilalang command: %1$s (tingnan ang / panel para sa mga available na command)</string>
+<string name="cd_browser_screenshot">Screenshot ng browser</string>
+<string name="cd_withdraw_queued_message">Bawiin ang naka-queue na mensahe</string>
+<string name="cd_image_attachment">Kalakip na larawan</string>
+<string name="cd_play_video">I-play ang video</string>
+<string name="cd_copy_code">Kopyahin ang code</string>
+<string name="chat_usage_footer_reasoning">%1$d reasoning tokens (hindi ibinalik ang teksto)</string>
+    <string name="crash_recovery_snackbar">Nahinto ang huling generation (model %1$s, nagsimula %2$s) — ang nilalamang nabuo bago ang paghinto ay naka-save sa pag-uusap</string>
 </resources>

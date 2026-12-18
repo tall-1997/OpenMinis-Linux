@@ -51,6 +51,8 @@ import com.openminis.app.data.model.hasAudioInput
 import com.openminis.app.data.model.hasAudioOutput
 import com.openminis.app.data.model.hasImageInput
 import com.openminis.app.data.model.normalizeModalities
+import com.openminis.app.ui.tokens.MinisShape
+import com.openminis.app.ui.tokens.MinisTypography
 
 /**
  * [T-android-provider-voice] First-class modality scoping for the shared
@@ -286,9 +288,9 @@ fun LazyListScope.modelEntryPickerItems(
                         .padding(horizontal = 16.dp)
                         .background(
                             MaterialTheme.colorScheme.surfaceContainer,
-                            RoundedCornerShape(12.dp),
+                            MinisShape.card,
                         )
-                        .clip(RoundedCornerShape(12.dp))
+                        .clip(MinisShape.card)
                         .clickable { onToggleSelection(firstEntry.id) }
                         .padding(horizontal = 16.dp, vertical = 13.dp),
                     verticalAlignment = Alignment.CenterVertically,
@@ -314,7 +316,7 @@ fun LazyListScope.modelEntryPickerItems(
                             entries.size,
                         ),
                         style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
             }
@@ -332,6 +334,8 @@ fun LazyListScope.modelEntryPickerItems(
             // carrying the card background so the surface stays continuous.
             entries.forEachIndexed { index, entry ->
                 val isSelected = entry.id in selectedIds
+                // 非 @Composable 上下文（LazyListScope 扩展），dimens 取不到，
+                // 只能写字面量：值与 MinisShape.card / cardTop / cardBottom 一致。
                 val rowShape = when {
                     entries.size == 1 -> RoundedCornerShape(12.dp)
                     index == 0 -> RoundedCornerShape(topStart = 12.dp, topEnd = 12.dp)
@@ -393,7 +397,7 @@ fun LazyListScope.modelEntryPickerItems(
                                 Text(
                                     entry.model.id,
                                     style = MaterialTheme.typography.labelSmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
                                 modalityBadges(entry.model).forEach { badge ->
                                     ModalityBadge(badge)
@@ -496,9 +500,9 @@ fun LazyListScope.modelEntryPickerItems(
                             .padding(horizontal = 16.dp)
                             .background(
                                 MaterialTheme.colorScheme.surfaceContainer,
-                                RoundedCornerShape(12.dp),
+                                MinisShape.card,
                             )
-                            .clip(RoundedCornerShape(12.dp))
+                            .clip(MinisShape.card)
                             .combinedClickable(
                                 onClick = { onToggleSelection(entry.id) },
                                 onLongClick = onDeleteEntry?.let { cb -> { cb(entry) } },
@@ -516,7 +520,7 @@ fun LazyListScope.modelEntryPickerItems(
                             Text(
                                 entry.model.id,
                                 style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
                     }
@@ -576,8 +580,8 @@ fun modalityBadges(model: LLMModel): List<String> {
 fun ModalityBadge(badge: String) {
     Text(
         badge,
-        fontSize = 9.sp,
-        lineHeight = 11.sp,
+        fontSize = MinisTypography.cap2,
+        lineHeight = MinisTypography.lineBadge,
         fontWeight = FontWeight.Medium,
         maxLines = 1,
         softWrap = false,

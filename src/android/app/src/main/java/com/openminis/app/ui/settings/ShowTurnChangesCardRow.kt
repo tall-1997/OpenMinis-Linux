@@ -13,6 +13,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.openminis.app.R
 import com.openminis.app.ui.theme.IosIndigo
+import com.openminis.app.ui.theme.m3Icon
 
 /**
  * [T-turn-card-visibility-toggle] Show the per-turn changes card
@@ -24,7 +25,7 @@ const val KEY_SHOW_TURN_CHANGES_CARD = "chat.showTurnChangesCard"  // Boolean, d
 
 /** Default OFF — see [KEY_SHOW_TURN_CHANGES_CARD]. */
 fun showTurnChangesCardEnabled(context: Context): Boolean =
-    getAppearancePrefs(context).getBoolean(KEY_SHOW_TURN_CHANGES_CARD, false)
+    getAppearancePrefs(context).bool(KEY_SHOW_TURN_CHANGES_CARD, false)
 
 /** [T-turn-card-visibility-toggle] Reactive read: observes the appearance
  *  prefs key so a settings toggle takes effect on the next recomposition,
@@ -35,13 +36,12 @@ internal fun rememberShowTurnChangesCardEnabled(): Boolean {
     var enabled by remember { mutableStateOf(showTurnChangesCardEnabled(context)) }
     DisposableEffect(context) {
         val prefs = getAppearancePrefs(context)
-        val listener = android.content.SharedPreferences.OnSharedPreferenceChangeListener { p, key ->
+        val stop = prefs.observe { key ->
             if (key == KEY_SHOW_TURN_CHANGES_CARD) {
-                enabled = p.getBoolean(KEY_SHOW_TURN_CHANGES_CARD, false)
+                enabled = prefs.bool(KEY_SHOW_TURN_CHANGES_CARD, false)
             }
         }
-        prefs.registerOnSharedPreferenceChangeListener(listener)
-        onDispose { prefs.unregisterOnSharedPreferenceChangeListener(listener) }
+        onDispose { stop() }
     }
     return enabled
 }
@@ -52,7 +52,7 @@ internal fun ShowTurnChangesCardRow(
     onCheckedChange: (Boolean) -> Unit,
 ) {
     SettingsSwitchRow(
-        icon = Icons.Outlined.History,
+        icon = m3Icon(Icons.Outlined.History),
         iconColor = IosIndigo,
         title = stringResource(R.string.appearance_show_turn_changes_card_title),
         subtitle = stringResource(R.string.appearance_show_turn_changes_card_subtitle),
@@ -79,16 +79,15 @@ internal fun rememberAppearanceBool(key: String, default: Boolean): Boolean {
     // the new key. With a keyless remember the state kept the old key's value
     // for one frame and only the DisposableEffect corrected it.
     var value by remember(context, key, default) {
-        mutableStateOf(getAppearancePrefs(context).getBoolean(key, default))
+        mutableStateOf(getAppearancePrefs(context).bool(key, default))
     }
     DisposableEffect(context, key, default) {
         val prefs = getAppearancePrefs(context)
-        value = prefs.getBoolean(key, default)
-        val listener = android.content.SharedPreferences.OnSharedPreferenceChangeListener { p, changed ->
-            if (changed == key) value = p.getBoolean(key, default)
+        value = prefs.bool(key, default)
+        val stop = prefs.observe { changed ->
+            if (changed == key) value = prefs.bool(key, default)
         }
-        prefs.registerOnSharedPreferenceChangeListener(listener)
-        onDispose { prefs.unregisterOnSharedPreferenceChangeListener(listener) }
+        onDispose { stop() }
     }
     return value
 }

@@ -53,6 +53,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.openminis.app.ui.tokens.MinisShape
 import com.openminis.app.BuildConfig
 import com.openminis.app.R
 import com.openminis.app.security.SessionPermissionMode
@@ -67,6 +68,7 @@ import com.openminis.app.data.repository.ProviderRepository
 import com.openminis.app.data.repository.MemoryRepository
 import com.openminis.app.data.repository.SkillRepository
 import com.openminis.app.data.repository.MCPRepository
+import com.openminis.app.ui.tokens.MinisTypography
 
 /**
  * ChatScreen top bar TITLE column: session title + model/group/provider rows
@@ -113,7 +115,7 @@ internal fun ChatTopBarTitle(
                         Column(
                             horizontalAlignment = Alignment.CenterHorizontally,
                             modifier = Modifier
-                                .clip(RoundedCornerShape(10.dp))
+                                .clip(MinisShape.field)
                                 .background(Color.Red.copy(alpha = 0.35f * fallbackPulseAlpha.value))
                                 // [T-android-topbar-shrink] vertical 4dp→2dp.
                                 // Combined with the expandedHeight drop below,
@@ -147,15 +149,15 @@ internal fun ChatTopBarTitle(
                             }
                             Text(
                                 text = displayTitle,
-                                fontSize = 16.sp,
-                                lineHeight = 19.sp,
+                                fontSize = MinisTypography.titleLg,
+                                lineHeight = MinisTypography.type.lineHeightTight(16f).sp,
                                 fontWeight = FontWeight.SemiBold,
                                 color = ChatColors.primaryText,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                                 style = noFontPad,
                                 modifier = Modifier
-                                    .clip(RoundedCornerShape(6.dp))
+                                    .clip(MinisShape.chip)
                                     .clickable {
                                         onEditTitle()
                                     }
@@ -168,7 +170,7 @@ internal fun ChatTopBarTitle(
                             Column(
                                 horizontalAlignment = Alignment.CenterHorizontally,
                                 modifier = Modifier
-                                    .clip(RoundedCornerShape(6.dp))
+                                    .clip(MinisShape.chip)
                                     // [T-android-modelpicker-stuck-ripple] Own the
                                     // interaction source so the press can be
                                     // released explicitly. Opening the picker
@@ -239,8 +241,8 @@ internal fun ChatTopBarTitle(
                                         ) {
                                         Text(
                                             text = groupNameDisplay,
-                                            fontSize = 12.sp,
-                                            lineHeight = 14.sp,
+                                            fontSize = MinisTypography.foot,
+                                            lineHeight = MinisTypography.type.lineHeightTight(12f).sp,
                                             fontWeight = FontWeight.Medium,
                                             color = ChatColors.secondaryText,
                                             maxLines = 1,
@@ -266,8 +268,8 @@ internal fun ChatTopBarTitle(
                                 if (providerName.isNotEmpty()) {
                                     Text(
                                         text = providerName,
-                                        fontSize = 11.sp,
-                                        lineHeight = 13.sp,
+                                        fontSize = MinisTypography.cap,
+                                        lineHeight = MinisTypography.lineCapCompact,
                                         color = ChatColors.tertiaryText,
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis,
@@ -309,8 +311,8 @@ internal fun ChatTopBarTitle(
                                         ModelBrandIcon(slug = brandSlug, sizeDp = 13.dp)
                                         Text(
                                             text = modelName.ifEmpty { providerName },
-                                            fontSize = 11.sp,
-                                            lineHeight = 13.sp,
+                                            fontSize = MinisTypography.cap,
+                                            lineHeight = MinisTypography.type.lineHeightTight(11f).sp,
                                             color = ChatColors.tertiaryText,
                                             maxLines = 1,
                                             overflow = TextOverflow.Ellipsis,
@@ -389,6 +391,16 @@ internal fun ChatTopBarActions(
                     }
                     // iOS: "..." circle button → dropdown menu
                     Box {
+                        var showSessionResources by remember { mutableStateOf(false) }
+                        if (showSessionResources) {
+                            SessionResourcesSheet(
+                                viewModel = viewModel,
+                                onOpenSkills = onShowSkillsSheet,
+                                onOpenMcps = onShowMcpsSheet,
+                                onOpenTokenUsage = onShowTokenUsageSheet,
+                                onDismiss = { showSessionResources = false },
+                            )
+                        }
                         IconButton(onClick = { showChatMenu.value = true }) {
                             Icon(m3Icon(Icons.Outlined.MoreHoriz), contentDescription = stringResource(R.string.cd_more))
                         }
@@ -435,12 +447,10 @@ internal fun ChatTopBarActions(
                             }
                             // [P0-6] 会话段：本会话的行为开关。
                             MinisMenuSectionHeader(stringResource(R.string.chat_menu_section_session))
-                            // [T-perm-three-modes][T-perm-cycle-row] One row, tap to cycle
-                            // (变更前确认 -> 自主模式 -> 完全访问 -> 变更前确认). The old three-item
-                            // submenu buried the control and made "which mode am I in" a two-tap
-                            // question; a single pill shows the ACTIVE tier and advances on each tap.
-                            // Entering 完全访问 from a safer tier still arms the inline risk
-                            // confirmation (never switches silently on a stray tap).
+                            // [T-perm-three-modes] ZCode parity: exactly three session modes, each
+                            // listed with its one-line meaning. The active one is checked;
+                            // full access first arms an inline risk confirmation instead of
+                            // switching silently on a stray tap.
                             var fullAccessArmed by remember { mutableStateOf(false) }
                             val permLabel = stringResource(
                                 when (sessionPerm) {
@@ -470,17 +480,22 @@ internal fun ChatTopBarActions(
                                 },
                                 leadingIcon = {
                                     Icon(
-                                        when (sessionPerm) {
-                                            SessionPermissionMode.ASK_BEFORE_CHANGES -> m3Icon(Icons.Filled.Shield)
-                                            SessionPermissionMode.AUTONOMOUS -> m3Icon(Icons.Filled.Psychology)
-                                            SessionPermissionMode.FULL_ACCESS -> m3Icon(Icons.Filled.Bolt)
-                                        },
+                                        m3Icon(
+                                            when (sessionPerm) {
+                                                SessionPermissionMode.ASK_BEFORE_CHANGES -> Icons.Filled.Shield
+                                                SessionPermissionMode.AUTONOMOUS -> Icons.Filled.Psychology
+                                                SessionPermissionMode.FULL_ACCESS -> Icons.Filled.Bolt
+                                            },
+                                        ),
                                         contentDescription = null,
                                     )
                                 },
                                 trailingIcon = {
                                     // Tap advances to the next tier, wrapping.
-                                    Icon(m3Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight), contentDescription = null)
+                                    Icon(
+                                        m3Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight),
+                                        contentDescription = null,
+                                    )
                                 },
                             )
                             if (fullAccessArmed) {
@@ -533,6 +548,13 @@ val groupChatOn by viewModel.groupChatEnabled.collectAsStateWithLifecycle()
                             // the exact state where the banner is on screen.
                             if (restorableCount > 0) {
                                 DropdownMenuItem(
+                                    text = { Text(stringResource(R.string.chat_menu_session_resources)) },
+                                    onClick = {
+                                        showChatMenu.value = false
+                                        showSessionResources = true
+                                    },
+                                )
+                                DropdownMenuItem(
                                     text = { Text(stringResource(R.string.chat_menu_restore_deleted)) },
                                     onClick = {
                                         showChatMenu.value = false
@@ -542,7 +564,6 @@ val groupChatOn by viewModel.groupChatEnabled.collectAsStateWithLifecycle()
                                 )
                             }
                             // [P0-6] 工具段：会话内的扩展面。
-                            MinisMenuSectionHeader(stringResource(R.string.chat_menu_section_tools))
                             // [P2-git-panel] Git panel — desktop-style git UI
                             // over the session workspace.
                             DropdownMenuItem(
@@ -557,29 +578,9 @@ val groupChatOn by viewModel.groupChatEnabled.collectAsStateWithLifecycle()
                             )
                             // Session Skills (iOS parity)
                             if (skillRepository != null) {
-                                DropdownMenuItem(
-                                    text = { Text(stringResource(R.string.session_skills_title)) },
-                                    onClick = {
-                                        showChatMenu.value = false
-                                        onShowSkillsSheet()
-                                    },
-                                    leadingIcon = {
-                                        Icon(m3Icon(Icons.Default.Build), contentDescription = null)
-                                    },
-                                )
                             }
                             // [T-mcp-integration-android] MCPs in Session, next to Skills.
                             if (mcpRepository != null) {
-                                DropdownMenuItem(
-                                    text = { Text(stringResource(R.string.session_mcps_title)) },
-                                    onClick = {
-                                        showChatMenu.value = false
-                                        onShowMcpsSheet()
-                                    },
-                                    leadingIcon = {
-                                        Icon(m3Icon(Icons.Default.Extension), contentDescription = null)
-                                    },
-                                )
                             }
                             // [T-ssh-workspace] (#32) Bind this session to an
                             // SSH host: shell tools then run remotely. The
@@ -603,38 +604,16 @@ val groupChatOn by viewModel.groupChatEnabled.collectAsStateWithLifecycle()
                             // so the entry must stay reachable with memory off
                             // or the user could not edit what still binds.
                             if (memoryRepository != null) {
-                                DropdownMenuItem(
-                                    text = { Text(stringResource(R.string.session_memory_title)) },
-                                    onClick = {
-                                        showChatMenu.value = false
-                                        viewModel.toggleMemorySheet()
-                                    },
-                                    leadingIcon = {
-                                        Icon(m3Icon(Icons.Default.Psychology), contentDescription = null)
-                                    },
-                                )
                             }
                             // [P0-6] 设置段：模型调用与会话开销类开关。增强缓存/
                             // 极速模式保留在此而非移入系统设置页：它们的可见性
                             // 由当前会话的模型/提供方决定（showFastModeToggle、
                             // showEnhancedCacheToggle），设置页没有会话上下文。
-                            MinisMenuSectionHeader(stringResource(R.string.chat_menu_section_settings))
                             // Token Usage (iOS parity). [#25] The context
                             // breakdown (per-block composition of the next
                             // request) now lives INSIDE this sheet's Context
                             // section — one entry point, one sheet, no
                             // duplicated header stats (see TokenUsageSheet).
-                            DropdownMenuItem(
-                                text = { Text(stringResource(R.string.settings_token_usage)) },
-                                onClick = {
-                                    showChatMenu.value = false
-                                    onShowTokenUsageSheet()
-                                },
-                                leadingIcon = {
-                                    val contextUsage by viewModel.contextUsage.collectAsStateWithLifecycle()
-                                    ContextRing(usage = contextUsage)
-                                },
-                            )
                             // Enhanced Cache (iOS parity, commit 57aaf122):
                             // 1-hour Anthropic cache TTL. Only shown for the
                             // official Anthropic API (not relays / other
@@ -644,37 +623,6 @@ val groupChatOn by viewModel.groupChatEnabled.collectAsStateWithLifecycle()
                             val showEnhancedCache by viewModel.showEnhancedCacheToggle.collectAsStateWithLifecycle()
                             val enhancedCacheOn by viewModel.enhancedCacheEnabled.collectAsStateWithLifecycle()
                             if (showEnhancedCache) {
-                                DropdownMenuItem(
-                                    text = { Text(stringResource(R.string.chat_menu_enhanced_cache)) },
-                                    onClick = {
-                                        if (enhancedCacheOn) {
-                                            viewModel.setEnhancedCacheEnabled(false)
-                                        } else if (viewModel.isEnhancedCacheConfirmed()) {
-                                            viewModel.setEnhancedCacheEnabled(true)
-                                        } else {
-                                            showChatMenu.value = false
-                                            onShowEnhancedCacheDialog()
-                                        }
-                                    },
-                                    leadingIcon = {
-                                        Icon(m3Icon(Icons.Default.Bolt), contentDescription = null)
-                                    },
-                                    trailingIcon = {
-                                        SettingsSwitch(
-                                            checked = enhancedCacheOn,
-                                            onCheckedChange = {
-                                                if (enhancedCacheOn) {
-                                                    viewModel.setEnhancedCacheEnabled(false)
-                                                } else if (viewModel.isEnhancedCacheConfirmed()) {
-                                                    viewModel.setEnhancedCacheEnabled(true)
-                                                } else {
-                                                    showChatMenu.value = false
-                                                    onShowEnhancedCacheDialog()
-                                                }
-                                            },
-                                        )
-                                    },
-                                )
                             }
                             // [T-codex-fast-mode] Fast Mode (iOS parity,
                             // fb671083 + 838ba929): shown when the active model
@@ -689,19 +637,6 @@ val groupChatOn by viewModel.groupChatEnabled.collectAsStateWithLifecycle()
                             val showFastMode by viewModel.showFastModeToggle.collectAsStateWithLifecycle()
                             val fastModeOn by viewModel.fastModeEnabled.collectAsStateWithLifecycle()
                             if (showFastMode) {
-                                DropdownMenuItem(
-                                    text = { Text(stringResource(R.string.chat_menu_fast_mode)) },
-                                    onClick = { viewModel.setFastModeEnabled(!fastModeOn) },
-                                    leadingIcon = {
-                                        Icon(m3Icon(Icons.Default.Bolt), contentDescription = null)
-                                    },
-                                    trailingIcon = {
-                                        SettingsSwitch(
-                                            checked = fastModeOn,
-                                            onCheckedChange = { viewModel.setFastModeEnabled(it) },
-                                        )
-                                    },
-                                )
                             }
                             // Auto Compact: app-level persisted toggle mirroring
                             // iOS `autoCompactEnabled`. On → crossing the
@@ -710,19 +645,6 @@ val groupChatOn by viewModel.groupChatEnabled.collectAsStateWithLifecycle()
                             // beside Fast Mode because both are model-invocation
                             // controls the user flips mid-conversation.
                             val autoCompactOn by viewModel.autoCompactEnabled.collectAsStateWithLifecycle()
-                            DropdownMenuItem(
-                                text = { Text(stringResource(R.string.chat_menu_auto_compact)) },
-                                onClick = { viewModel.setAutoCompactEnabled(!autoCompactOn) },
-                                leadingIcon = {
-                                    Icon(m3Icon(Icons.Default.Compress), contentDescription = null)
-                                },
-                                trailingIcon = {
-                                    SettingsSwitch(
-                                        checked = autoCompactOn,
-                                        onCheckedChange = { viewModel.setAutoCompactEnabled(it) },
-                                    )
-                                },
-                            )
                             // T287: debug-only crash trigger so the user can verify
                             // ACRA/native crash log generation (T283). Throws a
                             // RuntimeException from the click handler — the

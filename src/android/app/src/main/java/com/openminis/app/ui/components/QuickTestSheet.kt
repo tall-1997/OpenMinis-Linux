@@ -50,6 +50,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.openminis.app.ui.tokens.MinisShape
 import com.openminis.app.R
 import com.openminis.app.data.model.LLMMessage
 import com.openminis.app.data.model.LLMMediaAttachment
@@ -61,12 +62,12 @@ import com.openminis.app.logging.AppLogger
 import com.openminis.app.provider.ProviderFactory
 import com.openminis.app.provider.openai.OpenAIProvider
 import com.openminis.app.ui.DisplayBitmapLimits
+import com.openminis.app.ui.theme.m3Icon
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.CoroutineScope
 import androidx.compose.runtime.rememberCoroutineScope
-import com.openminis.app.ui.theme.m3Icon
 
 private const val TAG = "QuickTest"
 
@@ -208,7 +209,7 @@ fun QuickTestSheet(
                         .size(34.dp)
                         .background(
                             MaterialTheme.colorScheme.primary.copy(alpha = 0.12f),
-                            RoundedCornerShape(8.dp),
+                            MinisShape.small,
                         ),
                     contentAlignment = Alignment.Center,
                 ) {
@@ -250,7 +251,7 @@ private fun TestCard(run: QuickTestRun) {
             .fillMaxWidth()
             .background(
                 MaterialTheme.colorScheme.surfaceContainerLow,
-                RoundedCornerShape(12.dp),
+                MinisShape.card,
             )
             .padding(12.dp),
     ) {
@@ -335,7 +336,7 @@ private fun TestContent(run: QuickTestRun) {
                         .heightIn(max = 220.dp)
                         .background(
                             MaterialTheme.colorScheme.surfaceContainer,
-                            RoundedCornerShape(8.dp),
+                            MinisShape.small,
                         ),
                 )
             } else {
@@ -412,7 +413,7 @@ private fun AudioReplyContent(data: ByteArray) {
             enabled = file != null,
         ) {
             Icon(
-                if (isPlaying) m3Icon(Icons.Outlined.GraphicEq) else m3Icon(Icons.Filled.PlayArrow),
+                m3Icon(if (isPlaying) Icons.Outlined.GraphicEq else Icons.Filled.PlayArrow),
                 contentDescription = stringResource(
                     if (isPlaying) R.string.quicktest_audio_play else R.string.quicktest_audio_replay,
                 ),

@@ -47,7 +47,7 @@ internal fun ToolStopButton(
         Box(
             modifier = Modifier
                 .requiredSize(24.dp)
-                .clip(RoundedCornerShape(6.dp))
+                .clip(Shapes.chip)
                 .clickable(
                     onClickLabel = label,
                     onClick = onStop,
@@ -57,7 +57,7 @@ internal fun ToolStopButton(
             Box(
                 modifier = Modifier
                     .size(10.dp)
-                    .clip(RoundedCornerShape(2.dp))
+                    .clip(Shapes.hairline)
                     .background(Color(0xFFFF3B30)),
             )
         }

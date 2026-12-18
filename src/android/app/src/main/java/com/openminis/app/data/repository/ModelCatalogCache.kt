@@ -38,7 +38,7 @@ import kotlinx.coroutines.launch
 internal class ModelCatalogCache(
     private val repo: ProviderRepository,
     private val context: Context,
-    private val prefs: SharedPreferences,
+    private val prefs: com.openminis.app.config.PrefsHandle,
 ) {
     /**
      * [T-model-refresh-generation] Per-instance refresh generation guard (pi
@@ -61,18 +61,29 @@ internal class ModelCatalogCache(
          */
         private const val MODEL_CACHE_TTL_MS = 24 * 60 * 60 * 1000L
 
+        /**
+         * [T-daily-refresh-key] Last "all models refreshed" day stamp.
+         * Was a LOCAL `val key = "lastModelsRefreshDate"` inside
+         * [refreshAllModelsIfNeeded]: the registry generator only reads
+         * `const val`, so the key was never registered and the first
+         * read threw `IllegalArgumentException` — which aborted the whole
+         * extended init block (degraded-mode banner) AND meant the daily
+         * model refresh never ran at all.
+         */
+        private const val KEY_LAST_MODELS_REFRESH_DATE = "lastModelsRefreshDate"
+
         /** Per-instance `lastFetchAt` pref key. */
         private fun lastFetchKey(instanceId: String) = "modelsLastFetchAt_$instanceId"
     }
 
     /** Record the time of a successful model fetch for [instanceId]. */
     internal fun markInstanceFetched(instanceId: String) {
-        prefs.edit().putLong(lastFetchKey(instanceId), System.currentTimeMillis()).apply()
+        prefs.set(lastFetchKey(instanceId), System.currentTimeMillis())
     }
 
     /** Whether the cached model list for [instanceId] is older than the TTL. */
     private fun isInstanceStale(instanceId: String): Boolean {
-        val last = prefs.getLong(lastFetchKey(instanceId), 0L)
+        val last = prefs.long(lastFetchKey(instanceId), 0L)
         return last == 0L || (System.currentTimeMillis() - last) > MODEL_CACHE_TTL_MS
     }
 
@@ -85,7 +96,7 @@ internal class ModelCatalogCache(
      * `updateInstance` / `removeInstance`.
      */
     fun invalidateModelCache(instanceId: String) {
-        prefs.edit().remove(lastFetchKey(instanceId)).apply()
+        prefs.remove(lastFetchKey(instanceId))
         // [T-key-cache-invalidate] 模型刷新后旧 ProviderFactory 的 memo
         // 缓存必须作废 —— 否则已构造的 provider 带着旧 key/旧配置继续
         // 存活，表现为“刷新了模型但发送用的还是旧 key”。
@@ -538,13 +549,12 @@ internal class ModelCatalogCache(
      * Refreshes run in parallel; failures are logged but don't block other instances.
      */
     fun refreshAllModelsIfNeeded(scope: kotlinx.coroutines.CoroutineScope) {
-        val key = "lastModelsRefreshDate"
-        val lastMs = prefs.getLong(key, 0L)
+        val lastMs = prefs.long(KEY_LAST_MODELS_REFRESH_DATE, 0L)
         val now = System.currentTimeMillis()
         if (lastMs > 0L && isSameCalendarDay(lastMs, now)) {
             // [T-daily-refresh-log] AppLogger, not android.util.Log: the field
             // logcat tailer drops INFO lines whose tag is not allowlisted
-            // ("ProviderRepo" is not), so the feature was invisible on device —
+            // ("ProviderRepo" is not), so the whole feature was invisible —
             // nobody could tell a fixed build from a broken one.
             com.openminis.app.logging.AppLogger.info(
                 "ProviderRepo",
@@ -574,7 +584,7 @@ internal class ModelCatalogCache(
                 "ProviderRepo",
                 "[ModelList] FIRE: ${enabled.size} instances",
             )
-            prefs.edit().putLong(key, now).apply()
+            prefs.set(KEY_LAST_MODELS_REFRESH_DATE, now)
 
             for (instance in enabled) {
                 scope.launch { autoRefreshModels(instance) }

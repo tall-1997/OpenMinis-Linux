@@ -41,14 +41,16 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.openminis.app.sandbox.PRootKernel
+import com.openminis.app.ui.theme.m3Icon
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import kotlin.coroutines.coroutineContext
 import java.io.File
-import com.openminis.app.ui.theme.m3Icon
+import com.openminis.app.ui.tokens.MinisTypography
 
 // ─── MinisTextKit hook ────────────────────────────────────────────────────────
-// Each markdown fragment renders inside a [MarkdownBlock] / [RenderBlock] scope that provides a [TextShardId] via [LocalShardId]. [MdText] reads it,
+// Each markdown fragment renders inside a [MarkdownBlock] / [RenderBlock]
+// scope that provides a [TextShardId] via [LocalShardId]. [MdText] reads it,
 // registers a [TextShard] with the ambient [SelectionController] (if any),
 // and draws the selection highlight inside its existing drawBehind. The
 // indirection lets MdText stay markdown-agnostic — paragraph, heading,
@@ -179,8 +181,8 @@ val LocalMarkdownImageTapHandler =
  */
 val LocalMarkdownSessionId = compositionLocalOf<String?> { null }
 
-private val BaseFontSizeDefault = 16.sp
-private val BaseLineHeightDefault = 24.sp
+private val BaseFontSizeDefault = 16.sp  // token-literal-ok: markdown 基准，随用户缩放
+private val BaseLineHeightDefault = 24.sp  // token-literal-ok: markdown 基准行高，随缩放
 
 internal val BaseFontSize: TextUnit
     @Composable get() = BaseFontSizeDefault * LocalMarkdownFontScale.current
@@ -220,8 +222,7 @@ internal val InlineCodeCornerRadius = 6.dp
 // more per parse pass, so amortize them by sampling less often. Crashes
 // observed on Pixel 6 traced to ICU `RegexPattern::matcher` allocations
 // piling up under Scudo (OOM at ~140s of streaming) — slowing parses on
-// large bodies cuts native allocation pressure dramatically.
-//
+// large bodies cuts native allocation pressure dramatically. 
 // [T-android-stream-flush-dualpath] Time-throttle tiers ported verbatim from
 // iOS AIChatViewModel+SSEStream (the `throttle` ladder): the time path is one
 // half of the dual-path flush — the other half is the newline fast-path below.
@@ -806,7 +807,6 @@ internal fun findDisplayMathClose(lines: List<String>, from: Int): Int? {
     return null
 }
 
-
 internal fun MutableList<MdBlock>.addParagraphChunks(text: String) {
     if (text.isEmpty()) return
     for (chunk in BoundedText.splitForCompose(text)) {
@@ -936,7 +936,7 @@ internal fun BrokenImagePlaceholder(alt: String?) {
             )
             Text(
                 text = alt?.takeIf { it.isNotBlank() } ?: "Image not available",
-                fontSize = 12.sp,
+                fontSize = MinisTypography.foot,
                 color = palette.secondaryText,
                 textAlign = TextAlign.Center,
                 maxLines = 2,

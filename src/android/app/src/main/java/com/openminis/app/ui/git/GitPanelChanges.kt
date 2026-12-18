@@ -32,6 +32,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.openminis.app.ui.tokens.MinisShape
 import com.openminis.app.R
 import com.openminis.app.git.GitCli.GitFileEntry
 import com.openminis.app.git.GitCli.GitStashEntry
@@ -63,7 +64,7 @@ internal fun GitPanelChanges(state: GitPanelState, viewModel: GitPanelViewModel)
                 Text(
                     stringResource(R.string.git_panel_no_stashes),
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier
                         .align(Alignment.CenterHorizontally)
                         .padding(bottom = 14.dp),
@@ -215,7 +216,7 @@ private fun SectionHeader(title: String, count: Int) {
         Text(
             "($count)",
             style = MaterialTheme.typography.labelLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
 }
@@ -238,7 +239,7 @@ private fun FileEntryRow(
         Box(
             Modifier
                 .size(22.dp)
-                .background(statusColor(entry.code), RoundedCornerShape(4.dp)),
+                .background(statusColor(entry.code), MinisShape.badge),
             contentAlignment = Alignment.Center,
         ) {
             Text(
@@ -279,7 +280,7 @@ private fun FileEntryRow(
         if (entry.untracked) {
             Surface(
                 color = GitHunkBlue.copy(alpha = 0.12f),
-                shape = RoundedCornerShape(6.dp),
+                shape = MinisShape.chip,
             ) {
                 Text(
                     stringResource(R.string.git_panel_untracked_badge),

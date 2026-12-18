@@ -123,6 +123,7 @@ internal suspend fun ChatViewModel.logLegacyToolReceiptDiagnostics(sessionId: St
 }
 
 
+
 private const val MAX_RECEIPT_PAGE_ROWS = 512
 private const val MAX_RECEIPT_LOOKBACK = 64
 private const val MAX_RECEIPT_PARTS = 128

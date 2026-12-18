@@ -2,6 +2,7 @@ package com.openminis.app.ui.settings
 import com.openminis.app.ui.theme.m3Icon
 import com.openminis.app.ui.theme.IosBlue
 import com.openminis.app.ui.theme.IosGreen
+import com.openminis.app.ui.theme.monetIconTint
 
 import com.openminis.app.R
 import com.openminis.app.ui.components.MinisButton
@@ -115,19 +116,14 @@ fun SkillsManagementScreen(
 
     // Sort preference (SharedPreferences, default name ascending). [T-android-sessionlist-prefs-io] lazy handle; first touch on IO.
     val sortPrefs = remember {
-        lazy {
-            context.applicationContext.getSharedPreferences(
-                "skills_prefs",
-                android.content.Context.MODE_PRIVATE,
-            )
-        }
+        lazy { com.openminis.app.config.Prefs.file("skills_prefs") }
     }
     var sortByModified by remember { mutableStateOf(false) }
     var sortAscending by remember { mutableStateOf(true) }
     LaunchedEffect(Unit) {
         val stored = withContext(Dispatchers.IO) {
             val prefs = sortPrefs.value
-            prefs.getBoolean("sort_by_modified", false) to prefs.getBoolean("sort_ascending", true)
+            prefs.bool("sort_by_modified", false) to prefs.bool("sort_ascending", true)
         }
         sortByModified = stored.first
         sortAscending = stored.second
@@ -177,7 +173,7 @@ fun SkillsManagementScreen(
                         },
                         onClick = {
                             sortByModified = false
-                            sortPrefs.value.edit().putBoolean("sort_by_modified", false).apply()
+                            sortPrefs.value.set("sort_by_modified", false)
                             sortMenuExpanded = false
                         },
                     )
@@ -189,7 +185,7 @@ fun SkillsManagementScreen(
                         },
                         onClick = {
                             sortByModified = true
-                            sortPrefs.value.edit().putBoolean("sort_by_modified", true).apply()
+                            sortPrefs.value.set("sort_by_modified", true)
                             sortMenuExpanded = false
                         },
                     )
@@ -209,7 +205,7 @@ fun SkillsManagementScreen(
                         },
                         onClick = {
                             sortAscending = !sortAscending
-                            sortPrefs.value.edit().putBoolean("sort_ascending", sortAscending).apply()
+                            sortPrefs.value.set("sort_ascending", sortAscending)
                             sortMenuExpanded = false
                         },
                     )
@@ -253,7 +249,7 @@ fun SkillsManagementScreen(
                         m3Icon(Icons.Outlined.Description),
                         contentDescription = null,
                         modifier = Modifier.size(36.dp),
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.3f),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     Text(
                         stringResource(R.string.skill_empty_title),
@@ -725,7 +721,7 @@ fun SkillDetailScreen(
                             editName = skill.name
                             showEditNameDialog = true
                         },
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
                 DetailDivider(insetEnd = 14.dp, alpha = 0.5f)
@@ -754,8 +750,7 @@ fun SkillDetailScreen(
                 }
             }
 
-            // ── Update Actions Section ──
-            // T154: every row drives `updateStatus` (updateFromURL / update / rescanFromDisk).
+            // T154 Update Actions: every row drives updateStatus (URL/update/rescan).
             val isBusy = updateStatus is UpdateStatus.InProgress
             DetailSection {
                 if (skill.importSource == SkillRepository.ImportSource.URL) {
@@ -819,9 +814,9 @@ fun SkillDetailScreen(
                     is UpdateStatus.Done -> {
                         DetailDivider(insetEnd = 14.dp, alpha = 0.5f)
                         DetailRow {
-                            Icon(m3Icon(Icons.Default.CheckCircle), contentDescription = null, tint = IosGreen, modifier = Modifier.size(16.dp))
+                            Icon(m3Icon(Icons.Default.CheckCircle), contentDescription = null, tint = monetIconTint(IosGreen), modifier = Modifier.size(16.dp))
                             Spacer(Modifier.width(10.dp))
-                            Text(stringResource(R.string.skill_detail_updated), style = MaterialTheme.typography.bodySmall, color = IosGreen)
+                            Text(stringResource(R.string.skill_detail_updated), style = MaterialTheme.typography.bodySmall, color = monetIconTint(IosGreen))
                         }
                     }
                     is UpdateStatus.Failed -> {
@@ -873,7 +868,7 @@ fun SkillDetailScreen(
                         Icon(
                             m3Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight),
                             contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(20.dp),
                         )
                     }
