@@ -2,14 +2,12 @@
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -29,6 +27,7 @@ import com.openminis.app.agent.PersonaPromptLibrary
 import com.openminis.app.agent.PersonaPromptLogic
 import com.openminis.app.agent.SoulMDParser
 import com.openminis.app.agent.SoulStore
+import com.openminis.app.ui.components.DocumentEditorField
 import com.openminis.app.ui.components.MinisTextButton
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -104,18 +103,21 @@ fun SoulPromptEditorScreen(
             }
         },
     ) {
-        OutlinedTextField(
+        // [T-android-editor-keyboard-overlap] The persona editor is a whole
+        // document: use the shared editor field so the caret stays above the
+        // keyboard and the long text scrolls in place (1.16).
+        DocumentEditorField(
             value = body,
             onValueChange = { body = it },
             modifier = Modifier
                 .fillMaxWidth()
                 .weight(1f)
-                .padding(horizontal = 16.dp, vertical = 8.dp)
-                .fillMaxSize(),
+                .padding(horizontal = 16.dp, vertical = 8.dp),
             textStyle = MaterialTheme.typography.bodyMedium.copy(
                 fontFamily = FontFamily.Monospace,
             ),
-            placeholder = { Text(stringResource(R.string.soul_body_placeholder)) },
+            placeholder = stringResource(R.string.soul_body_placeholder),
+            outlined = true,
         )
         Text(
             text = soulBodyCountTextAndroid(body),

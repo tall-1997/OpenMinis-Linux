@@ -621,13 +621,17 @@ fun SoulSettingsScreen(
                     fileName = selectedPrompt.fileName,
                     onOpen = { editingPromptId = selectedPrompt.id },
                     onImport = {
-                        importLauncher.launch(
+                        // [T-android-picker-anf] 1.16 guard: a device without a
+                        // resolvable DocumentsUI gets a toast, not a crash.
+                        importLauncher.safeLaunchPicker(
                             arrayOf(
                                 "text/plain",
                                 "text/markdown",
                                 "text/x-markdown",
                                 "*/*",
                             ),
+                            context,
+                            "SoulSettings",
                         )
                     },
                 )

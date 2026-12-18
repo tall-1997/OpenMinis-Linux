@@ -141,7 +141,10 @@ class RootfsCustomDnsTest {
         // The auto path still reads LinkProperties and keeps its public fallback.
         assertTrue(body.contains("linkProps.dnsServers"))
         assertTrue(body.contains("writeResolvConf(autoResolvConf(domains, servers))"))
-        assertTrue(src.substringAfter("internal fun autoResolvConf(").contains("nameserver 8.8.8.8"))
+        // [ultra] autoResolvConf appends DNS_FALLBACK_SERVERS (223.5.5.5, 8.8.8.8) after
+        // the system servers; the literal moved from the body into that constant.
+        assertTrue(src.contains("DNS_FALLBACK_SERVERS = listOf(\"223.5.5.5\", \"8.8.8.8\")"))
+        assertTrue(src.substringAfter("internal fun autoResolvConf(").contains("for (server in DNS_FALLBACK_SERVERS)"))
         // Every write goes through the one helper.
         assertEquals(1, Regex("""File\(rootfsDir, "etc/resolv\.conf"\)""").findAll(src).count())
     }

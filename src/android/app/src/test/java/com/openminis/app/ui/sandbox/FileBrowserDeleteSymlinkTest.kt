@@ -212,7 +212,10 @@ class FileBrowserDeleteSymlinkTest {
 
         // The fixed binds are the ones PRootKernel registers and SessionMounts mounts.
         val kernel = ProductionSources.read("sandbox/PRootKernel.kt")
-        assertTrue(kernel.contains("cmd.add(\"/dev\")") && kernel.contains("cmd.add(\"/proc\")") && kernel.contains("cmd.add(\"/sys\")"))
+        // [ultra] The shared argv prefix (fixed binds + bind mounts + offload) is PRootArgv.commonArgv.
+        val argv = ProductionSources.read("sandbox/PRootArgv.kt")
+        assertTrue(argv.contains("cmd.add(\"/dev\")") && argv.contains("cmd.add(\"/proc\")") && argv.contains("cmd.add(\"/sys\")"))
+        assertTrue(kernel.contains("commonArgv("))
         assertTrue(kernel.contains("SessionMounts.GLOBAL_SUBDIRS.forEach"))
         assertEquals(
             listOf("memory", "skills", "shared", "mcp-servers", "docs"),

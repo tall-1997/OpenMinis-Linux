@@ -109,7 +109,8 @@ Permission: PERMISSION_DENIED carries error.reason - level_not_allowed,
 denied_by_session_cache, dialog_denied, timeout or no_turn. Dismissing the
 permission prompt denies only that call; the next call asks again.
 
-First-run: enable "Minis Ultra" under Settings → Accessibility, then `service ping`.
+First-run: enable "Minis Ultra" under Settings → Accessibility, then
+`service ping`.
 """
         private const val SERVICE_HELP = "service status | ping\n"
         private const val UI_HELP = """ui dump | find | info | node | screenshot | displays

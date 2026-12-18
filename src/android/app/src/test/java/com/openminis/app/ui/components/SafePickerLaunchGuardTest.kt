@@ -41,7 +41,8 @@ class SafePickerLaunchGuardTest {
             "ui/settings/backup/RcloneDestinationsScreen.kt" to listOf("folderPicker"),
             "ui/settings/ProviderListScreen.kt" to listOf("importLauncher"),
             "ui/settings/SkillsManagementScreen.kt" to listOf("fileLauncher", "fileUpdateLauncher"),
-            "ui/settings/SoulSettingsScreen.kt" to listOf("imagePicker"),
+            // imagePicker (1.16 avatar crop) + importLauncher (ultra persona import)
+            "ui/settings/SoulSettingsScreen.kt" to listOf("imagePicker", "importLauncher"),
             "ui/sandbox/FilePreviewScreen.kt" to listOf("saveAsLauncher"),
             "webapp/AddToHomeSheet.kt" to listOf("galleryLauncher"),
         )

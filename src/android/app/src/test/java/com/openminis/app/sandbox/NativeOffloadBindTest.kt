@@ -69,13 +69,21 @@ class NativeOffloadBindTest {
 
     @Test
     fun `all four proot launchers pass the flag only while the server listens`() {
-        for (f in listOf("FreshProcessShell.kt", "PersistentShell.kt", "TerminalSession.kt", "PRootKernel.kt")) {
+        // [ultra] 1.16's PRootKernel prefix (with this gate) moved into PRootArgv.commonArgv;
+        // the three other launchers still own their builders.
+        for (f in listOf("FreshProcessShell.kt", "PersistentShell.kt", "TerminalSession.kt", "PRootArgv.kt")) {
             val src = ProductionSources.read("sandbox/$f")
             assertTrue("$f gates --native-offload", src.contains(
                 "if (handlers.isNotEmpty() && NativeOffloadServer.awaitListening()) {\n" +
                     "            cmd.add(\"--native-offload=\${NativeOffloadServer.socketName}:"))
             assertFalse("$f has no ungated flag", src.contains("if (handlers.isNotEmpty()) {\n            cmd.add(\"--native-offload="))
         }
+        assertTrue(
+            "PRootKernel.buildProotCommand must opt into the shared offload argv",
+            ProductionSources.read("sandbox/PRootKernel.kt")
+                .substringAfter("fun buildProotCommand").substringBefore("--fake-netlink")
+                .contains("includeNativeOffload = true,"),
+        )
     }
 
     @Test

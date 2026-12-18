@@ -88,11 +88,12 @@ internal fun commonArgv(
         // connection that cannot succeed; without it the command is executed
         // normally (and unknown handler names surface as "command not found"
         // instead of an intercept that can never answer).
-        if (includeNativeOffload && NativeOffloadServer.isListening) {
-            val handlers = NativeOffloadServer.registeredHandlers
-            if (handlers.isNotEmpty()) {
-                cmd.add("--native-offload=${NativeOffloadServer.socketName}:${handlers.joinToString(",")}")
-            }
+        // [T-native-offload-bind] 1.16 gate kept verbatim from buildProotCommand:
+        // awaitListening() covers the startup window; the flag is only added
+        // when registered handlers exist AND our server actually listens.
+        val handlers = if (includeNativeOffload) NativeOffloadServer.registeredHandlers else emptyList()
+        if (handlers.isNotEmpty() && NativeOffloadServer.awaitListening()) {
+            cmd.add("--native-offload=${NativeOffloadServer.socketName}:${handlers.joinToString(",")}")
         }
         return cmd
     }

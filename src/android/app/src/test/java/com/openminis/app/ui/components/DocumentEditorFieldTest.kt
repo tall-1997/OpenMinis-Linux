@@ -83,16 +83,17 @@ class DocumentEditorFieldTest {
         val users = mapOf(
             "ui/settings/MemoryManagementScreen.kt" to 1,   // Settings > Memory > a file
             "ui/settings/SkillsManagementScreen.kt" to 1,   // a skill's SKILL.md / other files
-            "ui/settings/SoulSettingsScreen.kt" to 1,       // persona body
+            "ui/settings/SoulPromptEditorScreen.kt" to 1,   // persona body (ultra: own full-screen editor)
             "ui/chat/MemoryDetailScreens.kt" to 2,          // the in-chat memory sheet: file and written-memory editors
         )
         for ((path, count) in users) {
             val src = ProductionSources.read(path)
             assertEquals(path, count, Regex("""DocumentEditorField\(""").findAll(src).count())
         }
-        // The persona body lives in a page that scrolls and pads for the keyboard itself.
-        val soul = ProductionSources.read("ui/settings/SoulSettingsScreen.kt")
-        assertTrue(soul.substringAfter("DocumentEditorField(").substringBefore("\n                )").contains("ownScroll = false,"))
+        // [ultra] The persona body edits in its own non-scrolling full-screen page, so
+        // the field owns the scroll (ownScroll default true) and closes over Save/back.
+        val soul = ProductionSources.read("ui/settings/SoulPromptEditorScreen.kt")
+        assertTrue(soul.contains("DocumentEditorField(") && soul.contains("scrollable = false,"))
         assertTrue(ProductionSources.read("ui/settings/SettingsComponents.kt").contains(".imePadding()"))
         // The full-screen editors no longer hand the document to a field with no keyboard handling.
         assertFalse(ProductionSources.read("ui/chat/MemoryDetailScreens.kt").contains("BasicTextField("))

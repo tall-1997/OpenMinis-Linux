@@ -37,6 +37,7 @@ class ProotFlagParityTest {
 
     private val kernelSrc by lazy { src("src/main/java/com/openminis/app/sandbox/PRootKernel.kt") }
     private val terminalSrc by lazy { src("src/main/java/com/openminis/app/sandbox/TerminalSession.kt") }
+    private val argvSrc by lazy { src("src/main/java/com/openminis/app/sandbox/PRootArgv.kt") }
 
     /** The body of one builder, so a flag mentioned elsewhere in the file does not count. */
     private fun builderBody(src: String, marker: String, end: String): String {
@@ -52,6 +53,10 @@ class ProotFlagParityTest {
     private val terminalBuilder by lazy {
         builderBody(terminalSrc, "private fun buildInteractiveCommand", "\n}")
     }
+
+    /** [ultra] The shared prefix (isolation flags, fixed binds, offload, user mounts) that
+     *  PRootKernel.buildProotCommand used to spell out inline now lives here. */
+    private val kernelArgv by lazy { argvSrc.substringAfter("internal fun commonArgv(") }
 
     @Test
     fun `both builders emulate rtnetlink`() {
@@ -74,8 +79,9 @@ class ProotFlagParityTest {
         // Beyond netlink: root emulation and the hardlink translation change
         // what guest programs can do at all. `apk add binutils` needs
         // --link2symlink; -0 is what makes the guest believe it is root.
+        assertTrue("PRootKernel.buildProotCommand must use the shared prefix", kernelBuilder.contains("commonArgv("))
         for (flag in listOf("\"-0\"", "\"--link2symlink\"")) {
-            assertTrue("PRootKernel must pass $flag", kernelBuilder.contains("cmd.add($flag)"))
+            assertTrue("PRootKernel must pass $flag", kernelArgv.contains(flag))
             assertTrue("TerminalSession must pass $flag", terminalBuilder.contains("cmd.add($flag)"))
         }
     }
@@ -85,7 +91,7 @@ class ProotFlagParityTest {
         // A mount present in one and not the other means a path that resolves
         // under the agent and 404s in the Terminal (or the reverse).
         for (path in listOf("\"/dev\"", "\"/proc\"", "\"/sys\"")) {
-            assertTrue("PRootKernel must bind $path", kernelBuilder.contains(path))
+            assertTrue("PRootKernel must bind $path", kernelArgv.contains(path))
             assertTrue("TerminalSession must bind $path", terminalBuilder.contains(path))
         }
         // PRootKernel replays its (global-only) table. The terminal builds its
@@ -95,7 +101,7 @@ class ProotFlagParityTest {
         // showed whichever chat last built a shell).
         assertTrue(
             "PRootKernel must replay the user bind mounts",
-            kernelBuilder.contains("in bindMounts"),
+            kernelArgv.contains("in bindMounts") && kernelBuilder.contains("bindMounts = bindMounts"),
         )
         assertTrue(
             "TerminalSession must build its mounts with SessionMounts, like the agent's shells",
@@ -109,7 +115,8 @@ class ProotFlagParityTest {
 
     @Test
     fun `both builders register the same native-offload handlers`() {
-        for (body in listOf(kernelBuilder, terminalBuilder)) {
+        assertTrue("buildProotCommand opts into the shared offload argv", kernelBuilder.contains("includeNativeOffload = true"))
+        for (body in listOf(kernelArgv, terminalBuilder)) {
             assertTrue(
                 "--native-offload must be wired in both, or minis-open / offload " +
                     "tools work in one shell only",
