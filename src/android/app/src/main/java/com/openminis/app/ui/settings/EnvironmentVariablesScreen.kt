@@ -1,4 +1,5 @@
 package com.openminis.app.ui.settings
+import com.openminis.app.ui.tokens.MinisShape
 import com.openminis.app.ui.theme.m3Icon
 
 import com.openminis.app.R
@@ -537,7 +538,7 @@ private fun PlatformIntegrationCard(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(6.dp))
+                    .clip(MinisShape.chip)
                     .background(rowColor)
                     .clickable {
                         if (existingEntry != null) {
@@ -590,7 +591,7 @@ private fun TierBadge(tier: Int) {
         fontWeight = FontWeight.Medium,
         color = color,
         modifier = Modifier
-            .background(color.copy(alpha = 0.10f), RoundedCornerShape(4.dp))
+            .background(color.copy(alpha = 0.10f), MinisShape.badge)
             .padding(horizontal = 6.dp, vertical = 2.dp),
     )
 }

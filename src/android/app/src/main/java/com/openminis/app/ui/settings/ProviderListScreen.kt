@@ -1,4 +1,5 @@
 package com.openminis.app.ui.settings
+import com.openminis.app.ui.tokens.MinisShape
 import com.openminis.app.ui.theme.m3Icon
 import com.openminis.app.ui.tokens.RawSpace
 
@@ -351,7 +352,7 @@ fun ProviderListScreen(
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp)
                     .padding(top = 12.dp)
-                    .clip(RoundedCornerShape(14.dp))
+                    .clip(MinisShape.tile)
                     .background(MaterialTheme.colorScheme.errorContainer)
                     .padding(horizontal = 14.dp, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -377,7 +378,7 @@ fun ProviderListScreen(
                     .fillMaxWidth()
                     .padding(top = 20.dp)
                     .padding(horizontal = 16.dp)
-                    .clip(RoundedCornerShape(14.dp))
+                    .clip(MinisShape.tile)
                     .background(MaterialTheme.colorScheme.surfaceContainerLow)
                     .padding(vertical = 32.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,

@@ -32,6 +32,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import com.openminis.app.ui.tokens.MinisShape
 import com.openminis.app.R
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
@@ -138,7 +139,7 @@ private fun ConfirmRow(item: PendingConfigChangeItem, onToggle: (Boolean) -> Uni
             .fillMaxWidth()
             .background(
                 MaterialTheme.colorScheme.surfaceVariant,
-                RoundedCornerShape(8.dp),
+                MinisShape.small,
             )
             .padding(8.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -213,7 +214,7 @@ private fun VerbBadge(verb: String) {
     }
     Box(
         modifier = Modifier
-            .background(color, RoundedCornerShape(8.dp))
+            .background(color, MinisShape.small)
             .padding(horizontal = 5.dp, vertical = 1.dp),
     ) {
         Text(

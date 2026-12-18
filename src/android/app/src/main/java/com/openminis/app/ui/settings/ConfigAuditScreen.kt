@@ -37,6 +37,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.openminis.app.ui.tokens.MinisShape
 import com.openminis.app.R
 import com.openminis.app.config.audit.ConfigAuditActor
 import com.openminis.app.config.audit.ConfigAuditEntry
@@ -217,7 +218,7 @@ private fun AuditRow(entry: ConfigAuditEntry, onRevert: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(8.dp))
+            .background(MaterialTheme.colorScheme.surfaceVariant, MinisShape.small)
             .padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
@@ -326,7 +327,7 @@ private fun StatusBadge(status: ConfigAuditStatus) {
     }
     Box(
         modifier = Modifier
-            .background(color, RoundedCornerShape(8.dp))
+            .background(color, MinisShape.small)
             .padding(horizontal = 6.dp, vertical = 2.dp),
     ) {
         Text(

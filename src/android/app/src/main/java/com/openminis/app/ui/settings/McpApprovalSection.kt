@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -29,6 +30,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.openminis.app.ui.tokens.MinisShape
 import com.openminis.app.R
 import com.openminis.app.mcp.server.approval.McpApprovalCore
 import com.openminis.app.mcp.server.approval.McpApprovalExecutor
@@ -241,7 +243,7 @@ private fun ApprovalOperationRow(
             .padding(top = 10.dp)
             .background(
                 MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f),
-                RoundedCornerShape(12.dp),
+                MinisShape.card,
             )
             .padding(horizontal = 12.dp, vertical = 10.dp),
     ) {
@@ -334,7 +336,7 @@ private fun ApprovalBadge(label: String, tone: ApprovalTone) {
         color = color,
         maxLines = 1,
         modifier = Modifier
-            .background(color.copy(alpha = 0.12f), RoundedCornerShape(6.dp))
+            .background(color.copy(alpha = 0.12f), MinisShape.chip)
             .padding(horizontal = 6.dp, vertical = 2.dp),
     )
 }
@@ -349,7 +351,7 @@ private fun ApprovalPill(
     TextButton(
         onClick = onClick,
         enabled = !busy,
-        shape = RoundedCornerShape(50),
+        shape = CircleShape,
         contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 14.dp, vertical = 4.dp),
     ) {
         Text(

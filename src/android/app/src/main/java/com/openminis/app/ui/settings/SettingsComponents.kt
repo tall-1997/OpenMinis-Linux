@@ -40,6 +40,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import com.openminis.app.ui.tokens.MinisShape
 import com.openminis.app.ui.components.MinisCenterTopBar
 import com.openminis.app.ui.components.SectionDesign
 import androidx.compose.material3.TopAppBarDefaults
@@ -338,7 +339,7 @@ fun SettingsRow(
                 Box(
                     modifier = Modifier
                         .size(30.dp)
-                        .background(chipBg, RoundedCornerShape(8.dp)),
+                        .background(chipBg, MinisShape.small),
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(
@@ -612,7 +613,7 @@ fun EditableStepperValue(
             .zIndex(1f)
             .heightIn(min = 40.dp)
             .widthIn(min = 48.dp)
-            .clip(RoundedCornerShape(8.dp))
+            .clip(MinisShape.small)
             .background(
                 if (enabled) MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)
                 else MaterialTheme.colorScheme.surfaceVariant,

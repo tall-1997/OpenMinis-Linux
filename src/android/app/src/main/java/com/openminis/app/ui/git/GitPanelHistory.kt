@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
@@ -42,6 +43,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.openminis.app.ui.tokens.MinisShape
 import com.openminis.app.R
 import com.openminis.app.ui.theme.m3Icon
 
@@ -121,7 +123,7 @@ private fun SearchField(query: String, onQueryChange: (String) -> Unit) {
                 )
             },
             singleLine = true,
-            shape = RoundedCornerShape(10.dp),
+            shape = MinisShape.field,
             colors = TextFieldDefaults.colors(
                 focusedContainerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
                 unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
@@ -232,7 +234,7 @@ private fun RefBadges(refs: List<String>) {
                     .border(
                         1.dp,
                         if (isHead) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
-                        RoundedCornerShape(999.dp),
+                        CircleShape,
                     )
                     .padding(horizontal = 6.dp, vertical = 1.dp),
                 maxLines = 1,

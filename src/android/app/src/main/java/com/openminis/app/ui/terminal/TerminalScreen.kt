@@ -1,4 +1,5 @@
 package com.openminis.app.ui.terminal
+import com.openminis.app.ui.tokens.MinisShape
 import com.openminis.app.ui.theme.m3Icon
 
 import com.openminis.app.R
@@ -400,7 +401,7 @@ private fun KeyboardAccessoryBar(
         modifier = Modifier
             .fillMaxWidth()
             .padding(vertical = 4.dp)
-            .clip(RoundedCornerShape(12.dp))
+            .clip(MinisShape.card)
             .background(AccessoryBg),
     ) {
         Row(
@@ -442,7 +443,7 @@ private fun QuickCommandButton(
     Row(
         modifier = Modifier
             .height(28.dp)
-            .clip(RoundedCornerShape(6.dp))
+            .clip(MinisShape.chip)
             .background(bg)
             .clickable(onClick = onClick)
             .padding(horizontal = 10.dp),
