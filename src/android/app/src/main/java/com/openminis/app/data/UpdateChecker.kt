@@ -251,7 +251,12 @@ object UpdateChecker {
         localCode: Int,
     ): CheckResult {
         val abis = Build.SUPPORTED_ABIS.toList()
-        val eligible = releases.filter { UpdatePolicy.eligible(it, channel) }
+        // [ultra] Never let another package's APK (upstream MinisApp-* builds
+        // or the legacy fork com.openminis.linux releases) into this app's
+        // update pick - it would be downloaded only to be refused at install.
+        val eligible = releases.filter {
+            UpdatePolicy.eligible(it, channel) && UpdatePolicy.hasApkFor(it, context.packageName)
+        }
         AppLogger.info(TAG, "[UpdateCheck] releases=${releases.size} eligible=${eligible.size} channel=${channel.id}")
         if (eligible.isEmpty()) {
             UpdateStateStore.markSuccess(context, now, etag, null, notModified = false)

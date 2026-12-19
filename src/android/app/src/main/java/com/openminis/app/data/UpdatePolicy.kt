@@ -97,13 +97,23 @@ object UpdatePolicy {
     private val APK_NAME = Regex("^MinisApp-(.+)-build(\\d+)-([\\w-]+)\\.apk$")
 
     /**
+     * [ultra] This fork's own release protocol:
+     * `minis-ultra-<version>-build<N>-<abi>.apk` (applicationId com.openminis.ultra).
+     * Same fields as [APK_NAME], so the updater reads version, build and ABI
+     * identically for its own releases (badges, both channels, archive check).
+     */
+    private val FORK_APK_NAME = Regex("^minis-ultra-(.+)-build(\\d+)-([\\w-]+)\\.apk$")
+
+    /**
      * `MinisApp-1.16-beta.3-build31-arm64-v8a.apk` -> (1.16-beta.3, 31,
      * arm64-v8a). Null for a name outside the protocol - including the
      * pre-build history (`MinisApp-1.14-arm64-v8a.apk`), whose build is
      * unknown and which counts by version name on the stable channel only.
      */
     fun parseApkName(name: String): ApkName? {
-        val m = APK_NAME.matchEntire(name.trim()) ?: return null
+        val m = APK_NAME.matchEntire(name.trim())
+            ?: FORK_APK_NAME.matchEntire(name.trim())
+            ?: return null
         val build = m.groupValues[2].toIntOrNull() ?: return null
         val ver = m.groupValues[1].takeIf { it.isNotBlank() } ?: return null
         return ApkName(ver, build, m.groupValues[3])
@@ -202,6 +212,28 @@ object UpdatePolicy {
             Channel.BETA -> true
         }
     }
+
+    /**
+     * [ultra] Whether [release] carries an installable APK for [packageName].
+     *
+     * The fork repository hosts several kinds of releases: upstream
+     * `MinisApp-*` builds (package com.openminis.app), legacy fork 2.0.x
+     * releases (`minis-ultra-com.openminis.linux.apk`), the `sandbox-assets`
+     * asset store (a .tar.gz), and this line's own
+     * `minis-ultra-<version>-build<N>-arm64-v8a.apk` (package
+     * com.openminis.ultra). Only a release carrying an APK for THIS package may
+     * take part in its update decision; otherwise the ultra app would be
+     * offered the newer-named 2.0.x-linux release and fail the package check
+     * after downloading it. The `…-<package>.apk` suffix also keeps legacy
+     * assets of the app itself readable.
+     */
+    fun hasApkFor(release: Release, packageName: String): Boolean =
+        release.assets.any { a ->
+            val n = a.name.trim()
+            n.endsWith("-$packageName.apk", ignoreCase = true) ||
+                (packageName == "com.openminis.ultra" && FORK_APK_NAME.matches(n)) ||
+                (packageName == "com.openminis.app" && APK_NAME.matches(n))
+        }
 
     /**
      * [release] as a candidate for this device, or null (no APK for its ABIs).

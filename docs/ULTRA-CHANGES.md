@@ -14,8 +14,8 @@
 | 基线 | 上游 `91901db`（tag `1.16`，versionCode 48） | `git merge-base ultra origin/main` 应等于或接近基线 |
 | applicationId | `com.openminis.ultra` | 独立安装，与 `com.openminis.app` / `com.openminis.linux` 并存，数据不迁移 |
 | namespace | `com.openminis.app`（不变） | 与上游一致，JNI/R 类/MainActivity 类名都不受影响 |
-| versionCode | 上游vc×1000 + 提交数后缀 | `upstreamVersionCode(48) × 1000 + git rev-list --count 91901db..HEAD`，按提交自动递增（当前 `48024`） |
-| versionName | 上游版本名 + 提交数后缀 | `1.16.` + 三位提交数（如 `1.16.024`） |
+| versionCode | 上游vc×1000 + 提交数后缀 | `upstreamVersionCode(48) × 1000 + git rev-list --count 91901db..HEAD`，按提交自动递增（当前 `48025`，首发正式版 `1.16.025`） |
+| versionName | 上游版本名 + 提交数后缀 | `1.16.` + 三位提交数（如 `1.16.025`） |
 | 签名 | fork 仓库的 `src/android/release.keystore`（跟踪在 git） | `MINIS_UPLOAD_*` 环境变量 → `src/android/signing.properties` → `release.keystore` → debug；1.16 自有的 `MINIS_KEYSTORE_*`（`minis` 配置）保留为第二优先级，两者并存（见第三节） |
 
 ## 二、提交清单（按移植批次，rebase 后哈希）
@@ -113,7 +113,10 @@
 - 说明：未改 `src/ios`（iOS 源码保持上游 1.16），因此不改变任何 iOS 源码；iOS 对应的 Android 文案若上游有逐字 parity 测试，需按品牌更新测试（1.16 中涉及 OAuth/MCP 等的断言已更新）
 
 ### CI（Android APK）
-- 触发：push `ultra` / PR to `main` / `workflow_dispatch`；产物 `minis-ultra-com.openminis.ultra.apk` + symbols
+- 触发：push `ultra`（构建 + 上传 Actions artifact）/ push tag `v*-ultra`（额外创建或更新 GitHub Release）/ PR to `main` / `workflow_dispatch`
+- 发行 APK 文件名 = 更新协议：`minis-ultra-<versionName>-build<versionCode>-arm64-v8a.apk`（CI 的 Stage APK 步骤从 `build.gradle.kts` + git 计数动态算出）；
+  symbols 仍为独立 artifact（`minis-ultra-symbols`）
+- tag 发布：读取 `release-notes/github-release-<tag>.md` 为发行说明，Release 标题 `Minis Ultra <version>`，上传 `dist/` 顶层文件（APK、`libunwind.a` 等）
 - 版本：workflow 的 `Compute ultra version suffix` 与 `Read app version` 均用 `git rev-list --count 91901db..HEAD`
   与 Gradle `ultraSuffix()` 同源；`upstreamVersionCode`/`upstreamVersionName` 从 `build.gradle.kts` 顶层读取
 - `native-deps` 提供 `libproot.so`、`proot-aarch64`、`rclone.aar`；`sandbox-assets` 提供 `ubuntu-base.tar.gz`；
@@ -291,6 +294,23 @@ git rebase origin/main                 # 或 rebase 到指定 tag：git rebase <
   版本 tag 发布需要手动打 tag（`push.tags` 未触发）。
 - `SoulBodyLimitTest` 类头 KDoc 仍留 “TEMPORARY 3000 cap” 旧描述（注释级）；`LogcatEchoFilterTest` 的 tag 前缀 `Minis.` 未随
   `AppLogger` tag 改为 `Minis Ultra.`（测试通过，但过滤范围不再覆盖新 tag）。
+
+### 正式发行版与更新器适配（v1.16.025-ultra，2026-12-20）
+
+- **发布方式**：给 `ultra` 上的发行提交（本提交）打 tag `v1.16.025-ultra` 并推送；workflow 新增 `push.tags: v*-ultra` 触发，
+  `Select versioned release notes` 读取 `release-notes/github-release-v1.16.025-ultra.md`，`Publish versioned release` 用 `gh` 创建非 draft 的
+  最新正式 Release（标题 `Minis Ultra 1.16.025`），上传 `minis-ultra-1.16.025-build48025-arm64-v8a.apk` 等顶层资产并校验文件名在非 draft release 中。
+  发行说明写明：基于上游 1.16 正式版；列出上游 1.16 更新与 Ultra 额外修改；置顶声明这是全新独立应用（com.openminis.ultra），
+  **不覆盖原版 Minis（com.openminis.app）与旧 fork 2.0.x（com.openminis.linux），不迁移、不同步数据，权限需重新授予**；并列出已知限制。
+
+- **应用内更新器适配**（`data/UpdatePolicy.kt`、`data/UpdateChecker.kt`）：
+  - `parseApkName` 增加 fork 协议 `^minis-ultra-(.+)-build(\d+)-([\w-]+)\.apk$`，与上游 `MinisApp-…` 同样解析 version / build / ABI。
+  - 新增 `hasApkFor(release, packageName)`；`UpdateChecker.decide` 只保留带有本包 APK 的 release。修复此前的必现误推：
+    fork 历史 `2.0.98-linux` 等（非 prerelease、包名 `com.openminis.linux`、资产 `minis-ultra-com.openminis.linux.apk`）版本名远大于 `1.16.0xx`，
+    原会被 stable 通道选中，下载后又在 `archiveRefusal` 因包名不符被拒；`sandbox-assets` 空间 release、上游 `MinisApp-*` 发布也被过滤。
+  - 新 ultra 资产按协议命名后，稳定/Beta 两通道按 build 号比较并可显示徽标；当前版（build 48025）不会被当作比自己新的更新；
+    后续 `v1.16.0xx-ultra` + `minis-ultra-<版本>-build<构建号>-arm64-v8a.apk` 才会被识别为更新。
+  - 测试：`UpdatePolicyTest` 新增 2 项（fork 命名解析；按包过滤并选择后续 1.16.026 构建、旧 2.0.98 不入选），`LegacyUpdateCompatTest` 保持 5/5 通过。
 
 ### 验证状态（2026-12-19，本地 Windows + 对照实验）
 

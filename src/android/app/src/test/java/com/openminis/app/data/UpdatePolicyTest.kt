@@ -5,6 +5,7 @@ import com.openminis.app.data.UpdatePolicy.Channel
 import com.openminis.app.data.UpdatePolicy.ThrottleState
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -105,6 +106,57 @@ class UpdatePolicyTest {
         val beta33 = cand("0-beta-build33", "MinisApp-1.17-beta.1-build33-arm64-v8a.apk", pre = true)
         val stable34 = cand("1.16.1", "MinisApp-1.16.1-build34-arm64-v8a.apk")
         assertEquals(stable34, UpdatePolicy.pickUpdate(listOf(beta33, stable34), Channel.BETA, "1.16", 32))
+    }
+
+    @Test
+    fun `fork release naming carries version, build and ABI like the upstream protocol`() {
+        assertEquals(
+            UpdatePolicy.ApkName("1.16.025", 48025, "arm64-v8a"),
+            UpdatePolicy.parseApkName("minis-ultra-1.16.025-build48025-arm64-v8a.apk"),
+        )
+        assertEquals(48025, UpdatePolicy.buildFromApkName("minis-ultra-1.16.025-build48025-arm64-v8a.apk"))
+        assertEquals("1.16.025", UpdatePolicy.versionFromApkName("minis-ultra-1.16.025-build48025-arm64-v8a.apk"))
+        // Legacy fork / old asset names carry no build and are not protocol names.
+        assertNull(UpdatePolicy.parseApkName("minis-ultra-com.openminis.ultra.apk"))
+        assertNull(UpdatePolicy.parseApkName("minis-ultra-com.openminis.linux.apk"))
+        assertNull(UpdatePolicy.parseApkName("minis-ultra-1.16.025-buildX-arm64-v8a.apk"))
+    }
+
+    @Test
+    fun `the ultra updater only accepts releases carrying its own package and drops the legacy fork releases`() {
+        val ultra = "com.openminis.ultra"
+        val legacyFork = r("2.0.98-linux", apk = "minis-ultra-com.openminis.linux.apk")
+        val upstream = r("1.16", apk = "MinisApp-1.16-build32-arm64-v8a.apk")
+        val sandbox = r("sandbox-assets", apk = "ubuntu-base-abc.tar.gz")
+        val legacyName = r("v1.16.025-ultra", apk = "minis-ultra-com.openminis.ultra.apk")
+        val release = r("v1.16.025-ultra", apk = "minis-ultra-1.16.025-build48025-arm64-v8a.apk")
+        val future = r("v1.16.026-ultra", apk = "minis-ultra-1.16.026-build48026-arm64-v8a.apk")
+        assertTrue(UpdatePolicy.hasApkFor(release, ultra))
+        assertTrue(UpdatePolicy.hasApkFor(future, ultra))
+        assertTrue("legacy in-package asset name still counts", UpdatePolicy.hasApkFor(legacyName, ultra))
+        assertFalse("legacy com.openminis.linux release", UpdatePolicy.hasApkFor(legacyFork, ultra))
+        assertFalse("upstream com.openminis.app release", UpdatePolicy.hasApkFor(upstream, ultra))
+        assertFalse("asset store release", UpdatePolicy.hasApkFor(sandbox, ultra))
+        // The same releases still belong to their own packages.
+        assertTrue(UpdatePolicy.hasApkFor(legacyFork, "com.openminis.linux"))
+        assertTrue(UpdatePolicy.hasApkFor(upstream, "com.openminis.app"))
+
+        val abis = listOf("arm64-v8a")
+        val eligible = listOf(legacyFork, upstream, sandbox, release, future)
+            .filter { UpdatePolicy.eligible(it, Channel.STABLE) && UpdatePolicy.hasApkFor(it, ultra) }
+        assertEquals(listOf("v1.16.025-ultra", "v1.16.026-ultra"), eligible.map { it.tag })
+        val candidates = eligible.mapNotNull { UpdatePolicy.toCandidate(it, abis) }
+        // Built from this very release (build 48025): only the next ultra build is offered.
+        val next = UpdatePolicy.pickUpdate(candidates, Channel.STABLE, "1.16.025", 48025)!!
+        assertEquals("v1.16.026-ultra", next.tag)
+        assertEquals("1.16.026", next.versionName)
+        assertEquals(48026, next.versionCode)
+        assertEquals("minis-ultra-1.16.026-build48026-arm64-v8a.apk", next.apk.name)
+        // Nothing older, nothing from the legacy 2.0.98-linux release.
+        assertNull(UpdatePolicy.pickUpdate(candidates.filter { it.tag == "v1.16.025-ultra" }, Channel.STABLE, "1.16.025", 48025))
+        assertNull(UpdatePolicy.pickUpdate(candidates, Channel.STABLE, "1.16.025", 48025)?.takeIf { it.tag == "2.0.98-linux" })
+        // Beta picks the future build too (build number decides on both channels).
+        assertNotNull(UpdatePolicy.pickUpdate(candidates, Channel.BETA, "1.16.025", 48025))
     }
 
     @Test
